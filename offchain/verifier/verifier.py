@@ -7,6 +7,10 @@ CLI: python3 verifier.py DATA_DIR CHAIN.json ENVELOPE.json OUT_DIR
   CHAIN.json: {"period": p, "groups_per_period": 60, "status": [byte per group], "snap_ops": hex,
                "snap_ctrl": hex, "prev_outcomes": [o0, ...], "price_micro_per_t": 750000000}
   OUT_DIR/payload_<p>.json (AttestationPayload fields), OUT_DIR/report_<p>.json (report_hash preimage)
+
+Envelope "mode": "standard" (default) trains the baseline on pre-installation data (training.csv, PRD C16);
+"newbuild" (C28) needs no training data: the SFOC curve is calibrated on the campaign hours, the baseline is
+cross-fitted on the campaign's own OFF hours and the bound is the design-based interval (measure.newbuild_interval).
 """
 import csv
 import hashlib
@@ -63,11 +67,26 @@ class Verifier:
         hour, vind, uref, thref, href = cols(h, rows, ["hour", "speed_ind_kn", "wind_ms_ref", "wind_rel_deg_ref", "hs_m_ref"])
         self.ind = {int(t): (a, b, cc, d) for t, a, b, cc, d in zip(hour, vind, uref, thref, href)}
         self.key = Ed25519PublicKey.from_public_bytes(bytes.fromhex(envelope["meter_public_key"]))
-        self._train()
+        self.nb = envelope.get("mode", "standard") == "newbuild"
+        if self.nb:
+            self._engine()
+            self.kn, self.beta, self.model_coef = None, None, []
+        else:
+            self._train()
 
     def ind_cols(self, hours):
         a = np.array([self.ind[int(t)] for t in hours])
         return a[:, 0], a[:, 1] * np.cos(np.radians(a[:, 2])), a[:, 3], a[:, 1], a[:, 2]
+
+    def _engine(self):
+        """Engine shop-test curve (hash fixed in the envelope) and MCR (PRD C13, C22)."""
+        path = os.path.join(self.dir, "engine_curve.csv")
+        if self.env.get("engine_curve_sha256") and hashlib.sha256(open(path, "rb").read()).hexdigest() != self.env["engine_curve_sha256"]:
+            raise SystemExit("engine curve differs from the envelope")
+        eh, erows = read_csv(path)
+        loads, vals = cols(eh, erows, ["load", "sfoc_rel"])
+        self.shop = m.shop_curve(loads, vals)
+        self.mcr = float(self.env["mcr_kw"])
 
     # ------------------------------------------------------------ training: model, placebo inputs, SFOC curve
     def _train(self):
@@ -81,14 +100,7 @@ class Verifier:
         V, Uh, Hs, _, _ = self.ind_cols(hour)
         D = draft / DRAFT_REF_M
         idx = np.arange(len(hour))
-        # engine shop-test curve (hash fixed in the envelope) and MCR -> fuel/shaft calibration (PRD C13, C22)
-        path = os.path.join(self.dir, "engine_curve.csv")
-        if self.env.get("engine_curve_sha256") and hashlib.sha256(open(path, "rb").read()).hexdigest() != self.env["engine_curve_sha256"]:
-            raise SystemExit("engine curve differs from the envelope")
-        eh, erows = read_csv(path)
-        loads, vals = cols(eh, erows, ["load", "sfoc_rel"])
-        self.shop = m.shop_curve(loads, vals)
-        self.mcr = float(self.env["mcr_kw"])
+        self._engine()  # shop-test curve and MCR -> fuel/shaft calibration on the training hours
         self.ab = m.calibrate_sfoc(fuel, shaft, self.mcr, idx, self.shop)
         F = self.est_fuel(fuel, shaft)
         y = np.log(F)
@@ -106,6 +118,30 @@ class Verifier:
         wt[hour] = np.where(hour % L == 0, 1.0 - c["trans"], 1.0)
         self.placebo = (A, P, wt)
         self.model_coef = [float(x) for x in self.beta]
+
+    def pred(self, r, V, Uh, Hs):
+        """Sail-free fuel prediction for one group's hours."""
+        if self.nb:
+            return self.nb_P[r["g"]]
+        return m.predict(self.c["model"], self.kn, self.beta, V, r["D"], Uh, Hs)
+
+    def _newbuild_fit(self, recs, unpaired, ng_all):
+        """Newbuild mode (C28): SFOC calibration on every campaign hour with data (common to ON and OFF), baseline
+        cross-fitted on the included groups' OFF hours without each block's transition hour, folds of contiguous groups."""
+        c, K = self.c, self.c["pcf_k"]
+        items = sorted(recs + unpaired, key=lambda r: r["g"])
+        hour = np.concatenate([r["hour"] for r in items]).astype(int)
+        fuel, shaft = np.concatenate([r["fuel"] for r in items]), np.concatenate([r["shaft"] for r in items])
+        D = np.concatenate([r["D"] for r in items])
+        g = np.concatenate([np.full(r["hour"].size, r["g"]) for r in items])
+        rec_g = {r["g"] for r in recs}
+        off = np.concatenate([r["off"] if r["g"] in rec_g else np.zeros(r["hour"].size, bool) for r in items])
+        self.ab = m.calibrate_sfoc(fuel, shaft, self.mcr, np.arange(hour.size), self.shop)
+        F = self.est_fuel(fuel, shaft)
+        V, Uh, Hs, _, _ = self.ind_cols(hour)
+        train = off & (hour % c["L"] != 0)
+        P = m.cross_fit_off(F, V, D, Uh, Hs, train, (g * K) // ng_all, c["model"], K)
+        self.nb_P = {int(k): P[g == k] for k in np.unique(g)}
 
     def est_fuel(self, fuel, shaft):
         """Fuel the estimator uses (C22): torque-meter shaft power through the calibrated SFOC curve."""
@@ -222,16 +258,19 @@ class Verifier:
                 excluded[g] = "off_violation"
                 unpaired.append(dict(unp, kind="payer"))
                 continue
-            recs.append(dict(g=g, hour=hour, w=w, off=is_off, D=draft / DRAFT_REF_M, vlog=vlog, uo=uo, tho=tho, hso=hso,
-                             shaft=shaft, fuel=fuel))
+            recs.append(dict(g=g, hour=hour, blk=blk, w=w, off=is_off, D=draft / DRAFT_REF_M, vlog=vlog, uo=uo, tho=tho,
+                             hso=hso, shaft=shaft, fuel=fuel))
 
+        if self.nb:
+            self._newbuild_fit(recs, unpaired, (p + 1) * gpp)
         # cumulative estimate over included groups (PRD 7.2-3/4)
         S, q_on, q_off, cov = [], [], [], {k: ([], []) for k in ("speed", "draft", "headwind", "wave", "speed_x", "wind_x",
                                                                     "angle_x", "wave_x", "fuel_shaft")}
         allv = []
         for r in recs:
             V, Uh, Hs, Uref, thref = self.ind_cols(r["hour"])
-            P = m.predict(c["model"], self.kn, self.beta, V, r["D"], Uh, Hs)
+            P = self.pred(r, V, Uh, Hs)
+            r["P"] = P
             on, off = ~r["off"], r["off"]
             F = self.est_fuel(r["fuel"], r["shaft"])
             S.append([(F * r["w"] * on).sum(), (P * r["w"] * on).sum(), (F * r["w"] * off).sum(),
@@ -327,7 +366,7 @@ class Verifier:
         nb, adverse = np.zeros(ng_all, bool), []
         for u in unpaired:
             V, Uh, Hs, _, _ = self.ind_cols(u["hour"])
-            P = m.predict(c["model"], self.kn, self.beta, V, u["D"], Uh, Hs)
+            P = self.pred(u, V, Uh, Hs)
             F = self.est_fuel(u["fuel"], u["shaft"])
             on_w = u["w"] * u["on"]
             row = [(F * on_w).sum(), (P * on_w).sum()]
@@ -345,11 +384,16 @@ class Verifier:
                 excluded[u["g"]] += ":neighbour_calibrated"
         S_est = np.vstack([S, m.neighbor_rows(Sg, paired, nb)]) if nb.any() else S
         r_hat = float(m.ratio(S_est.sum(0))) if len(S) else 0.0
-        rng = np.random.default_rng(rng_seed)
-        A, Pt, wt = self.placebo
-        eps = m.placebo_eps(rng, A, Pt, wt, L, G, c["B"], max(len(S), 1))
-        q_c = m.off_pair_q(x_off) if c["stud"] else None
-        lb, ub = m.interval_from_eps(S_est, eps, len(S), q_c) if len(S) else (0.0, 0.0)
+        if self.nb:
+            lb, ub, interval = self._newbuild_bound(r_hat, [r for r in recs if r["g"] in set(paired_g)])
+        else:
+            rng = np.random.default_rng(rng_seed)
+            A, Pt, wt = self.placebo
+            eps = m.placebo_eps(rng, A, Pt, wt, L, G, c["B"], max(len(S), 1))
+            q_c = m.off_pair_q(x_off) if c["stud"] else None
+            lb, ub = m.interval_from_eps(S_est, eps, len(S), q_c) if len(S) else (0.0, 0.0)
+            interval = dict(method="cross-fitted placebo", folds=c["pcf_k"], draws=c["B"], seed=rng_seed,
+                            campaign_q=list(q_c) if q_c else None, window_q=[w[3] for w in eps])
         if adverse and len(S):
             pv = float(S_est[:, 1].sum())
             pa, ra = sum(a for a, _ in adverse), sum(a * x for a, x in adverse)
@@ -374,13 +418,31 @@ class Verifier:
             groups=dict(included=len(S), neighbour_calibrated=int(nb.sum()), imputed=len(adverse), excluded=excluded,
                         hours=n_hours),
             sums=S.sum(0).tolist() if len(S) else [0, 0, 0, 0],
-            interval=dict(method="cross-fitted placebo", folds=c["pcf_k"], draws=c["B"], seed=rng_seed,
-                          campaign_q=list(q_c) if q_c else None, window_q=[w[3] for w in eps]),
+            interval=interval,
             lb=lb, est=r_hat, ub=ub, compliance_bps=payload["compliance_bps"], tests=tests, meter_signatures_ok=meter_ok,
             missing_rate=miss_rate, flags=flags, payload=payload)
         rep_bytes = json.dumps(report, sort_keys=True, separators=(",", ":"), default=float).encode()
         payload["report_hash"] = hashlib.sha256(rep_bytes).hexdigest()
         return payload, rep_bytes
+
+    def _newbuild_bound(self, r_hat, paired):
+        """Design-based 95% interval of the newbuild mode (C28) from the paired groups' block sums."""
+        L, G = self.c["L"], self.c["G"]
+        if not paired:
+            return 0.0, 0.0, dict(method="design-based (newbuild)", groups=0)
+        Ab, Pb, Q = np.zeros((len(paired), G)), np.zeros((len(paired), G)), np.zeros((len(paired), G, 2))
+        oc = np.zeros(len(paired), int)
+        for i, r in enumerate(paired):
+            F = self.est_fuel(r["fuel"], r["shaft"])
+            b = r["blk"]
+            Ab[i] = np.bincount(b, F * r["w"], G)
+            Pb[i] = np.bincount(b, r["P"] * r["w"], G)
+            oc[i] = int(b[r["off"]][0])
+            _, _, _, Uref, thref = self.ind_cols(r["hour"])
+            Q[i] = m.block_wind_features(Uref, thref, b, r["w"], 1, G)[0]
+        g_idx = np.array([r["g"] for r in paired])
+        lb, ub = m.newbuild_interval(r_hat, Ab, Pb, oc, g_idx, G, True, Q)
+        return float(lb), float(ub), dict(method="design-based (newbuild)", folds=self.c["pcf_k"], groups=len(paired))
 
 
 def envelope_hash(env):

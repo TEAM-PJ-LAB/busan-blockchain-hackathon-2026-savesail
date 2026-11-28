@@ -41,6 +41,20 @@ DB증권 디지털자산사업팀장이 2026-10-21 공개 포럼에서 밝힌 �
 
 DB증권은 같은 자리에서 플랫폼 임대 모델을 법률 검토 중이라고 했다 [1]. SaveSail의 검증 모듈 이용료(README 9.2)는 그런 플랫폼 위에 붙는 수익원이다.
 
+## 같은 세일을 리스채권 구조로 금융하면 (모의실험)
+
+같은 세일(설치비 400만 달러, 연 1,500톤, 10년 계약)을 고정 리스료 구조와 SaveSail 구조로 금융하고, 투자자 수익률 중앙값을 같게 맞춰 비교했다. 성능·연료가 경로는 README 5.2절과 같은 경로 2만 개다(`research/econ_compare.py`, README 10.4).
+
+| 연료가 경로 | SaveSail 지급자 손실 확률 | 고정 리스 지급자 손실 확률 | SaveSail 지급자 NPV 평균 | 고정 리스 지급자 NPV 평균 |
+|---|---|---|---|---|
+| 750달러 유지 | 0.00%<!--n:econ_compare.json:prices.flat750.SS.loss:.2f--> | 3.09%<!--n:econ_compare.json:prices.flat750.LEASE.loss:.2f--> | 359만<!--n:econ_compare.json:prices.flat750.SS.npv_mean:.0f--> 달러 | 437만<!--n:econ_compare.json:prices.flat750.LEASE.npv_mean:.0f--> 달러 |
+| 2년차부터 600 | 0.00%<!--n:econ_compare.json:prices.drop600.SS.loss:.2f--> | 11.62%<!--n:econ_compare.json:prices.drop600.LEASE.loss:.2f--> | 288만<!--n:econ_compare.json:prices.drop600.SS.npv_mean:.0f--> 달러 | 265만<!--n:econ_compare.json:prices.drop600.LEASE.npv_mean:.0f--> 달러 |
+| 2년차부터 460 | 0.00%<!--n:econ_compare.json:prices.drop460.SS.loss:.2f--> | 32.32%<!--n:econ_compare.json:prices.drop460.LEASE.loss:.2f--> | 222만<!--n:econ_compare.json:prices.drop460.SS.npv_mean:.0f--> 달러 | 105만<!--n:econ_compare.json:prices.drop460.LEASE.npv_mean:.0f--> 달러 |
+
+- 고정 리스는 성능이 약하거나 연료가가 떨어지면 선사가 손해를 본다. 연료가가 그대로일 때 리스의 평균이 높은 것은 세일을 끄는 시간과 성능 위험의 값을 선사가 지기 때문이다(README 10.5).
+- 이 계산은 리스 투자자의 손실을 0으로 두었다. 선사 현금이 적자인 해가 리스에서는 27.1%<!--n:econ_compare.json:prices.flat750.LEASE.neg_year:.1f-->의 경로에서 생기므로, 실제로는 선사 부도 위험이 리스 투자자에게 남는다. SaveSail에서는 그런 해가 생기지 않는다(0.0%<!--n:econ_compare.json:prices.flat750.SS.neg_year:.1f-->).
+- 탈황장치의 이익은 연료를 덜 쓰는 데서가 아니라 고유황유와 저유황유의 가격 차이에서 나온다. 그래서 무작위 ON/OFF로 잴 대상이 아니고, 이 비교도 탈황장치가 아니라 같은 리스 구조를 세일에 씌운 경우다. SaveSail 검증 모듈이 그대로 붙는 자산은 켜고 끌 수 있는 연료 절감 설비(세일, 공기윤활장치)다(README 4.6).
+
 ## 출처
 
 1. CEO스코어데일리, "부산서 STO 실증 나선 DB증권…제주 RWA로 글로벌 시장 공략" (2026-10-21) — https://www.ceoscoredaily.com/page/view/2026102117281917957

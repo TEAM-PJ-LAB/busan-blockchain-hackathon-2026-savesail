@@ -308,3 +308,75 @@ def test_refusal_over_limit_is_imputed_at_worst_case(base, tmp_path):
     assert out["payer"][0] >= 25 and out["payer"][1].endswith("imputed_payer_worst_case")
     assert out["investor"][0] < 0 and out["investor"][1].endswith("imputed_investor_worst_case")
     assert abs(out["verifier"][0]) <= 5 and out["verifier"][1].endswith("neighbour_calibrated")
+
+
+# ------------------------------------------------------------------ newbuild mode (PRD C28)
+def nb_env(env):
+    e = dict(env, mode="newbuild")
+    return e
+
+
+def test_newbuild_needs_no_training(base, tmp_path):
+    """Newbuild mode attests without training.csv; the standard mode refuses the same folder."""
+    d, wd, status, env = copy(base, tmp_path)
+    os.remove(f"{d}/training.csv")
+    with pytest.raises(FileNotFoundError):
+        V.Verifier(d, env)
+    pl, rep = attest(d, nb_env(env), status)
+    r = json.loads(rep)
+    assert r["interval"]["method"] == "design-based (newbuild)" and pl["lb_bps"] <= pl["est_bps"] <= pl["ub_bps"]
+
+
+def test_newbuild_matches_measure_functions(base):
+    """Independent assembly from the CSVs with research/measure.py newbuild functions, equal within 1e-12."""
+    d, wd, status, env = base
+    pl, rep = attest(d, nb_env(env), status)
+    r = json.loads(rep)
+    c = dict(m.BASE, **env["model"])
+    ind = {int(x[0]): list(map(float, x[1:])) for x in list(csv.reader(open(f"{d}/independent.csv")))[1:]}
+    loads, vals = np.array([[float(x) for x in row] for row in list(csv.reader(open(f"{d}/engine_curve.csv")))[1:]]).T
+    shop, mcr = m.shop_curve(loads, vals), env["mcr_kw"]
+    ng = 4 * GPP
+    A = np.vstack([np.array([[float(x) for x in row] for row in list(csv.reader(open(f"{d}/ops_{g}.csv")))[1:]])
+                   for g in range(ng)])
+    ctrl = {}
+    for g in range(ng):
+        ctrl.update({int(x[0]): x[3] for x in list(csv.reader(open(f"{d}/ctrl_{g}.csv")))[1:]})
+    h, grp, blk, w = A[:, 0].astype(int), A[:, 1].astype(int), A[:, 2].astype(int), A[:, 3]
+    J = np.array([ind[x] for x in h])
+    Vv, Uh, Hs, Uref, thref = J[:, 0], J[:, 1] * np.cos(np.radians(J[:, 2])), J[:, 3], J[:, 1], J[:, 2]
+    off = np.array([ctrl[x] == "OFF" for x in h])
+    ab = m.calibrate_sfoc(A[:, 10], A[:, 9], mcr, np.arange(h.size), shop)
+    F = m.shaft_fuel(A[:, 9], mcr, ab, shop)
+    P = m.cross_fit_off(F, Vv, A[:, 5] / 18.0, Uh, Hs, off & (h % c["L"] != 0), (grp * c["pcf_k"]) // ng, c["model"], c["pcf_k"])
+    S = np.array([[(F * w * ~off)[grp == g].sum(), (P * w * ~off)[grp == g].sum(), (F * w * off)[grp == g].sum(),
+                   (P * w * off)[grp == g].sum()] for g in range(ng)])
+    est = float(m.ratio(S.sum(0)))
+    cell = grp * c["G"] + blk
+    Ab = np.bincount(cell, F * w, ng * c["G"]).reshape(ng, c["G"])
+    Pb = np.bincount(cell, P * w, ng * c["G"]).reshape(ng, c["G"])
+    oc = np.array([blk[(grp == g) & off][0] for g in range(ng)])
+    Q = m.block_wind_features(Uref, thref, cell, w, ng, c["G"])
+    lb, ub = m.newbuild_interval(est, Ab, Pb, oc, np.arange(ng), c["G"], True, Q)
+    assert abs(est - r["est"]) < 1e-12 and abs(lb - r["lb"]) < 1e-12 and abs(ub - r["ub"]) < 1e-12
+
+
+def test_newbuild_close_to_standard(base):
+    """Same campaign, two modes: estimates within 0.5%p, both intervals contain both estimates' neighbourhood."""
+    d, wd, status, env = base
+    std, _ = attest(d, env, status)
+    nb, _ = attest(d, nb_env(env), status)
+    assert abs(std["est_bps"] - nb["est_bps"]) <= 50
+    assert nb["lb_bps"] < std["est_bps"] < nb["ub_bps"] and std["lb_bps"] < nb["est_bps"] < std["ub_bps"]
+    assert set(std) == set(nb) and nb["flags"] == std["flags"] == 0
+
+
+def test_newbuild_meter_attack_flagged(base, tmp_path):
+    """Meter under-read in OFF blocks is still caught (fuel/shaft balance on the campaign-calibrated curve)."""
+    d, wd, status, env = copy(base, tmp_path)
+    for g in range(4 * GPP):
+        off = status[g] & 7
+        rewrite(f"{d}/ops_{g}.csv", lambda r: r[:10] + [f"{float(r[10]) * 0.97:.3f}"] if int(r[2]) == off else r)
+        resign(d, wd, g)
+    pl, _ = attest(d, nb_env(env), status)
+    assert pl["flags"] & 2

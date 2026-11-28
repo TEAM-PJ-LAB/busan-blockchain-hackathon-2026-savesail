@@ -48,6 +48,24 @@ def price_paths(kind, n, Y, rng):
     raise ValueError(kind)
 
 
+def fx_paths(kind, n, T, seed):
+    """KRW cost of one USD of senior debt service, relative to the start (FX0 / FX_t; > 1 when the won strengthens).
+    Senior debt is fixed in won while the cash comes in dollars (README 11 risk 15). None or "flat": no FX move;
+    "krw_upNN": won NN% stronger from year 2; "rwNN": log won/dollar random walk, annual volatility NN%."""
+    if kind in (None, "flat"):
+        return np.ones((n, T))
+    if kind.startswith("krw_up"):
+        m = np.ones((n, T))
+        m[:, 1:] = 1 / (1 - float(kind[6:]) / 100)
+        return m
+    if kind.startswith("rw"):
+        r = np.random.default_rng(seed + 5)  # own stream: the other draws stay as without FX
+        x = np.cumsum(r.normal(0, float(kind[2:]) / 100, (n, T)), 1)
+        x[:, 0] = 0
+        return np.exp(x)
+    raise ValueError(kind)
+
+
 def irr(cf):
     """Row-wise IRR by bisection; cf[:, 0] < 0."""
     lo, hi = np.full(cf.shape[0], -0.99), np.full(cf.shape[0], 1.0)
@@ -114,9 +132,10 @@ def simulate(cfg, phi=None, detail=False):
     jun = np.zeros((n, T + 1))
     jun[:, 0] = -junior0
     target = c["reserve_years"] * ds
+    fxm = fx_paths(c.get("fx"), n, T, c["seed"])
     for y in range(T):
         a = pay[:, y] - c["opex"] * c["C"]  # opex first (shortfall absorbed by later cash)
-        need = ds + arr
+        need = ds * fxm[:, y] + arr
         sp = np.clip(a, 0, need)
         a = a - sp
         draw = np.minimum(res, need - sp)

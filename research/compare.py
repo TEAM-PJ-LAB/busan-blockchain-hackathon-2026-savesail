@@ -212,39 +212,63 @@ def settle(v, meth, margin):
 
 def judge():
     agg = load()
-    ba0 = np.concatenate([a["v"]["ba_r"] - a["v"]["ba_t"] for a in agg.values() if a["cfg"]["s"] == 0])
-    margin = float(np.percentile(ba0, 97.5)) if ba0.size else 0.0
-    rows, pool = [], {mt: dict(n0=0, fp=0, n1=0, over=0, pay=[], abs_err=[], over_amt=[], gap=[]) for mt in METHODS}
+    res = dict(conditions=len(agg), runs=int(sum(a["v"]["t"].size for a in agg.values())), grids=list(GRID_SET))
+    for key, keep in (("all", lambda cfg: True), ("no_dock", lambda cfg: not cfg.get("drydock", False))):
+        sub = {k: a for k, a in agg.items() if keep(a["cfg"])}
+        ba0 = np.concatenate([a["v"]["ba_r"] - a["v"]["ba_t"] for a in sub.values() if a["cfg"]["s"] == 0])
+        margin = float(np.percentile(ba0, 97.5))  # fitted on this subset's answers: the best case for BAS
+        rows, pool = judge_rows(sub, margin)
+        sfx = "" if key == "all" else "_no_dock"
+        res[f"margin_BAS{sfx}"] = round(margin * 100, 4)
+        res[f"summary{sfx}"] = summary(pool, rows)
+        if key == "all":
+            res["rows"] = rows
+    os.makedirs(RESULTS, exist_ok=True)
+    json.dump(res, open(f"{RESULTS}/compare.json", "w"), indent=1)
+    write_md(res)
+
+
+def judge_rows(agg, margin):
+    rows = []
+    pool = {mt: dict(n0=0, fp=0, n1=0, over=0, pay=[], abs_err=[], over_amt=[], gap=[], safe=0, nc=0) for mt in METHODS}
     for (g, ci), a in sorted(agg.items()):
         s = a["cfg"]["s"]
-        row = dict(grid=g, cond=ci, s=s, hetero=a["cfg"].get("hetero"), n=int(a["v"]["t"].size))
+        row = dict(grid=g, cond=ci, s=s, hetero=a["cfg"].get("hetero"), drydock=bool(a["cfg"].get("drydock", False)),
+                   n=int(a["v"]["t"].size))
         for mt in METHODS:
             r, x, t = settle(a["v"], mt, margin)
             e = (r - t) * 100
             d = dict(bias=round(float(e.mean()), 4), p95=round(float(np.percentile(np.abs(e), 95)), 4))
-            p = pool[mt]
-            p["abs_err"].append(float(np.abs(e).mean()))
+            q = pool[mt]
+            q["abs_err"].append(float(np.abs(e).mean()))
             if s == 0:
                 fp = int((x > 0).sum())
                 d["false_pay"] = round(fp / t.size, 5)
                 d["fp_fail"] = bool(too_high(fp, t.size, 0.025))
-                p["n0"] += t.size
-                p["fp"] += fp
+                q["n0"] += t.size
+                q["fp"] += fp
             else:
                 ov = int((x > t).sum())
                 pay = x / t
                 d.update(overpay=round(ov / t.size, 5), ov_fail=bool(too_high(ov, t.size, 0.025)),
-                         pay_mean=round(float(pay.mean()), 4), pay_sd=round(float(pay.std()), 4),
-            pay_p05=round(float(np.percentile(pay, 5)), 4),
+                         pay_mean=round(float(pay.mean()), 4), pay_p05=round(float(np.percentile(pay, 5)), 4),
                          pay_p95=round(float(np.percentile(pay, 95)), 4),
                          over_amt=round(float(np.maximum(pay - 1, 0).mean()), 4))
-                p["n1"] += t.size
-                p["over"] += ov
-                p["pay"].append(pay)
-                p["over_amt"].append(float(np.maximum(pay - 1, 0).mean()))
-                p["gap"].append(float(np.abs(pay - 1).mean()))
+                q["n1"] += t.size
+                q["over"] += ov
+                q["pay"].append(pay)
+                q["over_amt"].append(float(np.maximum(pay - 1, 0).mean()))
+                q["gap"].append(float(np.abs(pay - 1).mean()))
+            # safe in this condition: |bias| <= 0.10%p (M1) and no evidence of paying more than truth above 2.5% (M3/M4)
+            d["safe"] = bool(abs(d["bias"]) <= 0.10 and not d.get("fp_fail", False) and not d.get("ov_fail", False))
+            q["safe"] += d["safe"]
+            q["nc"] += 1
             row[mt] = d
         rows.append(row)
+    return rows, pool
+
+
+def summary(pool, rows):
     summ = {}
     for mt in METHODS:
         p = pool[mt]
@@ -258,23 +282,28 @@ def judge():
             over_amt=round(float(np.mean(p["over_amt"])), 4), abs_gap=round(float(np.mean(p["gap"])), 4),
             worst_bias=round(max(abs(d["bias"]) for d in per), 4), mean_abs_err=round(float(np.mean(p["abs_err"])), 4),
             fp_fail=sum(d.get("fp_fail", False) for d in per), ov_fail=sum(d.get("ov_fail", False) for d in per),
-            off_share=0.2 if mt in ("SS", "NB", "OCc", "OCp", "OCm") else 0.0)
-    res = dict(margin_BAS=round(margin * 100, 4), conditions=len(rows), runs=int(sum(r["n"] for r in rows)),
-               grids=list(GRID_SET), summary=summ, rows=rows)
-    os.makedirs(RESULTS, exist_ok=True)
-    json.dump(res, open(f"{RESULTS}/compare.json", "w"), indent=1)
+            safe=p["safe"], of=p["nc"], off_share=0.2 if mt in ("SS", "NB", "OCc", "OCp", "OCm") else 0.0)
+    return summ
+
+
+def write_md(res):
+    summ, rows, margin = res["summary"], res["rows"], res["margin_BAS"] / 100
     lab = dict(SS="SaveSail", NB="SaveSail 신조선", BA="전후 비교", BAS="전후 비교+안전 여유", OCc="ON/OFF 승무원 선택",
                OCp="ON/OFF 지급자 선택", OCm="ON/OFF 제조사 선택", FT="FEET식 전환 비교", MP="제조사 예측(약속과 실제가 같을 때)", MPr="제조사 예측(실제 성능 불확실성 반영)")
     md = ["# 경쟁 방식 비교 (compare.py)", "",
           f"격자 {'·'.join(GRID_SET)} {len(rows)}개 조건, 조건당 {rows[0]['n'] if rows else 0}회, 모든 방식이 같은 캠페인을 정산.",
           f"BAS 안전 여유(효과 0 조건 전후 비교 오차의 97.5백분위): {margin * 100:.3f}%p", "",
-          "| 방식 | 효과 0 잘못 지급 | 과다 지급(효과>0) | 투자자 몫 평균 | 몫 하위 5% | 몫 최대 | 평균 초과 지급 | 몫 오차 평균 | 최대 편향(%p) | OFF |",
-          "|---|---|---|---|---|---|---|---|---|---|"]
-    for mt in METHODS:
-        x = summ[mt]
-        md.append(f"| {lab[mt]} | {x['false_pay'] * 100:.2f}% | {x['overpay'] * 100:.2f}% | {x['pay_mean'] * 100:.1f}% | "
-                  f"{x['pay_p05'] * 100:.1f}% | {x['pay_max'] * 100:.0f}% | {x['over_amt'] * 100:.2f}% | "
-                  f"{x['abs_gap'] * 100:.1f}% | {x['worst_bias']:.3f} | {x['off_share'] * 100:.0f}% |")
+          "| 방식 | 안전 조건 | 효과 0 잘못 지급 | 과다 지급(효과>0) | 투자자 몫 평균 | 몫 하위 5% | 몫 최대 | 평균 초과 지급 | 몫 오차 평균 | 최대 편향(%p) | OFF |",
+          "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for title, sm in (("", summ), ("선체 청소 조건 제외", res["summary_no_dock"])):
+        if title:
+            md += ["", f"### {title} (BAS 안전 여유 {res['margin_BAS_no_dock']:.3f}%p)", "", md[5], md[6]]
+        for mt in METHODS:
+            x = sm[mt]
+            md.append(f"| {lab[mt]} | {x['safe']}/{x['of']} | {x['false_pay'] * 100:.2f}% | {x['overpay'] * 100:.2f}% | "
+                      f"{x['pay_mean'] * 100:.1f}% | {x['pay_p05'] * 100:.1f}% | {x['pay_max'] * 100:.0f}% | "
+                      f"{x['over_amt'] * 100:.2f}% | {x['abs_gap'] * 100:.1f}% | {x['worst_bias']:.3f} | {x['off_share'] * 100:.0f}% |")
+    md += ["", "안전 조건: 편향 ≤ 0.10%p이고 효과 0 잘못 지급·과다 지급이 2.5%를 넘는다는 근거가 없는(단측 이항 0.1%) 조건 수."]
     open(f"{RESULTS}/compare.md", "w").write("\n".join(md) + "\n")
     print("\n".join(md))
 

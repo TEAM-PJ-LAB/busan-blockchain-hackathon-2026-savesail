@@ -1,0 +1,122 @@
+{
+ "phi": 0.785,
+ "rows": {
+  "flat": {
+   "flat750": {
+    "senior_loss": 0.0,
+    "junior_irr_med": 12.03
+   },
+   "drop600": {
+    "senior_loss": 0.0,
+    "junior_irr_med": 6.29
+   },
+   "drop460": {
+    "senior_loss": 0.035,
+    "junior_irr_med": -0.29
+   },
+   "ou": {
+    "senior_loss": 0.01,
+    "junior_irr_med": 11.99
+   },
+   "spike": {
+    "senior_loss": 0.0,
+    "junior_irr_med": 17.3
+   }
+  },
+  "krw_up10": {
+   "flat750": {
+    "senior_loss": 0.0,
+    "junior_irr_med": 11.65
+   },
+   "drop600": {
+    "senior_loss": 0.0,
+    "junior_irr_med": 5.82
+   },
+   "drop460": {
+    "senior_loss": 0.065,
+    "junior_irr_med": -0.87
+   },
+   "ou": {
+    "senior_loss": 0.015,
+    "junior_irr_med": 11.6
+   },
+   "spike": {
+    "senior_loss": 0.0,
+    "junior_irr_med": 16.92
+   }
+  },
+  "krw_up20": {
+   "flat750": {
+    "senior_loss": 0.0,
+    "junior_irr_med": 11.16
+   },
+   "drop600": {
+    "senior_loss": 0.005,
+    "junior_irr_med": 5.24
+   },
+   "drop460": {
+    "senior_loss": 0.155,
+    "junior_irr_med": -1.62
+   },
+   "ou": {
+    "senior_loss": 0.04,
+    "junior_irr_med": 11.11
+   },
+   "spike": {
+    "senior_loss": 0.0,
+    "junior_irr_med": 16.45
+   }
+  },
+  "krw_up30": {
+   "flat750": {
+    "senior_loss": 0.0,
+    "junior_irr_med": 10.52
+   },
+   "drop600": {
+    "senior_loss": 0.025,
+    "junior_irr_med": 4.48
+   },
+   "drop460": {
+    "senior_loss": 0.42,
+    "junior_irr_med": -2.6
+   },
+   "ou": {
+    "senior_loss": 0.125,
+    "junior_irr_med": 10.47
+   },
+   "spike": {
+    "senior_loss": 0.0,
+    "junior_irr_med": 15.83
+   }
+  },
+  "rw10": {
+   "flat750": {
+    "senior_loss": 0.0,
+    "junior_irr_med": 11.91
+   },
+   "drop600": {
+    "senior_loss": 0.005,
+    "junior_irr_med": 6.14
+   },
+   "drop460": {
+    "senior_loss": 0.175,
+    "junior_irr_med": -0.42
+   },
+   "ou": {
+    "senior_loss": 0.05,
+    "junior_irr_med": 11.93
+   },
+   "spike": {
+    "senior_loss": 0.0,
+    "junior_irr_med": 17.2
+   }
+  }
+ },
+ "worst": {
+  "flat": 0.035,
+  "krw_up10": 0.065,
+  "krw_up20": 0.155,
+  "krw_up30": 0.42,
+  "rw10": 0.175
+ }
+}
