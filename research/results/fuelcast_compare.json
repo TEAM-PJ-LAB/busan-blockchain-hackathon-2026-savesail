@@ -1,0 +1,506 @@
+{
+ "reps": 2000,
+ "rows": [
+  {
+   "BA": {
+    "bias": -2.5958,
+    "settled": 0,
+    "truth": 0.0
+   },
+   "FT": {
+    "bias": -0.0236,
+    "false_pay": 0.321,
+    "fp_fail": true
+   },
+   "MPr": {
+    "bias": 7.1358,
+    "false_pay": 1.0,
+    "fp_fail": true
+   },
+   "OCc": {
+    "bias": 0.6291,
+    "false_pay": 0.002,
+    "fp_fail": false
+   },
+   "OCm": {
+    "bias": 1.8376,
+    "false_pay": 1.0,
+    "fp_fail": true
+   },
+   "OCp": {
+    "bias": -2.0698,
+    "false_pay": 0.0,
+    "fp_fail": false
+   },
+   "SS": {
+    "bias": 0.0083,
+    "false_pay": 0.013,
+    "fp_fail": false
+   },
+   "s": 0.0,
+   "ship": "CPS_Poseidon",
+   "t0": 1200
+  },
+  {
+   "BA": {
+    "bias": -2.5158,
+    "pay": 0.1841,
+    "settled": 0.5677,
+    "truth": 3.0834
+   },
+   "FT": {
+    "bias": -2.3957,
+    "ov_fail": false,
+    "overpay": 0.0,
+    "pay_mean": 0.3518,
+    "pay_p05": 0.3158
+   },
+   "MPr": {
+    "bias": 0.0086,
+    "ov_fail": true,
+    "overpay": 0.439,
+    "pay_mean": 1.0028,
+    "pay_p05": 0.5673
+   },
+   "OCc": {
+    "bias": 0.6119,
+    "ov_fail": false,
+    "overpay": 0.001,
+    "pay_mean": 0.8807,
+    "pay_p05": 0.8146
+   },
+   "OCm": {
+    "bias": 1.7782,
+    "ov_fail": true,
+    "overpay": 1.0,
+    "pay_mean": 1.2358,
+    "pay_p05": 1.2358
+   },
+   "OCp": {
+    "bias": -2.0051,
+    "ov_fail": false,
+    "overpay": 0.0,
+    "pay_mean": 0.0229,
+    "pay_p05": 0.0229
+   },
+   "SS": {
+    "bias": 0.0028,
+    "ov_fail": false,
+    "overpay": 0.015,
+    "pay_mean": 0.6536,
+    "pay_p05": 0.3966
+   },
+   "s": 0.03,
+   "ship": "CPS_Poseidon",
+   "t0": 1200
+  },
+  {
+   "BA": {
+    "bias": -2.4103,
+    "pay": 0.6627,
+    "settled": 4.7352,
+    "truth": 7.1456
+   },
+   "FT": {
+    "bias": -5.4996,
+    "ov_fail": false,
+    "overpay": 0.0,
+    "pay_mean": 0.3576,
+    "pay_p05": 0.3331
+   },
+   "MPr": {
+    "bias": 0.1954,
+    "ov_fail": true,
+    "overpay": 0.451,
+    "pay_mean": 1.0312,
+    "pay_p05": 0.5407
+   },
+   "OCc": {
+    "bias": 0.5782,
+    "ov_fail": false,
+    "overpay": 0.0025,
+    "pay_mean": 0.9507,
+    "pay_p05": 0.9249
+   },
+   "OCm": {
+    "bias": 1.7002,
+    "ov_fail": true,
+    "overpay": 1.0,
+    "pay_mean": 1.0974,
+    "pay_p05": 1.0974
+   },
+   "OCp": {
+    "bias": -1.9195,
+    "ov_fail": false,
+    "overpay": 0.0,
+    "pay_mean": 0.5974,
+    "pay_p05": 0.5974
+   },
+   "SS": {
+    "bias": -0.002,
+    "ov_fail": false,
+    "overpay": 0.013,
+    "pay_mean": 0.8565,
+    "pay_p05": 0.7523
+   },
+   "s": 0.07,
+   "ship": "CPS_Poseidon",
+   "t0": 1200
+  },
+  {
+   "BA": {
+    "bias": -2.9292,
+    "settled": 0,
+    "truth": 0.0
+   },
+   "FT": {
+    "bias": -0.0176,
+    "false_pay": 0.33,
+    "fp_fail": true
+   },
+   "MPr": {
+    "bias": 7.4124,
+    "false_pay": 1.0,
+    "fp_fail": true
+   },
+   "OCc": {
+    "bias": 0.4658,
+    "false_pay": 0.0,
+    "fp_fail": false
+   },
+   "OCm": {
+    "bias": 1.8618,
+    "false_pay": 1.0,
+    "fp_fail": true
+   },
+   "OCp": {
+    "bias": -1.6611,
+    "false_pay": 0.0,
+    "fp_fail": false
+   },
+   "SS": {
+    "bias": 0.0051,
+    "false_pay": 0.0125,
+    "fp_fail": false
+   },
+   "s": 0.0,
+   "ship": "CPS_Poseidon",
+   "t0": 1455
+  },
+  {
+   "BA": {
+    "bias": -2.8362,
+    "pay": 0.1069,
+    "settled": 0.3393,
+    "truth": 3.1755
+   },
+   "FT": {
+    "bias": -1.0441,
+    "ov_fail": false,
+    "overpay": 0.0,
+    "pay_mean": 0.719,
+    "pay_p05": 0.6639
+   },
+   "MPr": {
+    "bias": 0.0241,
+    "ov_fail": true,
+    "overpay": 0.438,
+    "pay_mean": 1.0076,
+    "pay_p05": 0.5649
+   },
+   "OCc": {
+    "bias": 0.4443,
+    "ov_fail": false,
+    "overpay": 0.0,
+    "pay_mean": 0.8609,
+    "pay_p05": 0.7955
+   },
+   "OCm": {
+    "bias": 1.8016,
+    "ov_fail": true,
+    "overpay": 1.0,
+    "pay_mean": 1.2509,
+    "pay_p05": 1.2509
+   },
+   "OCp": {
+    "bias": -1.6068,
+    "ov_fail": false,
+    "overpay": 0.0,
+    "pay_mean": 0.1801,
+    "pay_p05": 0.1801
+   },
+   "SS": {
+    "bias": 0.0059,
+    "ov_fail": false,
+    "overpay": 0.014,
+    "pay_mean": 0.6789,
+    "pay_p05": 0.4408
+   },
+   "s": 0.03,
+   "ship": "CPS_Poseidon",
+   "t0": 1455
+  },
+  {
+   "BA": {
+    "bias": -2.7133,
+    "pay": 0.6319,
+    "settled": 4.657,
+    "truth": 7.3703
+   },
+   "FT": {
+    "bias": -2.3752,
+    "ov_fail": false,
+    "overpay": 0.0,
+    "pay_mean": 0.7245,
+    "pay_p05": 0.6683
+   },
+   "MPr": {
+    "bias": 0.593,
+    "ov_fail": true,
+    "overpay": 0.4485,
+    "pay_mean": 1.082,
+    "pay_p05": 0.53
+   },
+   "OCc": {
+    "bias": 0.422,
+    "ov_fail": false,
+    "overpay": 0.0005,
+    "pay_mean": 0.9431,
+    "pay_p05": 0.9158
+   },
+   "OCm": {
+    "bias": 1.7216,
+    "ov_fail": true,
+    "overpay": 1.0,
+    "pay_mean": 1.1029,
+    "pay_p05": 1.1029
+   },
+   "OCp": {
+    "bias": -1.5352,
+    "ov_fail": false,
+    "overpay": 0.0,
+    "pay_mean": 0.6621,
+    "pay_p05": 0.6621
+   },
+   "SS": {
+    "bias": -0.0164,
+    "ov_fail": false,
+    "overpay": 0.011,
+    "pay_mean": 0.8646,
+    "pay_p05": 0.7695
+   },
+   "s": 0.07,
+   "ship": "CPS_Poseidon",
+   "t0": 1455
+  },
+  {
+   "BA": {
+    "bias": -2.201,
+    "settled": 0,
+    "truth": 0.0
+   },
+   "FT": {
+    "bias": 0.1577,
+    "false_pay": 0.999,
+    "fp_fail": true
+   },
+   "MPr": {
+    "bias": 7.6859,
+    "false_pay": 1.0,
+    "fp_fail": true
+   },
+   "OCc": {
+    "bias": 0.599,
+    "false_pay": 0.0035,
+    "fp_fail": false
+   },
+   "OCm": {
+    "bias": 1.5237,
+    "false_pay": 1.0,
+    "fp_fail": true
+   },
+   "OCp": {
+    "bias": -1.5874,
+    "false_pay": 0.0,
+    "fp_fail": false
+   },
+   "SS": {
+    "bias": -0.0048,
+    "false_pay": 0.007,
+    "fp_fail": false
+   },
+   "s": 0.0,
+   "ship": "CPS_Poseidon",
+   "t0": 1710
+  },
+  {
+   "BA": {
+    "bias": -2.1293,
+    "pay": 0.3469,
+    "settled": 1.1309,
+    "truth": 3.2602
+   },
+   "FT": {
+    "bias": -1.0435,
+    "ov_fail": false,
+    "overpay": 0.0,
+    "pay_mean": 0.726,
+    "pay_p05": 0.6701
+   },
+   "MPr": {
+    "bias": 0.032,
+    "ov_fail": true,
+    "overpay": 0.451,
+    "pay_mean": 1.0098,
+    "pay_p05": 0.5682
+   },
+   "OCc": {
+    "bias": 0.5644,
+    "ov_fail": false,
+    "overpay": 0.003,
+    "pay_mean": 0.8914,
+    "pay_p05": 0.8254
+   },
+   "OCm": {
+    "bias": 1.4731,
+    "ov_fail": true,
+    "overpay": 1.0,
+    "pay_mean": 1.1347,
+    "pay_p05": 1.1347
+   },
+   "OCp": {
+    "bias": -1.5354,
+    "ov_fail": false,
+    "overpay": 0.0,
+    "pay_mean": 0.2022,
+    "pay_p05": 0.2022
+   },
+   "SS": {
+    "bias": -0.0068,
+    "ov_fail": false,
+    "overpay": 0.0055,
+    "pay_mean": 0.6767,
+    "pay_p05": 0.4581
+   },
+   "s": 0.03,
+   "ship": "CPS_Poseidon",
+   "t0": 1710
+  },
+  {
+   "BA": {
+    "bias": -2.0356,
+    "pay": 0.7291,
+    "settled": 5.4794,
+    "truth": 7.515
+   },
+   "FT": {
+    "bias": -2.5386,
+    "ov_fail": false,
+    "overpay": 0.0,
+    "pay_mean": 0.7107,
+    "pay_p05": 0.6532
+   },
+   "MPr": {
+    "bias": 0.7024,
+    "ov_fail": true,
+    "overpay": 0.471,
+    "pay_mean": 1.0989,
+    "pay_p05": 0.5477
+   },
+   "OCc": {
+    "bias": 0.5392,
+    "ov_fail": false,
+    "overpay": 0.0025,
+    "pay_mean": 0.9558,
+    "pay_p05": 0.9286
+   },
+   "OCm": {
+    "bias": 1.4066,
+    "ov_fail": true,
+    "overpay": 1.0,
+    "pay_mean": 1.0556,
+    "pay_p05": 1.0556
+   },
+   "OCp": {
+    "bias": -1.4675,
+    "ov_fail": false,
+    "overpay": 0.0,
+    "pay_mean": 0.6694,
+    "pay_p05": 0.6694
+   },
+   "SS": {
+    "bias": -0.0068,
+    "ov_fail": false,
+    "overpay": 0.007,
+    "pay_mean": 0.8657,
+    "pay_p05": 0.779
+   },
+   "s": 0.07,
+   "ship": "CPS_Poseidon",
+   "t0": 1710
+  }
+ ],
+ "seed": 20261129,
+ "summary": {
+  "BA": {
+   "false_pay": 0.0,
+   "max_abs_bias": 2.9292,
+   "pay": [
+    0.1841,
+    0.6627,
+    0.1069,
+    0.6319,
+    0.3469,
+    0.7291
+   ]
+  },
+  "FT": {
+   "fails": 3,
+   "max_abs_bias": 5.4996,
+   "max_false_pay": 0.999,
+   "max_overpay": 0.0,
+   "max_pay": 0.726,
+   "min_pay": 0.3518
+  },
+  "MPr": {
+   "fails": 9,
+   "max_abs_bias": 7.6859,
+   "max_false_pay": 1.0,
+   "max_overpay": 0.471,
+   "max_pay": 1.0989,
+   "min_pay": 1.0028
+  },
+  "OCc": {
+   "fails": 0,
+   "max_abs_bias": 0.6291,
+   "max_false_pay": 0.0035,
+   "max_overpay": 0.003,
+   "max_pay": 0.9558,
+   "min_pay": 0.8609
+  },
+  "OCm": {
+   "fails": 9,
+   "max_abs_bias": 1.8618,
+   "max_false_pay": 1.0,
+   "max_overpay": 1.0,
+   "max_pay": 1.2509,
+   "min_pay": 1.0556
+  },
+  "OCp": {
+   "fails": 0,
+   "max_abs_bias": 2.0698,
+   "max_false_pay": 0.0,
+   "max_overpay": 0.0,
+   "max_pay": 0.6694,
+   "min_pay": 0.0229
+  },
+  "SS": {
+   "fails": 0,
+   "max_abs_bias": 0.0164,
+   "max_false_pay": 0.013,
+   "max_overpay": 0.015,
+   "max_pay": 0.8657,
+   "min_pay": 0.6536
+  }
+ }
+}
