@@ -14,6 +14,11 @@ rows reproduce results/judgement.json run for run and every other method is pair
   OCp   picked by the payer, who watches the ship's performance monitor: OFF at the first block start whose last hour
         ran better than the model (savings look smaller). Estimator and bound as SS
   OCm   picked by the maker / investor side: OFF at the first block start whose last hour ran worse
+  FT    FEET-type on/off transition analysis (GCMD methodology for the FEET pay-as-you-save fund, LR review 2026-11:
+        on/off transitions during normal operation, screened for consistent conditions, no published interval): the
+        crew's schedule (OCc), each OFF block compared with the adjacent ON blocks whose independent wind (+-1 m/s),
+        wind angle (+-15 deg) and speed (+-0.2 kn) match, metered fuel, no baseline model, point estimate. Our
+        reconstruction from the public descriptions; the method's details are not published
   MP    maker's prediction: claimed sail thrust curve x measured weather, converted to fuel with the shop-test SFOC
         curve; no baseline, no OFF. The claim equals the real effect (a sail performing as promised). On effect-0
         conditions the sail does nothing while the claim stays at the 6% nominal
@@ -44,7 +49,7 @@ RESULTS = os.environ.get("SAVESAIL_RESULTS", "results")
 GRID_SET = ("A", "B", "D")
 REPS, CHUNK = 2000, 250
 MP_NOMINAL = 0.06
-METHODS = ("SS", "NB", "BA", "BAS", "OCc", "OCp", "OCm", "MP", "MPr")
+METHODS = ("SS", "NB", "BA", "BAS", "OCc", "OCp", "OCm", "FT", "MP", "MPr")
 PERF_SD = 0.30  # econ.BASE perf_sd
 
 
@@ -67,6 +72,28 @@ def chosen(st, rule, rng):
     return st["blk"] == j[st["grp"]]
 
 
+def transitions(st, off):
+    """FT estimate on the schedule `off`: adjacent ON/OFF block pairs with matching conditions, metered fuel."""
+    c, camp, ng, G, L = st["c"], st["camp"], st["ng"], st["c"]["G"], st["c"]["L"]
+    ell_a = st["ell"][camp] * (1 - st["s_h"] * ~off)
+    meas = m.fuel_of(c, st, ell_a, camp) * st["m_fuel"][camp]
+    w = st["tw"] * st["obs"][camp]
+    nb = ng * G
+    cell = np.repeat(np.arange(nb), L)
+    sw = np.bincount(cell, w, nb)
+    mean = lambda x: np.bincount(cell, x * w, nb) / np.where(sw > 0, sw, np.nan)  # noqa: E731
+    f, u, th, v = mean(meas), mean(st["Uref"][camp]), mean(st["thref"][camp]), mean(st["Vind"][camp])
+    d, b_off = mean(st["D"][camp]), np.bincount(cell, off, nb) > 0
+    i = np.arange(nb - 1)
+    pair = (b_off[i] != b_off[i + 1]) & (np.abs(u[i] - u[i + 1]) <= 1.0) & (np.abs(th[i] - th[i + 1]) <= 15) & \
+        (np.abs(v[i] - v[i + 1]) <= 0.2) & (d[i] == d[i + 1]) & np.isfinite(f[i]) & np.isfinite(f[i + 1])
+    if not pair.any():
+        return 0.0, 0
+    on_i = np.where(b_off[i], i + 1, i)[pair]
+    off_i = np.where(b_off[i], i, i + 1)[pair]
+    return float(1 - f[on_i].sum() / f[off_i].sum()), int(pair.sum())
+
+
 def maker_prediction(st, kappa):
     c, camp = st["c"], st["camp"]
     ell_n = st["ell"][camp]
@@ -87,7 +114,7 @@ def chunk_job(args):
     grid, ci, cond, rep0, n = args
     c = dict(m.BASE, **cond)
     out = {k: [] for k in ("t", "ss_r", "ss_lb", "nb_r", "nb_lb", "ba_r", "ba_t", "mp", "mpr", "mp_t",
-                           "occ_r", "occ_lb", "occ_t", "ocp_r", "ocp_lb", "ocp_t", "ocm_r", "ocm_lb", "ocm_t")}
+                           "occ_r", "occ_lb", "occ_t", "ocp_r", "ocp_lb", "ocp_t", "ocm_r", "ocm_lb", "ocm_t", "ft", "ft_n")}
     R = lambda x: round(float(x), 6)
     for j in range(rep0, rep0 + n):
         sd = seed_base(grid, ci) + j
@@ -103,7 +130,12 @@ def chunk_job(args):
         out["nb_lb"].append(R(nb["lb"]))
         rng = np.random.default_rng(sd + 3_333_333)
         for key, rule in (("occ", "conv"), ("ocp", "payer"), ("ocm", "maker")):
-            a = m.evaluate(dict(st, is_off=chosen(st, rule, rng)))
+            off_c = chosen(st, rule, rng)
+            a = m.evaluate(dict(st, is_off=off_c))
+            if key == "occ":  # FEET-type transition analysis on the crew's schedule
+                ft, npair = transitions(st, off_c)
+                out["ft"].append(R(ft))
+                out["ft_n"].append(npair)
             out[f"{key}_r"].append(R(a["r"]))
             out[f"{key}_lb"].append(R(a["lb"]))
             out[f"{key}_t"].append(R(a["truth"]))
@@ -169,6 +201,8 @@ def settle(v, meth, margin):
     if meth in ("OCc", "OCp", "OCm"):
         k = meth.lower()
         return v[f"{k}_r"], np.maximum(v[f"{k}_lb"], 0), v[f"{k}_t"]
+    if meth == "FT":
+        return v["ft"], np.maximum(v["ft"], 0), v["occ_t"]
     if meth == "MP":
         return v["mp"], np.maximum(v["mp"], 0), v["mp_t"]
     if meth == "MPr":
@@ -200,7 +234,8 @@ def judge():
                 ov = int((x > t).sum())
                 pay = x / t
                 d.update(overpay=round(ov / t.size, 5), ov_fail=bool(too_high(ov, t.size, 0.025)),
-                         pay_mean=round(float(pay.mean()), 4), pay_p05=round(float(np.percentile(pay, 5)), 4),
+                         pay_mean=round(float(pay.mean()), 4), pay_sd=round(float(pay.std()), 4),
+            pay_p05=round(float(np.percentile(pay, 5)), 4),
                          pay_p95=round(float(np.percentile(pay, 95)), 4),
                          over_amt=round(float(np.maximum(pay - 1, 0).mean()), 4))
                 p["n1"] += t.size
@@ -217,7 +252,8 @@ def judge():
         per = [r[mt] for r in rows]
         summ[mt] = dict(
             false_pay=round(p["fp"] / max(p["n0"], 1), 5), overpay=round(p["over"] / max(p["n1"], 1), 5),
-            pay_mean=round(float(pay.mean()), 4), pay_p05=round(float(np.percentile(pay, 5)), 4),
+            pay_mean=round(float(pay.mean()), 4), pay_sd=round(float(pay.std()), 4),
+            pay_p05=round(float(np.percentile(pay, 5)), 4),
             pay_p01=round(float(np.percentile(pay, 1)), 4), pay_max=round(float(pay.max()), 4),
             over_amt=round(float(np.mean(p["over_amt"])), 4), abs_gap=round(float(np.mean(p["gap"])), 4),
             worst_bias=round(max(abs(d["bias"]) for d in per), 4), mean_abs_err=round(float(np.mean(p["abs_err"])), 4),
@@ -228,7 +264,7 @@ def judge():
     os.makedirs(RESULTS, exist_ok=True)
     json.dump(res, open(f"{RESULTS}/compare.json", "w"), indent=1)
     lab = dict(SS="SaveSail", NB="SaveSail 신조선", BA="전후 비교", BAS="전후 비교+안전 여유", OCc="ON/OFF 승무원 선택",
-               OCp="ON/OFF 지급자 선택", OCm="ON/OFF 제조사 선택", MP="제조사 예측(약속과 실제가 같을 때)", MPr="제조사 예측(실제 성능 불확실성 반영)")
+               OCp="ON/OFF 지급자 선택", OCm="ON/OFF 제조사 선택", FT="FEET식 전환 비교", MP="제조사 예측(약속과 실제가 같을 때)", MPr="제조사 예측(실제 성능 불확실성 반영)")
     md = ["# 경쟁 방식 비교 (compare.py)", "",
           f"격자 {'·'.join(GRID_SET)} {len(rows)}개 조건, 조건당 {rows[0]['n'] if rows else 0}회, 모든 방식이 같은 캠페인을 정산.",
           f"BAS 안전 여유(효과 0 조건 전후 비교 오차의 97.5백분위): {margin * 100:.3f}%p", "",
