@@ -3,7 +3,7 @@
 **선박 풍력 세일을 선사 초기 비용 없이 달고, 검증된 연료 절감액으로만 갚는 실물자산 금융**
 
 > 부산 블록체인 해커톤 2026 · Busan RWA 트랙 · Team PJ
-> 상태(2026-11-28): 솔라나 프로그램 20개 명령(P0 15 + 토큰화 P1 5) 구현·테스트 완료, 오프체인 검증기·실행기·웹 완료, 측정 격자 A~D·경제성 모의실험 완료, 공개 실선박 데이터 시험 9개 조건 통과(5.3절), devnet 전체 흐름 3회 연속 성공(P1 포함 현재 바이너리, 회당 525건, 1,494~1,524초), devnet에서 Token-2022 수익권 토큰 + Token ACL 허용 목록 동작 확인([`docs/deployments.md`](docs/deployments.md))
+> 상태(2026-11-28): 솔라나 프로그램 20개 명령(P0 15 + 토큰화 P1 5) 구현·테스트 완료, 오프체인 검증기·실행기·웹 완료, 측정 격자 A~D·경제성 모의실험 완료, 공개 실선박 데이터 시험 9개 조건 통과(5.3절), 설치 전 데이터가 없는 신조선 모드 모의실험 통과(5.4절), devnet 전체 흐름 3회 연속 성공(P1 포함 현재 바이너리, 회당 525건, 1,494~1,524초), devnet에서 Token-2022 수익권 토큰 + Token ACL 허용 목록 동작 확인([`docs/deployments.md`](docs/deployments.md))
 
 | | |
 |---|---|
@@ -314,7 +314,7 @@ sequenceDiagram
 
 세일을 켜고 끈 실선 원자료는 공개된 것이 없다(4.1절). 그래서 세일이 없는 실제 선박의 공개 운항 데이터 FuelCast [[41]](#14-참고-자료)를 쓰고, 세일만 넣었다. 축동력·속력·바람·파고는 그 배의 실제 기록 그대로 두고, 무작위 일정의 ON 블록에만 정해진 크기의 세일 효과(바람 연동 0·3·7%)를 넣었다. 그다음 5.1절과 같은 추정기·하한·판정 규칙을 적용했다(`research/fuelcast_check.py` → `research/results/fuelcast.json`). 원자료는 라이선스(CC BY-NC-ND 4.0) 때문에 저장소에 넣지 않았다.
 
-- **대상:** 3척 중 6노트 이상 항해가 3,000시간 이상인 1척(CPS_Poseidon, 3,521<!--n:fuelcast.json:ships.CPS_Poseidon.sailing_hours:.0f--> 항해시간). 나머지 2척은 931<!--n:fuelcast.json:ships.CPS_Triton.sailing_hours:.0f-->시간·80<!--n:fuelcast.json:ships.OSS_Ceto.sailing_hours:.0f-->시간이라 뺐다.
+- **대상:** 3척 중 6노트 이상 항해가 3,000시간 이상인 1척(CPS_Poseidon, 3521<!--n:fuelcast.json:ships.CPS_Poseidon.sailing_hours:.0f--> 항해시간). 나머지 2척은 931<!--n:fuelcast.json:ships.CPS_Triton.sailing_hours:.0f-->시간·80<!--n:fuelcast.json:ships.OSS_Ceto.sailing_hours:.0f-->시간이라 뺐다.
 - **설계:** 캠페인 1,800 항해시간(120그룹)을 시작점 세 곳에 두고, 그 앞의 1,200~1,710시간으로 기준 모델을 학습했다. 요구 범위의 학습 3,600시간보다 짧아 방법에 불리한 조건이다. 조건 9<!--n:fuelcast.json:summary.conditions:.0f-->개마다 무작위 일정 2,000회를 돌렸다.
 
 | 지표 | 결과 | 기준 |
@@ -331,6 +331,64 @@ sequenceDiagram
 **데이터 결함과 처리.** 원자료의 프로펠러 축동력 합계 열은 우현 계측기가 빠진 시간에 그 값을 0으로 더해, 그 시간대 합계가 절반 정도로 찍혀 있었다. 계측기 결측은 결측(C16)이므로 두 계측기가 모두 있는 시간만 썼다. 결함 데이터로 한 첫 실행은 결과로 쓰지 않았다. 이 처리와 학습 시간 하한(1,800 → 1,200시간)은 고친 데이터의 결과를 보기 전에 정했고, 스크립트 머리말에 남겼다.
 
 **한계.** 1척뿐이고, 이 배는 세일 주 대상(벌크선·유조선)이 아닌 6~12노트 쌍추진 선박이다. 세일 효과는 넣은 것이라 실제 세일의 전환 과도 응답과 선체 상호작용은 없다. 실제 세일 데이터는 섭외 중인 선사 실증 데이터로 다시 확인한다(9.4절).
+
+### 5.4 신조선 모드: 설치 전 데이터가 없는 배
+
+**문제.** 5.1~5.3절의 방법은 캠페인을 시작하기 전에 설치 전 학습 데이터 3,600 항해시간이 있어야 한다(PRD C16). 그런데 2026년 6월 기준 풍력 보조 추진 장치를 단 대형 상선 107척 가운데 46척은 처음부터 세일을 달고 건조됐다 [[42]](#14-참고-자료). HMM이 발레와 계약한 로터세일 선박도 신조선이다 [[39]](#14-참고-자료). 이런 배는 세일 없이 달린 기록이 없어서, 기준 모델을 학습할 자료도 신뢰구간을 잴 자료도 없다.
+
+**바꾼 것(PRD C28).** 일정, 추정식, 조작 검사, 정산 규칙은 그대로 두고 두 가지만 바꾼다.
+
+1. **기준 모델: 캠페인 자신의 OFF 블록으로 학습한다.** OFF 블록은 세일을 끈 시간이라 세일 없는 연료가 그대로 찍힌다. 그룹을 시간 순서대로 5묶음으로 나누고, 각 묶음은 나머지 4묶음의 OFF 블록으로 학습한 모델로만 예측한다(교차 적합). 그래서 어느 그룹의 예측도 그 그룹의 OFF 위치에 기대지 않는다.
+2. **신뢰구간: 무작위 배정 자체에서 구한다.** 그룹마다 OFF 블록은 5자리 중 어디에나 올 수 있었다. 추정치의 분산은 OFF 자리가 바뀔 때 추정치가 얼마나 움직이는지로 정해지고, 이는 세일 없는 연료가 그룹 안에서 얼마나 퍼져 있는지에 달려 있다. 그 퍼짐은 이웃한 두 그룹의 OFF 블록끼리 비교해 잰다(설계 기반 분산). 그 추정의 불확실성은 t 분위수의 자유도로 반영한다.
+
+**시험.** 격자 NA~ND는 5.1절 A~D와 조건과 난수 시드가 같고, 기준 모델과 신뢰구간만 신조선 모드로 바꿨다. 반복 횟수, 조작 137가지, 판정 규칙(PRD 1.3절)도 같다.
+
+| 기준 | 내용 | NA | NB | NC | ND |
+|---|---|---|---|---|---|
+| M1 | 편향 ≤ 0.10%p | 10<!--n:newbuild/judgement.json:summary.pass.NA.M1:.0f-->/10<!--n:newbuild/judgement.json:summary.of.NA.M1:.0f--> | 48<!--n:newbuild/judgement.json:summary.pass.NB.M1:.0f-->/48<!--n:newbuild/judgement.json:summary.of.NB.M1:.0f--> | 300<!--n:newbuild/judgement.json:summary.pass.NC.M1:.0f-->/300<!--n:newbuild/judgement.json:summary.of.NC.M1:.0f--> | 128<!--n:newbuild/judgement.json:summary.pass.ND.M1:.0f-->/128<!--n:newbuild/judgement.json:summary.of.ND.M1:.0f--> |
+| M2 | 오차 95백분위 | 10<!--n:newbuild/judgement.json:summary.pass.NA.M2:.0f-->/10<!--n:newbuild/judgement.json:summary.of.NA.M2:.0f--> | 42<!--n:newbuild/judgement.json:summary.pass.NB.M2:.0f-->/42<!--n:newbuild/judgement.json:summary.of.NB.M2:.0f--> | 38<!--n:newbuild/judgement.json:summary.pass.NC.M2:.0f-->/38<!--n:newbuild/judgement.json:summary.of.NC.M2:.0f--> | 32<!--n:newbuild/judgement.json:summary.pass.ND.M2:.0f-->/32<!--n:newbuild/judgement.json:summary.of.ND.M2:.0f--> |
+| M3 | 효과 0 잘못 지급 | 2<!--n:newbuild/judgement.json:summary.pass.NA.M3:.0f-->/2<!--n:newbuild/judgement.json:summary.of.NA.M3:.0f--> | 24<!--n:newbuild/judgement.json:summary.pass.NB.M3:.0f-->/24<!--n:newbuild/judgement.json:summary.of.NB.M3:.0f--> | 90<!--n:newbuild/judgement.json:summary.pass.NC.M3:.0f-->/90<!--n:newbuild/judgement.json:summary.of.NC.M3:.0f--> | 64<!--n:newbuild/judgement.json:summary.pass.ND.M3:.0f-->/64<!--n:newbuild/judgement.json:summary.of.ND.M3:.0f--> |
+| M4 | 하한 ≤ 참값 | 8<!--n:newbuild/judgement.json:summary.pass.NA.M4:.0f-->/8<!--n:newbuild/judgement.json:summary.of.NA.M4:.0f--> | 24<!--n:newbuild/judgement.json:summary.pass.NB.M4:.0f-->/24<!--n:newbuild/judgement.json:summary.of.NB.M4:.0f--> | 210<!--n:newbuild/judgement.json:summary.pass.NC.M4:.0f-->/210<!--n:newbuild/judgement.json:summary.of.NC.M4:.0f--> | 64<!--n:newbuild/judgement.json:summary.pass.ND.M4:.0f-->/64<!--n:newbuild/judgement.json:summary.of.ND.M4:.0f--> |
+| M5 | 투자자 몫 | 6<!--n:newbuild/judgement.json:summary.pass.NA.M5:.0f-->/6<!--n:newbuild/judgement.json:summary.of.NA.M5:.0f--> | 21<!--n:newbuild/judgement.json:summary.pass.NB.M5:.0f-->/21<!--n:newbuild/judgement.json:summary.of.NB.M5:.0f--> | 13<!--n:newbuild/judgement.json:summary.pass.NC.M5:.0f-->/13<!--n:newbuild/judgement.json:summary.of.NC.M5:.0f--> | 16<!--n:newbuild/judgement.json:summary.pass.ND.M5:.0f-->/16<!--n:newbuild/judgement.json:summary.of.ND.M5:.0f--> |
+| M6-3 | 강풍 안전 예외 | 8<!--n:newbuild/judgement.json:summary.pass.NA.M6-3:.0f-->/8<!--n:newbuild/judgement.json:summary.of.NA.M6-3:.0f--> | 24<!--n:newbuild/judgement.json:summary.pass.NB.M6-3:.0f-->/24<!--n:newbuild/judgement.json:summary.of.NB.M6-3:.0f--> | 210<!--n:newbuild/judgement.json:summary.pass.NC.M6-3:.0f-->/210<!--n:newbuild/judgement.json:summary.of.NC.M6-3:.0f--> | 64<!--n:newbuild/judgement.json:summary.pass.ND.M6-3:.0f-->/64<!--n:newbuild/judgement.json:summary.of.ND.M6-3:.0f--> |
+| M7 | OFF 위반 | 8<!--n:newbuild/judgement.json:summary.pass.NA.M7:.0f-->/8<!--n:newbuild/judgement.json:summary.of.NA.M7:.0f--> | 24<!--n:newbuild/judgement.json:summary.pass.NB.M7:.0f-->/24<!--n:newbuild/judgement.json:summary.of.NB.M7:.0f--> | 210<!--n:newbuild/judgement.json:summary.pass.NC.M7:.0f-->/210<!--n:newbuild/judgement.json:summary.of.NC.M7:.0f--> | 64<!--n:newbuild/judgement.json:summary.pass.ND.M7:.0f-->/64<!--n:newbuild/judgement.json:summary.of.ND.M7:.0f--> |
+| M8-1·M8-4 | 감속 탐지·편향 | 8<!--n:newbuild/judgement.json:summary.pass.NA.M8-1:.0f-->/8<!--n:newbuild/judgement.json:summary.of.NA.M8-1:.0f--> | 24<!--n:newbuild/judgement.json:summary.pass.NB.M8-1:.0f-->/24<!--n:newbuild/judgement.json:summary.of.NB.M8-1:.0f--> | 210<!--n:newbuild/judgement.json:summary.pass.NC.M8-1:.0f-->/210<!--n:newbuild/judgement.json:summary.of.NC.M8-1:.0f--> | 64<!--n:newbuild/judgement.json:summary.pass.ND.M8-1:.0f-->/64<!--n:newbuild/judgement.json:summary.of.ND.M8-1:.0f--> |
+| M8-2 | 보고값 조작 | 8<!--n:newbuild/judgement.json:summary.pass.NA.M8-2:.0f-->/8<!--n:newbuild/judgement.json:summary.of.NA.M8-2:.0f--> | 24<!--n:newbuild/judgement.json:summary.pass.NB.M8-2:.0f-->/24<!--n:newbuild/judgement.json:summary.of.NB.M8-2:.0f--> | 210<!--n:newbuild/judgement.json:summary.pass.NC.M8-2:.0f-->/210<!--n:newbuild/judgement.json:summary.of.NC.M8-2:.0f--> | 64<!--n:newbuild/judgement.json:summary.pass.ND.M8-2:.0f-->/64<!--n:newbuild/judgement.json:summary.of.ND.M8-2:.0f--> |
+| M8-3 | 검정 오탐 | 10<!--n:newbuild/judgement.json:summary.pass.NA.M8-3:.0f-->/10<!--n:newbuild/judgement.json:summary.of.NA.M8-3:.0f--> | 48<!--n:newbuild/judgement.json:summary.pass.NB.M8-3:.0f-->/48<!--n:newbuild/judgement.json:summary.of.NB.M8-3:.0f--> | 300<!--n:newbuild/judgement.json:summary.pass.NC.M8-3:.0f-->/300<!--n:newbuild/judgement.json:summary.of.NC.M8-3:.0f--> | 128<!--n:newbuild/judgement.json:summary.pass.ND.M8-3:.0f-->/128<!--n:newbuild/judgement.json:summary.of.ND.M8-3:.0f--> |
+| M9-2 | 유량계 조작 편향 | 8<!--n:newbuild/judgement.json:summary.pass.NA.M9-2:.0f-->/8<!--n:newbuild/judgement.json:summary.of.NA.M9-2:.0f--> | 24<!--n:newbuild/judgement.json:summary.pass.NB.M9-2:.0f-->/24<!--n:newbuild/judgement.json:summary.of.NB.M9-2:.0f--> | 210<!--n:newbuild/judgement.json:summary.pass.NC.M9-2:.0f-->/210<!--n:newbuild/judgement.json:summary.of.NC.M9-2:.0f--> | 64<!--n:newbuild/judgement.json:summary.pass.ND.M9-2:.0f-->/64<!--n:newbuild/judgement.json:summary.of.ND.M9-2:.0f--> |
+| M9-3 | 유량계 조작 탐지(이론상 가능한 조건¹) | 8<!--n:newbuild/m9_check.json:by_grid.NA.feasible_pass:.0f-->/8<!--n:newbuild/m9_check.json:by_grid.NA.feasible:.0f--> | 23<!--n:newbuild/m9_check.json:by_grid.NB.feasible_pass:.0f-->/23<!--n:newbuild/m9_check.json:by_grid.NB.feasible:.0f--> | 180<!--n:newbuild/m9_check.json:by_grid.NC.feasible_pass:.0f-->/180<!--n:newbuild/m9_check.json:by_grid.NC.feasible:.0f--> | 32<!--n:newbuild/m9_check.json:by_grid.ND.feasible_pass:.0f-->/32<!--n:newbuild/m9_check.json:by_grid.ND.feasible:.0f--> |
+| M10 | 전후 비교 대비 | 10<!--n:newbuild/judgement.json:summary.pass.NA.M10:.0f-->/10<!--n:newbuild/judgement.json:summary.of.NA.M10:.0f--> | 46<!--n:newbuild/judgement.json:summary.pass.NB.M10:.0f-->/46<!--n:newbuild/judgement.json:summary.of.NB.M10:.0f--> | 275<!--n:newbuild/judgement.json:summary.pass.NC.M10:.0f-->/275<!--n:newbuild/judgement.json:summary.of.NC.M10:.0f--> | 128<!--n:newbuild/judgement.json:summary.pass.ND.M10:.0f-->/128<!--n:newbuild/judgement.json:summary.of.ND.M10:.0f--> |
+
+¹ 5.1절과 같은 이유로, 이론상 99%에 닿을 수 없는 조건은 뺐다(미달 59<!--n:newbuild/m9_check.json:failing:.0f-->개 조건 모두 이론 상한 97.6<!--n:newbuild/m9_check.json:max_bound_failing:.1f*100-->% 이하). 정산은 축동력 기준이라 이 조작이 지급액을 바꾸지 않는다.
+
+| 지표 | 기준 | 표준(5.1절) | 신조선 모드 |
+|---|---|---|---|
+| 최대 편향 | M1 ≤ 0.10%p | 0.025<!--n:judgement.json:summary.worst_bias:.3f-->%p | 0.026<!--n:newbuild/judgement.json:summary.worst_bias:.3f-->%p |
+| 효과 0 잘못 지급(합산) | M3 ≤ 2.5% + 2SE | 2.49<!--n:judgement.json:pooled.M3.rate:.2f*100-->% | 2.53<!--n:newbuild/judgement.json:pooled.M3.rate:.2f*100-->% |
+| 하한 ≤ 참값(합산) | M4 ≥ 97.5% − 2SE | 97.51<!--n:judgement.json:pooled.M4.rate:.2f*100-->% | 97.53<!--n:newbuild/judgement.json:pooled.M4.rate:.2f*100-->% |
+| 오차 95백분위 최대(기준 잡음, 3,600시간) | M2 ≤ 0.60%p | 0.49<!--n:judgement.json:summary.worst_p95_3600:.2f-->%p | 0.49<!--n:newbuild/judgement.json:summary.worst_p95_3600:.2f-->%p |
+| 투자자 몫 최소(효과 ≥ 5%, 3,600시간) | M5 ≥ 90% | 90.8<!--n:judgement.json:summary.min_payout_3600:.1f-->% | 90.8<!--n:newbuild/judgement.json:summary.min_payout_3600:.1f-->% |
+| 투자자 몫 최소(효과 ≥ 5%, 1,800시간) | M5 ≥ 85% | 87.1<!--n:judgement.json:summary.min_payout_1800:.1f-->% | 85.7<!--n:newbuild/judgement.json:summary.min_payout_1800:.1f-->% |
+| 조작이 만든 편향 최대(보고값·유량계·강풍) | ≤ 0.10%p | 0.041<!--n:judgement.json:summary.worst_attack.rep:.3f-->·0.033<!--n:judgement.json:summary.worst_attack.meter:.3f-->·0.037<!--n:judgement.json:summary.worst_attack.storm:.3f-->%p | 0.053<!--n:newbuild/judgement.json:summary.worst_attack.rep:.3f-->·0.065<!--n:newbuild/judgement.json:summary.worst_attack.meter:.3f-->·0.048<!--n:newbuild/judgement.json:summary.worst_attack.storm:.3f-->%p |
+| 실선박 데이터(5.3절, 9개 조건) 효과 0 잘못 지급 최대 | M3 | 1.05<!--n:fuelcast.json:summary.max_lb_pos:.2f*100-->% | 2.25<!--n:fuelcast.json:summary.nb.max_lb_pos:.2f*100-->% |
+| 실선박 데이터 하한 ≤ 참값 최소 | M4 | 98.4<!--n:fuelcast.json:summary.min_cover:.1f*100-->% | 97.8<!--n:fuelcast.json:summary.nb.min_cover:.1f*100-->% |
+
+**판정.** 486개 조건에서 M9-3 외의 모든 기준을 지켰다. 유량계 조작 탐지(M9-3)는 5.1절과 똑같은 59<!--n:newbuild/m9_check.json:failing:.0f-->개 조건에서만 미달이고, 이론상 99%에 닿을 수 있는 243<!--n:newbuild/m9_check.json:feasible:.0f-->개 조건은 모두 통과했다. 효과 0 잘못 지급(합산)과 하한 ≤ 참값(합산)은 기준에 가깝지만, 둘 다 기준 안이다. 방법이 목표 수준(2.5%, 97.5%)에 맞춰져 있어서 이 정도 근접은 정상이다. 투자자 몫 최소값은 3,600시간에서 표준과 거의 같고, 1,800시간에서는 표준보다 낮지만 기준 85% 위다.
+
+**새 시드 재확인(격자 NR).** 기준에 가장 가까웠던 15개 조건을 새 시드로 10,000회씩 다시 돌렸다(PRD 10장의 재확인 방식). 대상은 효과 0, 잡음이 작거나 자기상관이 0.995인 바람 연동 효과, 1,800시간 투자자 몫 조건이다. 기준을 벗어난 조건은 없었고, 15개 조건을 합친 하한 ≤ 참값은 97.48%<!--n:newbuild/recheck_NR.json:pooled.M4.rate:.2f*100-->였다.
+
+**실선박 데이터.** 5.3절의 9개 조건을 신조선 모드로도 정산했다(학습 시간 없이, 같은 무작위 일정). 9개 조건 모두 M1·M3·M4를 통과했다. 효과가 있을 때 투자자 몫은 효과 3%에서 68.1<!--n:fuelcast.json:summary.nb.pay_3.0:.1f*100-->~71.3%<!--n:fuelcast.json:summary.nb.pay_3.1:.1f*100-->, 효과 7%에서 86.9<!--n:fuelcast.json:summary.nb.pay_7.0:.1f*100-->~87.9%<!--n:fuelcast.json:summary.nb.pay_7.1:.1f*100-->로 표준 방식보다 높았다. 이 배는 학습 시간이 1,200~1,710시간으로 짧아 표준 방식의 구간이 넓기 때문이다. 이 데이터에는 재분석 바람이 없어, 짧은 캠페인 대체 계산(아래)의 바람 특성은 배의 풍속계 값으로 만들었다.
+
+**고친 과정.** 처음 두 번의 전체 격자는 기준을 넘지 못했다. 기준은 바꾸지 않고 방법을 고쳤으며, 실패한 결과도 그대로 보관한다(`research/results/newbuild/v1`, `v2`, `v3`).
+
+1. **1차:** ON 블록의 퍼짐을 OFF 블록 잡음 비율의 95% 상한(최대 1)으로 줄였다. 일정한 효과 8%에서 하한 ≤ 참값이 96.9%<!--n:newbuild/v1/judgement.json:rows.6.cover:.1f*100-->였고, 효과 0 잘못 지급 합산은 2.62%<!--n:newbuild/v1/judgement.json:pooled.M3.rate:.2f*100-->였다. 원인은 세일을 켜면 엔진 부하가 낮아져 같은 출력 잡음이 연료에서 다르게 보인다는 점이었다. 조작 시험도 PRD(2,000회)보다 적은 500회로 돌려, 한 조건에서 표본 잡음만으로 편향 기준을 넘었다. 2,000회로 되돌렸다.
+2. **2차:** 잡음 비율을 상한 없이 점추정으로 썼다. 효과 0 잘못 지급은 2.39%<!--n:newbuild/v2/judgement.json:pooled.M3.rate:.2f*100-->로 내려갔지만, 바람 연동 효과가 크고 잡음이 작은 14개 조건에서 하한 ≤ 참값이 95.3<!--n:newbuild/v2/judgement.json:rows.162.cover:.1f*100-->~96.6%<!--n:newbuild/v2/judgement.json:rows.9.cover:.1f*100-->였다.
+3. **원인 확인과 최종안:** 모든 블록에 세일 없는 연료를 넣어 정확한 무작위 배정 분산을 계산해 보니, 2차 방식은 이 조건들에서 분산을 4~10% 작게 잡았다. ON 블록에서 효과의 흔들림과 잡음을 비율 하나로 나눌 수 없었기 때문이다. 최종안은 ON 블록을 쓰지 않고, 세일 없는 OFF 블록에서 분산을 직접 읽는다. 짧은 캠페인에서 이웃 그룹 OFF 쌍이 모자라면, ON 블록을 바람에 따른 세일 추력 곡선으로 세일 없는 연료로 되돌린 2차 방식으로 대신한다.
+
+**한계.**
+- 실제 세일 선박 데이터로는 아직 검증하지 않았다.
+- 짧은 캠페인 대체 계산은 세일 추력 곡선의 모양이 맞다고 가정한다. 실제 배에서는 제조사 성능 곡선이 이 역할을 하고, 모의실험의 곡선은 그 모양과 같다.
+- 신조선 모드는 연구 코드(`research/measure.py`, `newbuild=True`)에만 있다. 검증기(`offchain/verifier`)와 데모는 표준 방식으로 동작한다.
 
 ---
 
@@ -424,13 +482,19 @@ sequenceDiagram
 
 ### 9.2 수익원
 
-SaveSail의 수익은 워터폴 1순위인 **운영비**에서 나온다. 운영비는 설치비의 연 2%로, 기준 사례(설치비 400만 달러, 가정)에서 **척당 연 8만 달러**다([텀시트](docs/termsheet.md) 3절, 5.2절 가정). 지급자의 정산액이 들어오면 선순위보다 먼저 떼고, 모자라면 다음 정산에서 채운다. 이 운영비는 검증·신탁·정비 비용을 함께 덮으므로, SaveSail이 받는 몫의 비율은 파일럿에서 검증기관·신탁사와 정한다.
+SaveSail의 수익은 워터폴 1순위인 **운영비**에서 나온다. 운영비는 설치비의 연 2%로, 기준 사례(설치비 400만 달러, 가정)에서 **척당 연 8만 달러**다([텀시트](docs/termsheet.md) 3절, 5.2절 가정). 지급자의 정산액이 들어오면 선순위보다 먼저 떼고, 모자라면 다음 정산에서 채운다. 이 운영비는 검증·신탁·정비 비용을 함께 덮는다. SaveSail 몫은 운영비의 25~50%로 **가정**하고(나머지는 검증기관 3곳·신탁·정비), 확정은 파일럿에서 검증기관·신탁사와 한다. 운영비 안에서 나누므로 이 비율은 투자자 수익과 지급자 부담(5.2절)을 바꾸지 않는다.
+
+| 규모 | 운영비(연) | SaveSail 몫(연, 25~50% 가정) |
+|---|---|---|
+| 파일럿 1척 | 8만 달러 | 2만~4만 달러 |
+| 10척 풀(9.3절 2단계) | 80만 달러 | 20만~40만 달러 |
+| 100척 | 800만 달러 | 200만~400만 달러 |
+
+현재 운항 중인 세일 선박은 116척, 발주·설치 계약은 약 80척이다 [[5]](#14-참고-자료). DB증권은 플랫폼 임대 모델을 법률 검토 중이라고 밝혔는데 [[16]](#14-참고-자료), 검증 모듈 이용료는 그런 플랫폼 위에 붙는 수익원이다([`docs/db-comparison.md`](docs/db-comparison.md)).
 
 1. **검증 모듈 이용료:** 척·캠페인 단위
 2. **구조화·플랫폼 운영 수수료:** 증권사·운용사와 협업
 3. **데이터·보고:** 검증 결과를 탄소 규제 대응 보고 자료로 제공
-
-같은 구조를 10척 풀(9.3절 2단계)로 묶으면 운영비는 연 80만 달러다(척당 8만 달러 × 10척, 단순 곱).
 
 ### 9.3 진출 전략
 
@@ -484,7 +548,7 @@ SaveSail이 새로운 점은 두 가지다. ① 절감액 연동 금융의 핵�
 | 10 | 난수 조작 | 다자 해시 체인, 미래 배정 비공개 | 설계 완료 |
 | 11 | 검증기관 담합·키 유출 | 2-of-3 서명, 원본 감사권 | 설계 완료 |
 | 12 | 프로그램 업그레이드 악용 | 다중서명 + 타임락 | 설계 완료 |
-| 13 | 국내 증권 유형·발행 시점 | 2027.2 이후, 유형은 증권사·법률 검토 | 외부 확인 필요 |
+| 13 | 국내 증권 유형·발행 시점 | 토큰증권은 2027.2 이후(개정 전자증권법). 유형 후보는 투자계약증권(증권사 유통 2026-02-03 시행)과 신탁 수익증권, 확정은 증권사·법률 검토([`docs/db-comparison.md`](docs/db-comparison.md)) | 외부 확인 필요 |
 | 14 | 퍼블릭 체인 국내 사용 제약 | 두 갈래 원장 | 설계 완료 |
 | 15 | 원화 선순위의 환율 위험 | DSCR 1.5 여유분, 필요 시 환헤지 | 모의실험 미수행 |
 | 16 | 선사 부도·선박 매각 | 매각 시 계약 승계 조항, 세일 소유권은 신탁 보유 | 계약 설계 필요 |
@@ -493,6 +557,7 @@ SaveSail이 새로운 점은 두 가지다. ① 절감액 연동 금융의 핵�
 | 19 | 팀의 해운업 경력 부족 | 부산 현지 팀, 실데이터 실험, 현장 자문 확보 | 진행 중 |
 | 20 | 토크미터(축동력계) 조작 | 추정의 기준 계측기. EEXI 출력 제한(ShaPoLi)용 봉인·검증 장비이고 큰 조작은 유량계와의 균형 검정에 걸리지만, 검정 문턱 아래의 작은 조작은 추정에 들어간다. 토크미터와 유량계를 함께 조작하는 경우도 같다 | **신뢰 가정**(봉인 점검·검교정 기록 공시) |
 | 21 | 유량계 조작 탐지율의 통계적 한계 | 유량계 잡음이 크고 데이터가 짧으면 1% 조작을 99% 잡는 것은 어떤 검정으로도 불가능하다(`research/results/m9_bound.json`). 추정은 축동력 기준이라 이 조작이 지급액을 바꾸지 않는다 | 공시 |
+| 22 | 신조선(설치 전 데이터 없음) | 세일을 달고 건조된 배는 세일 없이 달린 기록이 없어 표준 방식의 학습 전제(3,600시간)를 채울 수 없다 | 신조선 모드(5.4절): 모의실험 486개 조건·실선박 9개 조건 통과, 검증기 구현은 추후 |
 
 ---
 
@@ -509,6 +574,7 @@ SaveSail이 새로운 점은 두 가지다. ① 절감액 연동 금융의 핵�
 | 측정 모의실험 | 격자 A~D 486개 조건 + 방법 비교 R8 | 5.1절 |
 | 경제성 모의실험 | 정산 3 × 기간 3 × 연료가 5, 경로 20,000개씩 | 5.2절 |
 | 실선박 데이터 시험 | 공개 운항 데이터(FuelCast) 1척, 9개 조건 M1·M3·M4·M10 통과 | 5.3절 |
+| 신조선 모드(설치 전 데이터 없음) | 격자 NA~ND 486개 조건 M9-3 외 전부 통과, 새 시드 재확인 15/15, 실선박 9/9 | 5.4절, 연구 코드만(검증기 미구현) |
 | devnet 3회 연속 실행 | 3/3 성공(P1 포함 현재 바이너리), 회당 525건·1,494~1,524초(기준 1,800초), 서명 확인 525/525, 화면 값 체인 대조 333/333 | [`docs/deployments.md`](docs/deployments.md) |
 | devnet 토큰화(P1) | Token ACL MintConfig·ABL 허용 목록 생성, 목록 지갑 해제·수령 성공, 목록 밖 지갑 실패 4건 체인 기록, 점검 11/11 | [`docs/deployments.md`](docs/deployments.md) P1절 |
 | 외부 확인 | 0 / 4 | 9.4절 |
@@ -584,6 +650,7 @@ SaveSail이 새로운 점은 두 가지다. ① 절감액 연동 금융의 핵�
 39. Seatrade Maritime, "HMM inks mega $3.5bn iron ore shipping deal with Vale" (2026-09-08) — https://seatrade-maritime.com/dry-bulk/hmm-inks-mega-3-5bn-iron-ore-shipping-deal-with-vale
 40. Cyprus Shipping News, Pan Ocean rotor sail and KR·POS SM joint research (2021-05-28) — https://cyprusshippingnews.com/?p=35058
 41. Krohne Digital, FuelCast 데이터셋(선박 3척 운항·환경 데이터, CC BY-NC-ND 4.0) — https://huggingface.co/datasets/krohnedigital/FuelCast · 논문 "FuelCast: Benchmarking Tabular and Temporal Models for Ship Fuel Consumption" — https://arxiv.org/abs/2510.08217
+42. Hellenic Shipping News, "Korean shipbuilders push wind-assisted propulsion to decarbonize LNG and container fleets" (2026-10-14) — https://www.hellenicshippingnews.com/korean-shipbuilders-push-wind-assisted-propulsion-to-decarbonize-lng-and-container-fleets/
 
 ---
 

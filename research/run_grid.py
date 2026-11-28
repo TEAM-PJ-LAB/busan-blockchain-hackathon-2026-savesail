@@ -1,7 +1,8 @@
 """Run grid conditions (honest runs + manipulation panel). Sharded for parallel jobs; resumable.
 
-Usage: python3 run_grid.py GRID SHARD NSHARDS [--quick N]
-Writes results/raw/<GRID>_<SHARD>.jsonl, one line per (condition, chunk of seeds).
+Usage: python3 run_grid.py GRID[@S/N] SHARD NSHARDS [--quick N]
+Writes results/raw/<GRID>_<SHARD>.jsonl (with @S/N: <GRID>_SofN_<SHARD>.jsonl), one line per (condition, chunk of seeds).
+GRID@S/N re-runs only the chunks of shard S of an N-shard run, split over NSHARDS jobs (same seeds).
 """
 import json
 import os
@@ -23,7 +24,8 @@ PANEL = attack_panel()
 def chunk_job(args):
     grid, ci, cond, rep0, n, attack_n = args
     c = dict(m.BASE, **{k: v for k, v in cond.items() if k != "method"})
-    seed_base = (ord(grid[0]) - 64 + 10 * (len(grid) - 1)) * 100_000_000 + ci * 100_000
+    base = grid[1:] if grid in ("NA", "NB", "NC", "ND") else grid  # newbuild grids reuse the base grid's seeds
+    seed_base = (ord(base[0]) - 64 + 10 * (len(base) - 1)) * 100_000_000 + ci * 100_000
     hon = dict(err=[], lb_pos=[], cover=[], pay=[], det=[], ba=[], flags={})
     att = {k: dict(n=0, det=0, se=0.0, se2=0.0, su=0.0) for k in PANEL} if attack_n else {}
     for j in range(rep0, rep0 + n):
@@ -64,17 +66,34 @@ def jobs_for(grid, quick=None):
     return out
 
 
+def assign(jobs, nshards):
+    """Shard of each job: costliest first, dealt out back and forth over the shards, so every shard gets a similar
+    share of the manipulation panels (a plain k % NSHARDS put all panel chunks on a quarter of the shards)."""
+    cost = [j[4] + j[5] * len(PANEL) for j in jobs]
+    out = [0] * len(jobs)
+    for p, i in enumerate(sorted(range(len(jobs)), key=lambda i: -cost[i])):
+        r = p % nshards
+        out[i] = r if (p // nshards) % 2 == 0 else nshards - 1 - r
+    return out
+
+
 def main():
-    grid, shard, nshards = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+    spec, shard, nshards = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+    grid, _, outer = spec.partition("@")  # "NC@0/40": only shard 0 of a 40-shard run, split again over NSHARDS
     quick = int(sys.argv[5]) if len(sys.argv) > 5 and sys.argv[4] == "--quick" else None
     os.makedirs(f"{RESULTS}/raw", exist_ok=True)
-    path = f"{RESULTS}/raw/{grid}_{shard}.jsonl"
+    tag = f"{outer.replace('/', 'of')}_{shard}" if outer else f"{shard}"
+    path = f"{RESULTS}/raw/{grid}_{tag}.jsonl"
     done = set()
     if os.path.exists(path):
         for line in open(path):
             d = json.loads(line)
             done.add((d["cond"], d["rep0"]))
-    jobs = [j for k, j in enumerate(jobs_for(grid, quick)) if k % nshards == shard and (j[1], j[3]) not in done]
+    jobs = jobs_for(grid, quick)
+    if outer:
+        o, on = map(int, outer.split("/"))
+        jobs = [j for j, a in zip(jobs, assign(jobs, on)) if a == o]
+    jobs = [j for j, a in zip(jobs, assign(jobs, nshards)) if a == shard and (j[1], j[3]) not in done]
     t = time.time()
     with Pool(os.cpu_count() or 1) as pool, open(path, "a") as f:
         for i, res in enumerate(pool.imap_unordered(chunk_job, jobs)):
