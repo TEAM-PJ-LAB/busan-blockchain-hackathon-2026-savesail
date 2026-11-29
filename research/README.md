@@ -23,7 +23,7 @@ python3 research/run_all.py --quick 20 --twice  # 축소판을 두 번 돌려 �
 | `grids.py` | 시험 격자 A~D와 방법 비교 격자 R8, 신조선 모드 격자 NA~ND(A~D와 같은 조건·시드)와 재확인 격자 NR(기준 근처 15개 조건, 새 시드 10,000회), 조작 묶음 `attack_panel()`(137가지) |
 | `run_grid.py` | 격자 실행(작업 분할·이어서 실행, 비용이 큰 묶음부터 작업에 고르게 배분). `results/raw/<격자>_<작업>.jsonl`. `<격자>@S/N`은 N개 작업 실행의 S번 작업 몫만 다시 나눠 돌린다(시간 제한에 걸린 작업 재실행, 같은 시드) |
 | `judge.py` | PRD 1.3절 판정 규칙(조건별 단측 이항 검정 α = 0.1%, 격자 합산 ±2SE) 적용 → `results/judgement.json`, `judgement.md` |
-| `payout_table.py` | 데모 조건(벌크선·무역풍·바람 연동 7%)에서 누적 항해시간별 지급 비율 h(H) → `results/payout_table.json` |
+| `payout_table.py` | 데모 조건(벌크선·무역풍·바람 연동 7%, 로터 5기 125 kW)에서 누적 항해시간별 **순 절감** 지급 비율 h(H) = E[max(순 하한, 0)/지급자 실제 이득] (v0.9.7, 기울이는 세일이 기본, `upright` 세워 두는 세일, `gross_mean` v0.9.6 총 절감 비율) → `results/payout_table.json` |
 | `econ.py`, `run_econ.py` | 경제성 모형(정산 방식 3 × 계약 기간 3 × 연료가 경로 5, 경로 20,000개)과 F1~F5 판정 → `results/econ.json`, `econ.md` |
 | `m9_bound.py` | 유량계 잡음·캠페인 길이별로 M9-3 탐지율의 정보 이론적 상한 계산 → `results/m9_bound.json` |
 | `m9_check.py` | M9-3을 못 넘은 격자 조건마다 그 조건의 이론 상한(`m9_bound.best_power`) → `results/m9_check.json` |
@@ -39,6 +39,7 @@ python3 research/run_all.py --quick 20 --twice  # 축소판을 두 번 돌려 �
 | `lit_check.py` | 문헌 기반 견고성 점검([`docs/evidence.md`](../docs/evidence.md)): 전환 잔류(지연 τ, 제외 길이, 캠페인 중 점검), 속력 반응, 재분석 속력·풍속 오차와 강풍 과소, 계측 잡음, 오염, 안전 예외 규칙(v0.9.5·기각안·ITT)과 골라 접기 공격, 46개 조건 × 2,000회 → `results/lit_check.json`, `lit_check.md` |
 | `storm_patch.py` | C17 변경 뒤 저장된 격자 원자료에서 강풍 시나리오만 같은 시드로 다시 실행(연구 워크플로 `grids=STORM`, `patch_branch`) |
 | `fold_econ.py` | ITT(C17 v0.9.6)의 강풍 접기 손실(같은 시드 정직한 캠페인 400회)과 그 손실을 넣은 금융 모형: 같은 φ와 IRR 12%로 다시 푼 φ, 5개 연료가 경로 → `results/fold_econ.json`, `fold_econ.md` |
+| `net_check.py` | 순 절감 정산 점검(PRD C30~C34, README 5.6): 각 배의 참 정지 저항 계수·추진 효율·발전기 연료 소비율을 계약 범위 안에서 뽑아 순 하한과 지급자 실제 이득을 비교(15개 조건 × 400회, 범위 밖 스트레스 3개 포함), 같은 캠페인의 v0.9.6 총 절감 정산 손실, 순 절감 지급 비율로 다시 푼 φ와 선별 기준(φ ≤ 0.85가 되는 최소 순 절감) → `results/net_check.json`, `net_check.md` |
 | `results/newbuild/` | 신조선 모드(PRD C28, README 5.4절) 판정: `judgement.json`(격자 NA~ND), `m9_check.json`, `recheck_NR.json`(새 시드 재확인). `v1`·`v2`·`v3`은 기준을 넘지 못한 이전 방식의 판정(보관) |
 | `legacy/` | v1(6시간 블록·로그선형 모델·그룹 부트스트랩) 실험 E1~E7 재현용. 결과는 `results/v1/` |
 

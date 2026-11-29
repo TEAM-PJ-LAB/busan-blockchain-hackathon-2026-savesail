@@ -1,4 +1,4 @@
-# SaveSail 측정·데이터 처리의 근거 (v0.9.6)
+# SaveSail 측정·데이터 처리의 근거 (v0.9.7)
 
 SaveSail이 측정과 정산에서 내리는 설계 선택 하나하나를 논문·표준·공개 자료에 대 보고, 문헌이 경고하는 위험을 시뮬레이터에 넣어 다시 시험한 기록이다. 각 항목은 같은 순서로 적는다.
 
@@ -7,7 +7,7 @@ SaveSail이 측정과 정산에서 내리는 설계 선택 하나하나를 논�
 - **다른 점·한계**: 문헌과 다르게 하거나 문헌이 아직 답하지 않는 부분
 - **시험**: 그 위험을 넣어 돌린 결과. 수치는 `research/lit_check.py`(정직한 캠페인 조건마다 2,000회, PRD 1.3절과 같은 판정)의 출력 `research/results/lit_check.json`에서 읽고, `scripts/check_numbers.py`가 대조한다
 
-이 점검으로 고친 것은 세 가지다. ① 강풍 안전 예외(C17)가 공개 모델로 추정을 따라 계산하는 지급자에게 뚫렸다. 접은 시간을 추정에 남기는 처리(ITT)로 바꿨다(6장) ② 전환 뒤 제외 구간을 선박의 응답 시간에 맞춰 정하고, 캠페인 중에 잔류 효과를 점검하는 절차를 넣었다(2.3절) ③ 속력 유지 운항 규칙(C11)의 근거와 위반 때 편향 크기를 수치로 남겼다(5.1절).
+v0.9.7에서 제품 아이디어 자체를 다시 점검해 순 절감 정산을 고쳤다(10장). 그 전 점검으로 고친 것은 세 가지다. ① 강풍 안전 예외(C17)가 공개 모델로 추정을 따라 계산하는 지급자에게 뚫렸다. 접은 시간을 추정에 남기는 처리(ITT)로 바꿨다(6장) ② 전환 뒤 제외 구간을 선박의 응답 시간에 맞춰 정하고, 캠페인 중에 잔류 효과를 점검하는 절차를 넣었다(2.3절) ③ 속력 유지 운항 규칙(C11)의 근거와 위반 때 편향 크기를 수치로 남겼다(5.1절).
 
 ## 1. 한눈에 보기
 
@@ -19,6 +19,7 @@ SaveSail이 측정과 정산에서 내리는 설계 선택 하나하나를 논�
 | 속력 유지 운항 규칙 | [12][13][14][19] | 처치 뒤 변수(속력) 보정, 측정 오차로 기울기 희석 | 세일 효과의 10%가 속력으로 가면 편향 −0.099%p<!--n:lit_check.json:by.kappa0_1.bias:.3f-->, 균형 검정이 59.8%<!--n:lit_check.json:by.kappa0_1.speed_flag:.1f*100--> 잡음 |
 | 강풍 안전 예외(ITT) | [12][16][5] | 지급자 선택에 따른 제외 | v0.9.5 규칙은 공격 이득 +0.48%<!--n:lit_check.json:by.foldg_g.gain:.2f-->, ITT는 골라 접기 2·5·10% 모두 이득 > 0 비율 0.0%<!--n:lit_check.json:by.fold10_itt.gain_pos:.1f*100--> |
 | 축동력 × 엔진 시험 곡선 연료 | [17][29][30][31][32] | 유량계 잡음·조작 | 유량계 잡음 5%에서 합격 |
+| 순 절감 정산(세일 전력·정지 저항 공제) | [22][49][50][51][52][53] | ON/OFF가 재는 것은 '멈춘 세일' 대비, 지급자의 이득은 '세일 없는 배' 대비 | v0.9.6 방식이면 세워 두는 세일에서 지급자 손실 97.5%<!--n:net_check.json:by.up.gross_loss_ref:.1f*100-->, 순 절감 정산은 현재 규칙 12개 조건 0%(10장) |
 | 하한 정산(97.5%) | [37][38][39] | 절감 불확실성을 무시한 정산 | 효과 0에서 잘못 지급 1.80%<!--n:lit_check.json:by.base_s0.false_pay:.2f*100--> |
 
 ## 2. 실험 설계
@@ -174,7 +175,7 @@ SaveSail이 측정과 정산에서 내리는 설계 선택 하나하나를 논�
 - **고친 규칙(v0.9.6, ITT)**: 선장은 언제든 접는다. 접은 시간도 지시상 ON 시간으로 추정에 그대로 남긴다(intention to treat). 무작위로 배정된 대로 비교하는 임상시험의 분석 원칙으로, 계획대로 처치받은 경우의 효과가 아니라 처치 정책을 바꿨을 때의 실제 효과를 준다 [16]. 비순응이 있어도 배정의 효과는 무작위화만으로 식별된다 [5, 6부]. 이렇게 하면 ① 지급자의 선택으로 빠지는 시간이 없어 고르는 이득이 사라지고 ② 접기는 실제 절감만 없앤다. 지급자는 잃은 절감의 φ = 0.785만큼만 덜 내므로 접어서 이득을 볼 수 없다 ③ 재분석 확인이 필요 없어 강풍 과소 추정이 정산을 건드리지 않는다. 검증기는 접기를 보고서(`safety_folds`)에 기록만 한다.
 - **시험**: ITT 정직한 강풍 캠페인 편향 −0.003%p<!--n:lit_check.json:by.storm.bias:.3f-->, 하한 ≤ 참값 97.8%<!--n:lit_check.json:by.storm.cover:.1f*100-->, 투자자 몫 93.0%<!--n:lit_check.json:by.storm.pay:.1f*100-->(v0.9.5 규칙 93.2%<!--n:lit_check.json:by.storm_g.pay:.1f*100-->), 효과 0 지급 3.25%<!--n:lit_check.json:by.storm_s0.false_pay:.2f*100-->, 신조선 모드 편향 −0.009%p<!--n:lit_check.json:by.storm_newbuild.bias:.3f-->. 격자 A~D·NA~ND의 강풍 시나리오(M6-3)도 같은 시드로 다시 돌렸다(README 5장).
 - **기각한 대안**: 재분석 풍속이 기준을 넘는 블록을 ON·OFF 가리지 않고 빼는 규칙도 시험했다. 제외는 지급자가 건드릴 수 없지만, OFF 블록이 빠진 그룹의 바람 센 ON 시간이 추정에서 빠져 편향이 −0.263%p<!--n:lit_check.json:by.storm_b.bias:.3f-->(13.9 m/s 기준)·−0.315%p<!--n:lit_check.json:by.storm_b11.bias:.3f-->(11.0 m/s)로 기준을 넘었다.
-- **한계와 비용**: ITT에서는 강풍으로 접은 시간의 절감이 0으로 정산되므로 투자자가 접기 위험을 진다. 시뮬레이션 기후(풍속계 17.2 m/s에서 접음)에서 ON 블록의 4.4%<!--n:lit_check.json:by.storm.fold_share:.1f*100-->가 접히는데, 접히는 블록이 바람이 가장 센 블록이라 절감은 9.9%<!--n:fold_econ.json:sim_loss:.1f*100-->가 사라진다(`research/fold_econ.py`, 같은 시드 400회). 이 손실을 금융 모형에 넣으면 같은 φ 0.785에서 후순위 IRR 중앙값이 12.03%<!--n:fold_econ.json:by.same_phi_0_flat750.junior_irr_med:.2f-->→8.84%<!--n:fold_econ.json:by.same_phi_99_flat750.junior_irr_med:.2f-->로 내려가고, IRR 12%를 맞추는 φ는 0.870<!--n:fold_econ.json:by.resolved_99_flat750.phi:.3f-->이다(F1 기준 0.95 이하). 그때 지급자 NPV 평균은 359.3<!--n:fold_econ.json:by.same_phi_0_flat750.payer_npv_mean:.1f-->→270.2<!--n:fold_econ.json:by.resolved_99_flat750.payer_npv_mean:.1f-->만 달러이고 손실 확률은 0%다. 접기 손실 3%·5%에서는 φ 0.809<!--n:fold_econ.json:by.resolved_30_flat750.phi:.3f-->·0.826<!--n:fold_econ.json:by.resolved_50_flat750.phi:.3f-->다. 계약마다 항로의 접기 빈도로 φ를 정한다. v0.9.5 규칙은 이 손실을 지급자에게 지웠지만, 그 대가로 골라 접기에 뚫렸다.
+- **한계와 비용**: ITT에서는 강풍으로 접은 시간의 절감이 0으로 정산되므로 투자자가 접기 위험을 진다. 시뮬레이션 기후(풍속계 17.2 m/s에서 접음)에서 ON 블록의 4.4%<!--n:lit_check.json:by.storm.fold_share:.1f*100-->가 접히는데, 접히는 블록이 바람이 가장 센 블록이라 절감은 9.9%<!--n:fold_econ.json:sim_loss:.1f*100-->가 사라진다(`research/fold_econ.py`, 같은 시드 400회). 이 손실을 금융 모형에 넣으면 같은 φ 0.785에서 후순위 IRR 중앙값이 12.02%<!--n:fold_econ.json:by.same_phi_0_flat750.junior_irr_med:.2f-->→8.86%<!--n:fold_econ.json:by.same_phi_99_flat750.junior_irr_med:.2f-->로 내려가고, IRR 12%를 맞추는 φ는 0.933<!--n:fold_econ.json:by.resolved_99_flat750.phi:.3f-->이다(F1 기준 0.95 이하). 그때 지급자 NPV 평균은 358.7<!--n:fold_econ.json:by.same_phi_0_flat750.payer_npv_mean:.1f-->→268.9<!--n:fold_econ.json:by.resolved_99_flat750.payer_npv_mean:.1f-->만 달러이고 손실 확률은 0%다. 접기 손실 3%·5%에서는 φ 0.867<!--n:fold_econ.json:by.resolved_30_flat750.phi:.3f-->·0.885<!--n:fold_econ.json:by.resolved_50_flat750.phi:.3f-->다. 계약마다 항로의 접기 빈도로 φ를 정한다. v0.9.5 규칙은 이 손실을 지급자에게 지웠지만, 그 대가로 골라 접기에 뚫렸다.
 
 ## 7. ISO 19030과의 차이
 
@@ -190,6 +191,14 @@ SaveSail이 측정과 정산에서 내리는 설계 선택 하나하나를 논�
 - 연료 가격 경로는 평균 회귀 과정으로 만든다. 원자재 가격의 평균 회귀와 단기·장기 2요인 모형이 표준적 근거다 [41][42].
 - 성과 연동 정산의 역사적 실패(기대 절감 미달로 사업자 신용 훼손)는 [40]에 정리돼 있고, SaveSail이 하한 정산과 누적 재정산을 쓰는 이유다.
 
+## 10. 순 절감 정산(C30~C33) — v0.9.7에서 고침
+
+- **하는 것**: 정산은 ON/OFF로 잰 절감의 하한에서 ① 봉인 급전 계량기가 잰 세일 전력의 발전기 연료 ② 세워 둔 세일의 공기 저항 연료를 뺀 순 절감으로 한다. 저항은 멈춘 원기둥의 항력이 겉보기 바람 방향으로 작용한다고 보고, 배 진행 방향 성분 `0.5 ρ C_d A V_a (U cos θ + V)`에 배 속력을 곱해 추진 효율로 나눈 축동력을 엔진 시험 곡선으로 연료로 바꾼다. 바람은 재분석, 속력은 AIS 값이다. 저항 계수·추진 효율·발전기 연료 소비율은 계약에 범위로 고정하고 하한에는 지급자에게 유리한 끝을 쓴다. 기울일 수 있는 세일은 OFF 블록에서 눕혀(제어기 `LOW`) 저항 공제가 없다.
+- **근거**: Anemoi와 Lloyd's Register의 검증 문서는 로터를 돌리는 전력을 측정해 순 절감 계산에 넣고, 멈춘 로터의 항력도 계산에 넣어야 하며, 로터를 끈 'OFF'와 장치가 없는 '기준'을 구분한다 [22]. 노스파워 로터의 평균 소비 전력은 기당 15~35 kW다 [49]. 로터 전력이 발전기를 비효율적인 저부하로 몰아 주기관 쪽 절감을 깎을 수 있다는 연구가 있다 [50]. 고레이놀즈수(3.5×10⁶ 이상) 원기둥의 항력 계수는 0.7에서 일정해진다 [51]. 노스파워는 로터 추력을 효율 0.7로 추진 동력에 환산하고, 기울임 기초를 선택 사양으로 둔다 [52]. 선박 엔진 연료 소비율은 최적 부하에서 155~225 g/kWh이고 저부하에서 크게 오른다 [53].
+- **다른 점·한계**: 끝이 막힌 유한 길이 로터의 항력 계수는 2차원 원기둥보다 작을 수 있어 0.7을 상한으로 둔다. 데모 범위 0.40~0.70의 하한, 추진 효율 범위 0.65~0.75, 발전기 연료 소비율 범위 0.195~0.235 kg/kWh는 가정이다. 실제 계약은 제조사 풍동·CFD 값을 선급이 검토해 범위를 좁혀야 투자자 몫이 오른다. 저항 계수를 OFF 블록 잔차에서 직접 추정하는 방법은 3,600시간에 표준오차가 범위보다 커서 쓰지 않았다.
+- **시험**(`research/net_check.py`, 조건마다 캠페인 400회, 각 배의 참값은 범위 안에서 무작위): 현재 규칙 12개 조건 모두 지급자 손실 0%, 순 하한이 지급자 실제 이득을 넘는 비율 최대 0.25%<!--n:net_check.json:by.tilt_s0.over:.2f*100-->. 같은 캠페인을 v0.9.6처럼 총 절감으로 정산하면 지급 기준이 실제 이득의 1.19<!--n:net_check.json:by.tilt.gross_ratio:.2f-->~1.62<!--n:net_check.json:by.up_kw175.gross_ratio:.2f-->배였다. 참 저항 계수가 범위를 넘는 0.85여도 순 하한 초과 1.5%<!--n:net_check.json:by.up_cd085.over:.1f*100-->, 지급자 손실 0%다. 기울이는 세일을 세워 두고 눕혔다고 거짓 기록하는 경우만 지급자 손실 14.0%<!--n:net_check.json:by.tilt_forged.payer_loss:.1f*100-->로 남아 신뢰 가정으로 공시한다.
+- **함께 고친 것**: 정산 ON 연료가 전환 없는 블록의 첫 15분까지 빼서 8.3%가 빠지던 것을 전환 직후만 빼도록(C31). 세일 상태 증거를 제조사 제어기 하나에서 봉인 계량기와의 대조로(C32). 신고 없는 ON 블록 정지는 하한 절감률로 돌린 것처럼 정산(C33).
+
 ## 9. 남은 한계
 
 1. 실선박 ON/OFF 무작위 자료가 아직 없다. 공개 실선박 자료(FuelCast)는 세일이 없는 배에 효과를 넣어 시험했다(README 10장). 선사 협조로 실제 무작위 캠페인이 필요하다.
@@ -198,6 +207,7 @@ SaveSail이 측정과 정산에서 내리는 설계 선택 하나하나를 논�
 4. 속력 반응이 있는 배(출력·회전수 일정 운항)는 규칙 위반으로 다룬다. 운항 관행상 자동 속력 유지가 없는 배는 계약 전에 장비를 갖춰야 한다.
 5. ITT는 접기 위험을 투자자에게 넘긴다. 시뮬레이션 기후의 9.9% 손실은 북대서양 겨울에 가까운 바람 조건 기준이라 항로마다 다르다. 항로별 접기 빈도 자료가 쌓이면 φ에 반영한다.
 6. 문헌 위험은 하나씩만 넣어 시험했다. 여러 위험이 겹칠 때의 상호작용은 시험하지 않았다.
+7. 순 절감 공제의 범위(정지 세일 저항 계수·추진 효율·발전기 연료 소비율)는 데모 가정이다. 실제 값은 제조사 시험과 선급 검토로 정해야 한다(10장).
 
 ## 참고문헌
 
@@ -222,7 +232,7 @@ SaveSail이 측정과 정산에서 내리는 설계 선택 하나하나를 논�
 19. IMO MEPC.1/Circ.896 (2021). Guidance on treatment of innovative energy efficiency technologies for calculation and verification of the attained EEDI and EEXI. https://wwwcdn.imo.org/localresources/en/OurWork/Environment/Documents/Air%20pollution/MEPC.1-Circ.896.pdf
 20. IMO MEPC.1/Circ.901. In-service performance sea trial preparations and sensors. https://wwwcdn.imo.org/localresources/en/OurWork/Environment/Documents/Air%20pollution/MEPC.1-Circ.901.pdf
 21. DNV (2025). Recommended Practice for testing WAPS performance (on/off methodology). https://www.dnv.com/news/singapore-maritime-week-dnv-releases-recommended-practice-for-testing-performance-of-waps/
-22. Lloyd's Register, Anemoi (2025). In-service performance verification of wind-assisted propulsion. https://www.lr.org/en/knowledge/press-room/press-listing/press-release/2025/lr-and-anemoi-publish-new-report-to-advance-standardisation-of-wind-propulsion-performance-methodology/ ; ISO 19030 적용의 어려움: https://www.ship-technology.com/?p=108710
+22. Lloyd's Register, Anemoi (2025). In-service performance verification of wind-assisted propulsion. https://www.lr.org/en/knowledge/press-room/press-listing/press-release/2025/lr-and-anemoi-publish-new-report-to-advance-standardisation-of-wind-propulsion-performance-methodology/ ; ISO 19030 적용의 어려움: https://www.ship-technology.com/?p=108710 · 백서 "Performance Verification of Wind-Assisted Ship Propulsion Systems by On-Off Testing": https://anemoimarine.com/wp-content/uploads/2025/07/Anemoi-LR-Performance-Verification-Paper.pdf
 23. Werner, S., Nisbet, J., Hörteborn, A., Nielsen, R. (2021). Speed trial verification for a wind assisted ship. https://vb.northsearegion.eu/public/files/repository/20211208153521_Werner2021SPEEDTRIALVERIFICATION.pdf
 24. Hersbach, H. et al. (2020). The ERA5 global reanalysis. *QJRMS* 146, 1999–2049. https://doi.org/10.1002/qj.3803
 25. Gandoin, R., Garza, J. (2024). Underestimation of strong wind speeds offshore in ERA5. *Wind Energy Science* 9, 1727–1745. https://doi.org/10.5194/wes-9-1727-2024
@@ -249,3 +259,8 @@ SaveSail이 측정과 정산에서 내리는 설계 선택 하나하나를 논�
 46. Hastie, T., Tibshirani, R., Friedman, J. (2009). *The Elements of Statistical Learning*, 2판, 식 5.4–5.5. https://hastie.su.domains/ElemStatLearn/
 47. SOLAS V/34-1(선장의 재량) — PRD 부록 B.
 48. Kerwin, J. T., Rostom, N., Sterck, O. (2024). Striking the Right Balance: Why Standard Balance Tests Over-Reject the Null. IZA DP 17217. https://docs.iza.org/dp17217.pdf
+49. Interreg North Sea WASP. Norsepower Rotor Sail 사양(평균 소비 전력 15~35 kW). https://northsearegion.eu/wasp/our-technologies/flettner-rotor-norsepower/ship-profile-page-copenhagen
+50. A method of intentional derating operation for rotor sails to enhance overall energy efficiency of ships(TRID 초록). https://trid.trb.org/View/2743866
+51. Roshko, A. (1961). Experiments on the flow past a circular cylinder at very high Reynolds number. *Journal of Fluid Mechanics* 10(3), 345–356. https://resolve.cambridge.org/core/journals/journal-of-fluid-mechanics/article/experiments-on-the-flow-past-a-circular-cylinder-at-very-high-reynolds-number/7859A6C46BF4B0F43F11F52AE1C60150
+52. Norsepower 브로슈어(추력의 추진 동력 환산 효율 0.7, 기울임 기초). https://www.norsepower.com/app/uploads/2023/08/brochure_ENG_print.pdf
+53. Sustainable Ships. Specific Fuel Consumption for Marine Engines. https://sustainable-ships.org/tools/sfc

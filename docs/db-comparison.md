@@ -17,8 +17,8 @@ DB증권 실증은 **선박 탄소저감 설비(스크러버)의 금융리스 �
 
 | 항목 | DB증권 부산 실증 | SaveSail |
 |---|---|---|
-| 기초자산 | 선박 탈황장치(스크러버) 금융리스 채권 [1] | 풍력보조추진장치(로터·석션 세일) 설치비를 대고 받는 **절감액 연동 채권**. 신탁(SPV)이 설비를 보유 |
-| 지급 방식 | 리스료(금융리스 채권의 현금흐름) [1]. 성능과 연동하는지는 공개 자료 없음 | 분기마다 `검증된 절감 연료 × 연료 가격 × φ`. 고정 지급 없음. 절감률은 신뢰구간 **하한**으로 정산하고, 데이터가 쌓이면 누적 재정산으로 따라잡음(PRD C1) |
+| 기초자산 | 선박 탈황장치(스크러버) 금융리스 채권 [1] | 풍력보조추진장치(로터·석션 세일) 설치비를 대고 받는 **순 절감액 연동 채권**. 신탁(SPV)이 설비를 보유 |
+| 지급 방식 | 리스료(금융리스 채권의 현금흐름) [1]. 성능과 연동하는지는 공개 자료 없음 | 분기마다 `검증된 순 절감 연료(세일 전력·정지 저항 차감) × 연료 가격 × φ`. 고정 지급 없음. 절감률은 신뢰구간 **하한**으로 정산하고, 데이터가 쌓이면 누적 재정산으로 따라잡음(PRD C1) |
 | 성능 위험 | 일반 금융리스 구조라면 설비 성능과 무관하게 리스료를 내므로 성능 위험은 리스 이용자(선사)가 진다. 실증 계약의 실제 조건은 공개 자료 없음 | 지급자(선사·용선주)는 아낀 만큼만 내므로 손해가 없다(경로 20,000개 모의실험에서 지급자 손실 0%, `research/results/econ.json` F3). 성능 위험은 **후순위 투자자**가 지고, 선순위는 보수적 연료가로 작게 잡아 연료가가 460 USD/t로 떨어져도 손실 확률 0.035%(같은 파일 F2) |
 | 측정 방식 | 탄소감축 실적 데이터를 분산원장에 연동하는 기술 실증 [2]. 감축량 산정 방법은 공개 자료 없음 | 세일을 켜고 끄는 일정을 지급자·투자자 대표·검증기관의 해시 체인으로 **미리 체인에 고정**하고(아무도 OFF 구간을 고를 수 없음), 무작위 OFF 구간과 비교해 절감률을 잰다. 운항 데이터·제어기 기록 해시를 그룹마다 커밋하고, 검증기관 3곳 중 2곳이 같은 결과에 서명해야 정산 |
 
@@ -47,12 +47,12 @@ DB증권은 같은 자리에서 플랫폼 임대 모델을 법률 검토 중이�
 
 | 연료가 경로 | SaveSail 지급자 손실 확률 | 고정 리스 지급자 손실 확률 | SaveSail 지급자 NPV 평균 | 고정 리스 지급자 NPV 평균 |
 |---|---|---|---|---|
-| 750달러 유지 | 0.00%<!--n:econ_compare.json:prices.flat750.SS.loss:.2f--> | 3.09%<!--n:econ_compare.json:prices.flat750.LEASE.loss:.2f--> | 359만<!--n:econ_compare.json:prices.flat750.SS.npv_mean:.0f--> 달러 | 437만<!--n:econ_compare.json:prices.flat750.LEASE.npv_mean:.0f--> 달러 |
-| 2년차부터 600 | 0.00%<!--n:econ_compare.json:prices.drop600.SS.loss:.2f--> | 11.62%<!--n:econ_compare.json:prices.drop600.LEASE.loss:.2f--> | 288만<!--n:econ_compare.json:prices.drop600.SS.npv_mean:.0f--> 달러 | 265만<!--n:econ_compare.json:prices.drop600.LEASE.npv_mean:.0f--> 달러 |
-| 2년차부터 460 | 0.00%<!--n:econ_compare.json:prices.drop460.SS.loss:.2f--> | 32.32%<!--n:econ_compare.json:prices.drop460.LEASE.loss:.2f--> | 222만<!--n:econ_compare.json:prices.drop460.SS.npv_mean:.0f--> 달러 | 105만<!--n:econ_compare.json:prices.drop460.LEASE.npv_mean:.0f--> 달러 |
+| 750달러 유지 | 0.00%<!--n:econ_compare.json:prices.flat750.SS.loss:.2f--> | 1.94%<!--n:econ_compare.json:prices.flat750.LEASE.loss:.2f--> | 394만<!--n:econ_compare.json:prices.flat750.SS.npv_mean:.0f--> 달러 | 470만<!--n:econ_compare.json:prices.flat750.LEASE.npv_mean:.0f--> 달러 |
+| 2년차부터 600 | 0.00%<!--n:econ_compare.json:prices.drop600.SS.loss:.2f--> | 7.88%<!--n:econ_compare.json:prices.drop600.LEASE.loss:.2f--> | 317만<!--n:econ_compare.json:prices.drop600.SS.npv_mean:.0f--> 달러 | 298만<!--n:econ_compare.json:prices.drop600.LEASE.npv_mean:.0f--> 달러 |
+| 2년차부터 460 | 0.00%<!--n:econ_compare.json:prices.drop460.SS.loss:.2f--> | 25.07%<!--n:econ_compare.json:prices.drop460.LEASE.loss:.2f--> | 245만<!--n:econ_compare.json:prices.drop460.SS.npv_mean:.0f--> 달러 | 138만<!--n:econ_compare.json:prices.drop460.LEASE.npv_mean:.0f--> 달러 |
 
 - 고정 리스는 성능이 약하거나 연료가가 떨어지면 선사가 손해를 본다. 연료가가 그대로일 때 리스의 평균이 높은 것은 세일을 끄는 시간과 성능 위험의 값을 선사가 지기 때문이다(README 10.5).
-- 이 계산은 리스 투자자의 손실을 0으로 두었다. 선사 현금이 적자인 해가 리스에서는 27.1%<!--n:econ_compare.json:prices.flat750.LEASE.neg_year:.1f-->의 경로에서 생기므로, 실제로는 선사 부도 위험이 리스 투자자에게 남는다. SaveSail에서는 그런 해가 생기지 않는다(0.0%<!--n:econ_compare.json:prices.flat750.SS.neg_year:.1f-->).
+- 이 계산은 리스 투자자의 손실을 0으로 두었다. 선사 현금이 적자인 해가 리스에서는 20.4%<!--n:econ_compare.json:prices.flat750.LEASE.neg_year:.1f-->의 경로에서 생기므로, 실제로는 선사 부도 위험이 리스 투자자에게 남는다. SaveSail에서는 그런 해가 생기지 않는다(0.0%<!--n:econ_compare.json:prices.flat750.SS.neg_year:.1f-->).
 - 탈황장치의 이익은 연료를 덜 쓰는 데서가 아니라 고유황유와 저유황유의 가격 차이에서 나온다. 그래서 무작위 ON/OFF로 잴 대상이 아니고, 이 비교도 탈황장치가 아니라 같은 리스 구조를 세일에 씌운 경우다. SaveSail 검증 모듈이 그대로 붙는 자산은 켜고 끌 수 있는 연료 절감 설비(세일, 공기윤활장치)다(README 4.6).
 
 ## 출처

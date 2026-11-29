@@ -17,7 +17,8 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUTPUTS = ["judgement.json", "judgement.md", "payout_table.json", "econ.json", "econ.md", "m9_bound.json", "m9_check.json", "method_note.json", "r4.json", "r4.md",
-           "compare.json", "compare.md", "econ_compare.json", "econ_compare.md", "fx_check.json", "lit_check.json", "lit_check.md", "fold_econ.json", "fold_econ.md"]
+           "compare.json", "compare.md", "econ_compare.json", "econ_compare.md", "fx_check.json", "lit_check.json", "lit_check.md", "fold_econ.json", "fold_econ.md",
+           "net_check.json", "net_check.md"]
 
 
 def sha(path):
@@ -52,6 +53,7 @@ def run(out, grids, quick):
     step("won-denominated senior tranche (risk 15)", ["fx_check.py"])
     step("literature robustness checks (docs/evidence.md)", ["lit_check.py", str(quick or 2000)])
     step("finance under safety folds (C17 v0.9.6, risk 25)", ["fold_econ.py", str(quick or 400)])
+    step("net settlement check (C30-C34 v0.9.7, README 5.6)", ["net_check.py", str(quick or 400)])
     rec = dict(grids=grids, quick=quick, steps=steps, sha256={f: sha(os.path.join(out, f)) for f in OUTPUTS})
     json.dump(rec, open(os.path.join(out, "run_all.json"), "w"), indent=1)
     return rec

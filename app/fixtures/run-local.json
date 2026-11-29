@@ -1,7 +1,7 @@
 {
  "cluster": "local",
  "program": "9yjBhvjDC31vYuhc84ajpB9aMtfoYHvoU8GtAoicQaV5",
- "started": "2026-11-27T07:02:41.251Z",
+ "started": "2026-11-29T13:20:24.092Z",
  "steps": [
   {
    "step": "invest_A_junior",
@@ -18,19 +18,19 @@
    "payload": {
     "period": 0,
     "data_root_ops": "210d2eff3ea576330101f37dbb42f5d8566aaeaa48d221c28d62759294f11a94",
-    "data_root_ctrl": "e52197f08b821950d07fb78c282ecdedbdb31053ced4185496da1f14b08574db",
-    "kg_on": 1063996,
+    "data_root_ctrl": "38a596e7df41362925b6ca2db66af3ae97e8d51a0eb9b4c7054dbea9ddca963a",
+    "kg_on": 1137126,
     "kg_miss_payer": 0,
     "kg_miss_inv": 0,
     "override_groups": 0,
     "price_micro_per_t": 750000000,
-    "lb_bps": 872,
-    "est_bps": 931,
-    "ub_bps": 989,
+    "lb_bps": 713,
+    "est_bps": 788,
+    "ub_bps": 861,
     "compliance_bps": 10000,
     "flags": 4,
-    "envelope_hash": "10a162ad835f72b7d40640661b78b06189c1278f396a9943a3aa5b69e42a997b",
-    "report_hash": "844e243cc7b193d6e67f80ebfab9617581044133cd3f97dd41a717c17f88c46b"
+    "envelope_hash": "c7d879d9355469e22b1544fc0a5e3d751ced2add89d842437fe4965943491897",
+    "report_hash": "05e4ea16e91dbe43a7bbe46b1c3566d13c182b3db3b6af690f9699d276b712aa"
    },
    "outcome": 3,
    "due": "0",
@@ -46,104 +46,137 @@
    "est": 0.09305751176437804,
    "ub": 0.09881099194798282,
    "flags": 4,
-   "excluded": 0
+   "excluded": 0,
+   "net": {
+    "lb": 0.0713615609971959,
+    "est": 0.078763841646604,
+    "ub": 0.08603082230890653,
+    "on_fuel_kg": 1137126.227,
+    "sail_kwh": 90482.22000000002,
+    "aux_kg": 21263.321700000004,
+    "drag_kg": 0,
+    "deemed_kg": 0,
+    "delta": 0.0186991744584922
+   }
   },
   {
    "period": 1,
    "payload": {
     "period": 1,
     "data_root_ops": "ba70076506eef229fbaa85a539f91121c505525763ac29eb957057b43e1d450b",
-    "data_root_ctrl": "36ea4fd0f73eaacf15f67f4cefcb2d4dfe86f176b7a4857a91fc5c3d6e18db4a",
-    "kg_on": 910972,
+    "data_root_ctrl": "a343b6e9654947f76256edb75bf8af5efe2a4da5fec5c7de56d732b4c002b1df",
+    "kg_on": 973509,
     "kg_miss_payer": 0,
     "kg_miss_inv": 0,
     "override_groups": 0,
     "price_micro_per_t": 750000000,
-    "lb_bps": 742,
-    "est_bps": 783,
-    "ub_bps": 823,
+    "lb_bps": 566,
+    "est_bps": 624,
+    "ub_bps": 680,
     "compliance_bps": 10000,
     "flags": 0,
-    "envelope_hash": "10a162ad835f72b7d40640661b78b06189c1278f396a9943a3aa5b69e42a997b",
-    "report_hash": "d4918664677b318e3376d3aeb100c9ad9c5a9944b57b64062f219d92691a3b66"
+    "envelope_hash": "c7d879d9355469e22b1544fc0a5e3d751ced2add89d842437fe4965943491897",
+    "report_hash": "47ee5198b5f1465acdc8f2a26321fc4cd6c0ee230c1e2cb750e23ce2bd9f988f"
    },
    "outcome": 0,
-   "due": "93191802572",
-   "entitlement": "93191802572",
+   "due": "79871336957",
+   "entitlement": "79871336957",
    "dist": [
     "40000000000",
-    "50195274200",
+    "39871336957",
     "0",
-    "2996528372",
+    "0",
     "0"
    ],
    "lb": 0.07423121909046138,
    "est": 0.07834816448989734,
    "ub": 0.08229489442381022,
    "flags": 0,
-   "excluded": 0
+   "excluded": 0,
+   "net": {
+    "lb": 0.05663267994255616,
+    "est": 0.06241726299411331,
+    "ub": 0.06799337580121494,
+    "on_fuel_kg": 2110635.3182499995,
+    "sail_kwh": 180983.33999999994,
+    "aux_kg": 42531.08489999998,
+    "drag_kg": 0,
+    "deemed_kg": 0,
+    "delta": 0.020150844881750566
+   }
   },
   {
    "period": 2,
    "payload": {
     "period": 2,
     "data_root_ops": "e5593390642605019c719f363e12574bb9462e36d49c939a0d9b94cbd0e5fed7",
-    "data_root_ctrl": "ef4957db7f59ee96f811a7463ac32d8e078dee67f9bf9de043e1141139af96a8",
-    "kg_on": 1151429,
+    "data_root_ctrl": "502d41558a1f70f08940526ff8aff446df186183e09feeb4f3fd20dc017fc004",
+    "kg_on": 1231043,
     "kg_miss_payer": 0,
     "kg_miss_inv": 0,
     "override_groups": 0,
     "price_micro_per_t": 750000000,
-    "lb_bps": 1037,
-    "est_bps": 1070,
-    "ub_bps": 1103,
+    "lb_bps": 878,
+    "est_bps": 926,
+    "ub_bps": 974,
     "compliance_bps": 9000,
     "flags": 0,
-    "envelope_hash": "10a162ad835f72b7d40640661b78b06189c1278f396a9943a3aa5b69e42a997b",
-    "report_hash": "5bb73bdf2de1ddd981f71809d5d114a7fe06fddf0f67bb8253d1068be7dbf14d"
+    "envelope_hash": "c7d879d9355469e22b1544fc0a5e3d751ced2add89d842437fe4965943491897",
+    "report_hash": "d5c9f5a34fe544d7d9ecba0b0ea263587e32a5b70758804b396407e8c2f39718"
    },
    "outcome": 1,
-   "due": "84042701764",
-   "entitlement": "177234504336",
+   "due": "83790370326",
+   "entitlement": "163661707283",
    "dist": [
     "20000000000",
-    "25097637100",
+    "34517942957",
     "0",
-    "38945064664",
+    "29272427369",
     "0"
    ],
    "lb": 0.10378995540669163,
    "est": 0.10703271769911357,
    "ub": 0.11026583233114255,
    "flags": 0,
-   "excluded": 6
+   "excluded": 6,
+   "net": {
+    "lb": 0.08783224694864519,
+    "est": 0.09260698149034623,
+    "ub": 0.09733826705444759,
+    "on_fuel_kg": 3341678.7065000013,
+    "sail_kwh": 273693.6499999998,
+    "aux_kg": 64318.007749999946,
+    "drag_kg": 912.4904673725766,
+    "deemed_kg": 0,
+    "delta": 0.019520278263284466
+   }
   },
   {
    "period": 3,
    "payload": {
     "period": 3,
     "data_root_ops": "069b6e82dcf9a5a406d0eccc3e957c5ac63ba7c01d4c9587ab0b5a23a5f031e2",
-    "data_root_ctrl": "1c3963fff14aa7452edf4d8c20e9d5f454d038a0fa0ace152d8031d4b44a6fd2",
-    "kg_on": 1036742,
+    "data_root_ctrl": "81d367d676e01e36707d3e0f2faca8bcefd2dae1fe5372629fca6958224538e3",
+    "kg_on": 1108620,
     "kg_miss_payer": 0,
-    "kg_miss_inv": 15838,
+    "kg_miss_inv": 17283,
     "override_groups": 0,
     "price_micro_per_t": 750000000,
-    "lb_bps": 923,
-    "est_bps": 953,
-    "ub_bps": 981,
+    "lb_bps": 761,
+    "est_bps": 806,
+    "ub_bps": 849,
     "compliance_bps": 10000,
     "flags": 0,
-    "envelope_hash": "10a162ad835f72b7d40640661b78b06189c1278f396a9943a3aa5b69e42a997b",
-    "report_hash": "8444e29864b6cf6f30481124d11cd5a8841cec1e1f753740b982b56f140e7576"
+    "envelope_hash": "c7d879d9355469e22b1544fc0a5e3d751ced2add89d842437fe4965943491897",
+    "report_hash": "6fdc2e70ad44e14d0e36e87d7d0c5a0c6c62b920d83dd1e36663249897611c23"
    },
    "outcome": 2,
    "due": "0",
-   "entitlement": "177234504336",
+   "entitlement": "163661707283",
    "dist": [
     "0",
-    "25097637100",
-    "25097637100",
+    "24796426638",
+    "24796426638",
     "0",
     "0"
    ],
@@ -151,10 +184,21 @@
    "est": 0.09531258416028583,
    "ub": 0.09808851415839524,
    "flags": 0,
-   "excluded": 7
+   "excluded": 7,
+   "net": {
+    "lb": 0.07612964380466414,
+    "est": 0.0806182265517165,
+    "ub": 0.08489533630133769,
+    "on_fuel_kg": 4450299.020000002,
+    "sail_kwh": 362663.0999999996,
+    "aux_kg": 85225.8284999999,
+    "drag_kg": 912.4904673725766,
+    "deemed_kg": 0,
+    "delta": 0.01935562499963709
+   }
   }
  ],
- "finished": "2026-11-27T07:02:48.327Z",
+ "finished": "2026-11-29T13:20:34.223Z",
  "scenario": {
   "withhold": {
    "197": 1
@@ -169,7 +213,7 @@
   ],
   "groups_per_period": 60
  },
- "seconds": 7,
+ "seconds": 10,
  "accounts": {
   "deal": "FTv2bgywKFZ2UrqxPUJu2QFCLgbVUgD6DGPBABLLE3Ab",
   "campaign": "6LppzyRBrJyZBKjb5LYbLycqey7rFX9SRkEad9miY4vt",
@@ -203,33 +247,33 @@
   }
  },
  "deal": {
-  "phi_bps": 7850,
+  "phi_bps": 8410,
   "ref_rate_bps": 600,
-  "entitlement": "177234504336",
-  "paid_cum": "177234504336",
-  "last_lb_bps": 742,
+  "entitlement": "163661707283",
+  "paid_cum": "163661707283",
+  "last_lb_bps": 566,
   "acc": [
-   "127685655632",
+   "127685655630",
    "0"
   ],
-  "reserve": "17143955936",
+  "reserve": "4776000731",
   "opex_arrears": "20000000000",
   "senior_arrears": "0",
   "install_cost": "4000000000000",
   "caps": [
-   "786232000000",
-   "3213768000000"
+   "776796000000",
+   "3223204000000"
   ],
   "raised": [
-   "786232000000",
-   "3213768000000"
+   "776796000000",
+   "3223204000000"
   ],
   "comp_min_bps": 9500,
   "miss_max_bps": 50,
   "opex_per_period": "20000000000",
-  "reserve_target": "50195274200",
+  "reserve_target": "49592853276",
   "n_periods": 40,
-  "senior_per_period": "25097637100",
+  "senior_per_period": "24796426638",
   "n_groups": 240,
   "groups_per_period": 60,
   "bond_amount": "1000000000",
@@ -269,28 +313,28 @@
    "investor": "investorC",
    "tranche": 0,
    "address": "5UpqYjyWpkmU5zeUkBTM93uUMHcWZrRmRpP4btbrtvqD",
-   "units": "646372000000",
-   "claimed": "82532432602"
+   "units": "636936000000",
+   "claimed": "81327590754"
   },
   {
    "investor": "investorC",
    "tranche": 1,
    "address": "ARhRrP1XCqV2e27TTYLhqQ2LcvpbTR6t8yxBogEdVriC",
-   "units": "3213768000000",
+   "units": "3223204000000",
    "claimed": "0"
   }
  ],
  "balances": {
   "senior_vault": "2",
   "junior_vault": "0",
-  "reserve_vault": "17143955936",
+  "reserve_vault": "4776000731",
   "collection_vault": "0",
   "bond_vault": "0",
   "raise_vault": "0",
   "investorA": "138999057898",
   "investorB": "138999057898",
-  "investorC": "222392432602",
-  "payer": "2822765495664",
+  "investorC": "221187590754",
+  "payer": "2836338292717",
   "opex": "60000000000",
   "manufacturer": "4000000000000"
  },
@@ -1325,3087 +1369,3087 @@
   },
   {
    "step": "initialize_deal",
-   "sig": "4sf5HSoU3vUibHeW2jiMBBBsAZNeda58RHiozS6F7xvTHQ7PWqV4jqvT9C4nypoC5bfxQ1bLEuYUyhD1EdTE3ukN",
+   "sig": "3kwt3HCRKuW3TuN2JxKUrKZ5F36meR4fR3bcHNVogSpKrccA2ycCBwCcZ3gc4Ek4Pp8rHXPgvGFPVdM2bet4tLEg",
    "slot": 459648000,
-   "cu": 41324
+   "cu": 41755
   },
   {
    "step": "init_vaults",
    "sig": "5Kcne2aRcC2CrMpunU5EHsqby8F6TY48roneGAkPUFvtXoFb1tRX1Mc6cwQUJEcqWfPCPLNyu7QLy7XPFVn5aSXw",
    "slot": 459648000,
-   "cu": 58295
+   "cu": 58728
   },
   {
    "step": "set_kyc_investorA",
    "sig": "umUYd6uz3K3bqVBFUfeb5L8XJ797Ty3LjdMrMJQHhPgRM53hTx4fH4DjdmNN7mVW9Trv5rZeCR48WmW6qRw1qie",
    "slot": 459648000,
-   "cu": 16335
+   "cu": 16670
   },
   {
    "step": "set_kyc_investorB",
    "sig": "xBXSvx5pwiBQrcJLQdgQMJ2oeGhZPW6DQ2ZQUqoGBxbjK9LhUcBW9kLeCsrTGkYE4oyqaPdFv2GyzzbmXXS2M6b",
    "slot": 459648000,
-   "cu": 17835
+   "cu": 18170
   },
   {
    "step": "set_kyc_investorC",
    "sig": "dgarXQhdFrbYsZ6FLCSmUKYfkE2NmSGPgVuJLk4W2E7MfnCa7psbt1rHBWH7LnJZrvMiyk5k5bAypfT7fpB6o28",
    "slot": 459648000,
-   "cu": 16335
+   "cu": 16670
   },
   {
    "step": "invest_A_senior",
    "sig": "4sxxQsyzEgRUYAJRXCscnEeVouPiCFZ3TceakrPnybTqYEEh6NXEsUcpSQPfJpXnJNM23AztLQfRZQB3D9i2t179",
    "slot": 459648000,
-   "cu": 32007
+   "cu": 32956
   },
   {
    "step": "invest_B_senior",
    "sig": "2w5c5hvprMBUUnrfXmDFXWLsZ7dKLQrpnKwzLikiMv5wCagYfYQT2Kux9xVxA7fbro3p5T8c94tNsT3sNbYU7ger",
    "slot": 459648000,
-   "cu": 39507
+   "cu": 40456
   },
   {
    "step": "invest_C_senior",
-   "sig": "5J7VuJRHJCRQH8CJ6PPR7vmUj3NzUA4PQB2RKdq3dFU1c4mhLUtACCEJ2hNzVgPQcj4tby7NccqmyctRhRBVLgem",
+   "sig": "bxyTD6YWhVTg3Rt7rYmY5Wgu9KKmgEy1dmrryaDJ44XLc4SPYUet1YHAwmusWSTqmwKWSCQdSvdVfwN9br7c2gM",
    "slot": 459648000,
-   "cu": 33523
+   "cu": 34472
   },
   {
    "step": "invest_C_junior",
-   "sig": "c8555bMtMS3548mYUsvNCuE2S1mmPNMgqVcCFCv2v69r5o3QyquZbVxnwCjdzLspcSksbVzyDpKn9gwz3K513hu",
+   "sig": "2z6aRBf5X22dJpcpmUtafB3jiC3hehSqRyq5rfmZFzpFmNouU51mA2mbqrL8mgi4UqQHWJyWJ1rJqdHjvzFnvgDu",
    "slot": 459648000,
-   "cu": 32025
+   "cu": 32974
   },
   {
    "step": "close_fundraising",
    "sig": "DK2HpgGUgq1f5urd1aZrtTrrgoDv9Q3oYk17L1athNdQkLU3HxfEfeQ99tt76foewwWFc3DPqzCJR4VBFHDXekX",
    "slot": 459648000,
-   "cu": 18363
+   "cu": 18794
   },
   {
    "step": "register_anchor_0",
    "sig": "5KUVkaQQvBkwQkim986Ky8eA6kBjBNpGEpa6qDFroHjWFL5AQMuybLNhe5hd45HKKKtVj9AeRrFY34KBzmc6kuBA",
    "slot": 459648000,
-   "cu": 28151
+   "cu": 28580
   },
   {
    "step": "register_anchor_1",
    "sig": "33prQELfE9fL6aPd8U6WuLCNnvUZiXYuJQtxfVVdZxYLV8zkgTQXySf9eiugBV6pExT715jFS2FKf1z8jQXtaATE",
    "slot": 459648000,
-   "cu": 28110
+   "cu": 28539
   },
   {
    "step": "register_anchor_2",
    "sig": "5Nv83Eq2AwbecurotyHdaWkaSWmXDoV2PsiPiQkrHTjmRGmiQJ6YSbwg7xPXMsSsQvzJZzbDNrzoEum8RX6FCiXy",
    "slot": 459648000,
-   "cu": 28284
+   "cu": 28713
   },
   {
    "step": "reveal_0",
    "sig": "3AJdrvP3APGtZfjaf7moZL5VCp1ivWPCe3r92jYrHwV1KNNzp7jqgFPGwtLZUbkMg1XGgyvGkohYC49fqUKFWaNv",
    "slot": 459648000,
-   "cu": 47420
+   "cu": 48407
   },
   {
    "step": "reveal_1",
    "sig": "2n8AtSkcgUD1xUc3jjeD27zw55BnkEhi36kiW7cysfzzrSsAMUTDpMEdRKp4EW2ABZDTZcVtDB2am95vgWGesTPa",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_0",
-   "sig": "37rU7UdUpoFy9VnPoQV6xxQHb6ba4VHSpKvEEEULubG9RPjX8zBR3rbCeLbd7Qm8jL2CpVCfygbxJjSuC9PohPGo",
+   "sig": "5MRDPRDuhqD4P1LoVK8NGjQWaVHoyEwk5JGGJ3Ef3pcxRJ4bSjMnzBvEr1FU6JYQrRSUyfRTmg26CqDoAu8ZJwDp",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_2",
    "sig": "4LnAEmkrtWXxNkHQJtrUzMhwjxRR7d5o41C32of5rAA2NXESPNFWsR1R3b1ekRxkoJjqbgZBwFUD5arUZFs3zTos",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_1",
-   "sig": "wr4fcCaLBwxPzUBvg5xTZvLn9TSwQ426XZnT9iZbZqVXnaR4a5BnTXWuithMjWnp8MN1S6Fka2rpm5Bebipdr9Z",
+   "sig": "4fT7srqucutZsckv9y1tMx8KPokxvvCamXa44LLwMqB2LHPvUXf3FJ8iwN3kCKaUVSiLeMq8ac53gpq1J3sBQYPt",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_3",
    "sig": "3U8TC2Pcni1fbSae9RY8D6VBbSrqpwFKY2pUhT1UgCkcPoHbivPjbavjUPNhZhY4NWaQ2EcBhsryN2X6d6QkvWnr",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_2",
-   "sig": "bAZ45PweCmJSSPSaWPhyu46CPh7Pee7K5Vn9Ncb5X91eyuzdvnzX28EQQbpiQYGCPaoy5jcemeDYQuqKW2kEeAs",
+   "sig": "67QMAtH4GkGR5eJJ5Azqppbt9fwxbDfS8w4Nu2c11526rBSBxqdywZXjQmXDDquCfaA7ad4URXRNZKoGv9uqTQfa",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_4",
    "sig": "5yDL8zRBojVDoavzY5PDbXFFj7WJ1wjZ298hLz74wX1ff3XJfkVJUG7NzhJSicK939cSWt6eGSUPQ5zjKokfFGNv",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_3",
-   "sig": "2yXrqvHiRmnrH91faMYstaDvzLC6kQwQN5YhQrSbiJevoFcNZXT4JA7Qg6SardechDToexCcZnw6x4vs4BZQQgCE",
+   "sig": "5JGnMiziMjavF5PaQENpb6N9Nd37P8pAzwDxiiCLvDWF7QuXaA6j9T8sJxMCJweyFhSA9pB9396JWoQxJbGv41g6",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_5",
    "sig": "4GscRi11SWjfxbzf9L9Dz8zrQrVqdUsWCgmCQrLhqNDpkPB4yxJhY2XCNxgPe3vh7SzZDsMsEDt2MYFSYQqYtgZf",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_4",
-   "sig": "57St1qzqhwSRc7FiQEJr2LXXr2KpJr9sbiNhcxjSnyu38WwWTdMgVftQbsGJ2avqCynk62cqH5diVz7dAEKVPygd",
+   "sig": "3B2q7KtzAH2fEWMdQeN6EtopJ5kgV6fPsAUPJH37o5QWRPhRsoctA9GtkFeh1fSfTAu1rBfjgVzFrb3gS7GSfrrr",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_6",
    "sig": "4ALAF3kdfDPYyyMJ2pxsRSWNg2rE9LysquuuHPBXs6Rvi6q2ZWXr3oLBnYUj7y6qqaP5uUXyvcRP9RSs9rgqXfiM",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_5",
-   "sig": "2qkYFVfswDhRXJn7Wme2GQHBxoG35Y4ugQPgVqY6EeMcLkD8Km4s5Yw9V2Adk7sawUNJZsqju3EcXBmPwrFAU3Ny",
+   "sig": "3ZkAkq8jtB1MTAYrrLQXAYT5GZzFZUyBeCfHd3hxgtoFopQEZDTPDfFFDvMXXjNPkkjkcv6TSPPnSWbXmtrZ2RPh",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_7",
    "sig": "3nngaQvcaEFct5H4sP77GVuLZTrdseJmrK3QmxnzbsggFfD3oLq6t1iCMgKEbfwQiDo5gmrPAPxeD4LgfC2nQsQ7",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_6",
-   "sig": "3chr4SALsBLdYyg52jXG5N4CTCeAFZxbv5e4t7psJv4drhz7nUKNvFmFgryDPpRP5FL8zVEWbKvnPrz3WbMJSovW",
+   "sig": "HFRMghzHK1aATEqd1SF5tn4qdFfsr63AQVzgz3QB5EhGF25dWuW2LCMQUBKQRFJi9vRPfKpZ4hBhgcZnPWZDuWk",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_8",
    "sig": "2wjAR3TfXcEGBh96B5SkQ8Yq7ULTrJUgaQrGktTWTZbw9ikfb2HfL67siQExCvWHsybzsmfLzQ5PUEqhwfvnvbRU",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_7",
-   "sig": "5oMvB2vpAsVG2fxGM6sajCoLjAaPzfQ5rpmYXpgkVQC9E6Sp94BzjLLvzdXhaub29PyXvivsgHJcrwUwadzzgVnW",
+   "sig": "23rfUPr3f9eDxRwYU8nr32zwW5P34uBLbGSVECFPrg3T1qwxJsZBhp4N76bL3GTibs1sM6NShbSX39z2RQQdvEGf",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_9",
    "sig": "2URqa3hsaB6Ji1HpadJQcJftw4fFLDTQhD9EXnThXonJGav5QgKcNZ9EJxNF9Gf97pszZkCbkzEFoQhLgp1i4gZ5",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_8",
-   "sig": "2uEDW17HyaszKRDbrHW6KfkNmCcynbZs7SxTviG46hYc6soo2RkqFhuvz7JKRpNALWWPvHcRYonB1HpY7LuegTWa",
+   "sig": "C7hhzYfexswmL759MAR9utgrpfn6gj8cojUPVqASs5JN38rHo87mYex1oF3x7SX23bQjkN232J5wp4EtfCvvHL1",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_10",
    "sig": "3TyRxABZxhRBqWscWFeKjMxtR47bmJqdq1rMykztD8iNHcak1BugjaLABtc7DGdGu13GCKszFRoyMP2QdNtDHUDV",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_9",
-   "sig": "s7Y8bzTnzMmsNB2EvXPTfPpxhLcqG9R57guUE98oEkUTjoxiFRXhoW8NAzvpH88pEhik4CmSsxCpdynByY81Fhn",
+   "sig": "2epsWwvCh2V4niaLX6W6WVhSFXszeFtE6dsuzi1AkZCGFEsciGz5w1PoyBXfT94Go6TaUauUAxp3VLYX5ubCXsiV",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_11",
    "sig": "3HgdjDN1Vk2SdAoeBpvSoa2rnYK8zZzJgEfC93MtftFWKfcg1EqsymYP2JXJc7bAWookVVtL7iKYoFx4ddoZ22Nu",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_10",
-   "sig": "3zx6LHZyBd1UesyxXsUR3nCA8JgdsQ1UU9eAdqpSwA3LovDGv6zq15tJb51Zi7gZi3aqMmA5XpTkiBLE1MfYuuJ9",
+   "sig": "3LuWgxzGCkhLpKe3ynaGwiMDo1bhK9ZrawqNjhUQ4bRyNu3rkepWMbAdTKUxFmBhahVHq8zLc36AHcqoeqFMu4qM",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_12",
    "sig": "iq1eeeGXf4vwtXrVRTwSjPxaCpPmvvrPgcYJAgH7bNzUfHwU6TsgajfZbP14KDy7tnHYUMGZUwXyXGeiEZbFeSa",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_11",
-   "sig": "2j4APsfp5pzCZN2G2LSFXDLXNBkAf8cA1tPbb7aJrCfwwG36x9Bx2QGTvcYafAJ9kWVdxMrsikqpv25tiR5joWhL",
+   "sig": "42b7mnszNVgnfabNs2Cn1jhh16Kyci3sVnzpZhevJs1LLf3Rihi3epSazTw3JheF4jurwzkrfBj3qTKHcbWQ1a4Y",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_13",
    "sig": "4L5zKXgYFWdC1x4TPiqEk8NjXqi7wKjVMqArMGYRgyHLybueh7nXhYR7WGD7rSsoTUqEDmkKhpyYcQti2eqTGSHh",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_12",
-   "sig": "3NALz2dPaWS1GNbPyQQxvpTQTMdNEMCqsKVnuSNQGmv5uiAyEuUcCW1PHhFXp564neEz8ufRtGBFiPstAfZ29d8F",
+   "sig": "2dabeyeTGG5mtmZCJtnr34n7W3VkghhzGp7nzH3a6RaZBXubQVjTXQpetWmoHVR81snTFWpYgzzaLkdKYYTV8vn3",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_14",
    "sig": "ApXn98rR2i1XegnBjWSSK7oCKRrHYMRWd7GYEi4tYEuV84Gr5Kpn3FTga1MZZ4jcR4VXTDxor1bvyQFijBKoX22",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_13",
-   "sig": "2LRv8ska6W7S62bMoowYweovr1Wa5tD8gzqWe39nxpA4fs27w7fJDZCkXcTYNUjueqAvk1HtUZVj1qdr3nmwS1cS",
+   "sig": "2gpHf3bqJUmpnRaedq1gTYpZEpzsdrXhRW9EUXPqJo5MyXagXXRUJCTw62JnUzAHyRjQbtqpSvCS1zJUkBXZijP3",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_15",
    "sig": "gax1P4hj23UeFAxES2wpmxngFna5qBh8kpHtbeqB1yaxFoGQ9i9hDEZbssAF3eN4HK7owitGH1kwUCku2wWvCFy",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_14",
-   "sig": "3ZWitG5Kr3hvbaiPC8Jmgs29o7cRBU6XUnsoHnTtaoyoxJzKUpGnF7SPTd6SZLAPaP2gyZLvCTvGofarviu43waq",
+   "sig": "2Bq18GXj1jpZDx4WgnYs7gdLb7AYzL39NXwXKRwCSZap9bTkh4oce5AsJaGhcFkftSh8kgwGTSrps3XhLGo2ZcPQ",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_16",
    "sig": "2AS76AAFGb3MVPban9pg4yZESmK8YQ3GuyEiLk8fLCpQRk5QHSTi5hfq7pRQT1DtihxkS8tQGD9WtBu64C4T5Dgf",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_15",
-   "sig": "2G72cqXFfGqsbK1sVqWoybq1fNey3gkiEhpZ1mUujQoxvFamVRFECvERoV6wcGyV6KE7bB8R8qqsmrZtiH7pKCGF",
+   "sig": "JAC5jSJrzUHj8rfky7GTPJm6Yfr9yFwYZdU78aF6y8XKuWD3G2XZRNpXvZAqQf6mvEG6ovPJCeoA4UFjtezt7DL",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_17",
    "sig": "3LqGRELefogCEdwv6hsmY1f5UX8YHrfLWkDv4dBFsq4fv3w4LVVPghXxLreBRa5vnaHLC81XgT3UrgzhLwzhwHYz",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_16",
-   "sig": "V3Nv1Hxk9ieeWCy9sRxPqURSLDf4fkPkhp2BhbQ5g3PmcvvFhdA4Sxmmgst2RePX8H8DeB1F4rZLM4i6JU1UZap",
+   "sig": "4s1iqRbEwtmB5M6AXr2p4jf6uTvxndyQ2XL67eEPmjCZLbAGQwuWR1N2ubEmEeD4odc34cRnmqrxzJKcDgvkodre",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_18",
    "sig": "sQfoH1mTwHMPZB8AKWDe3AvHw8mTDZDCzMN5T1WjAxeXLgxfDg2n8SfE3oY2BkX4nKYaVRANDJLwpQP8TSWbq3M",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_17",
-   "sig": "bwZm4cBH5k6njFadBbqxQr4jK9Y8iSVqwZstdQ1WnyL1Ebn6TSzvtg6wciccYaaAhrCa6cNRqFUmtWYUiNJixJV",
+   "sig": "2HpxzxFM4bYxBb5zqrYQpVBceUXahQJ6RzieiaNF7hL4Nhh1g8hDKP5hiAuXzDEV6v3gHHPqWfurENPzyJbbgZfz",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_19",
    "sig": "2fdZZpT6t2xKpjGAp4xDUNXgrnscmt2CJh2NERDeuKrmyZ8cYJJVcgBWCCPDwYPfAWWWfpXkAN5hKDYqRunfWskz",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_18",
-   "sig": "4rcANEUvHGfFKsdwb7czzSE2tQukvdFxsqhd5xxLd2DKXpLRyFGP9ET1oinbevUL2DsWW7rJT8uSakffJa73tdBY",
+   "sig": "4U6noCXPbViZ75GJ77VyMzu6aVyddRdnr6QMX7JsNfQpN1aPzw7KdZqHpbCdn8BSS8i8WgSnbHLMJkkeGzG3ozM5",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_20",
    "sig": "5cDWGgqryongcMCsuTRY2J2NgiYeNvWuL98h5HvqVrWQwfUsaNkvJYs85nseHV6jTMubqQJx58h3xwZNfzRQd9aS",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_19",
-   "sig": "5Jmiv65RkVXvLy5somUM3ngCRXTBMMisExrm3GtAhKrLpvD38b4Hi8NasGh5QgkxXsQ7JdFcf3DbK6C1S1LqjhRE",
+   "sig": "5ibjJ3tRobqbeei9b9PPoTfHUSAFbebt34FCwkbHSeGCyR1EwNdzbKzGWTBvBuKx3anbSQZA8wQJzWPPw1r1qNXh",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_21",
    "sig": "2Aw3xZjeYDWyxJsKfCCGs8wb2aLfMMFxH8pFrDCSmdLSM9qkZZ8NknGgCVuZf26StzND4JLLVXDcCBrXbM9SHzE9",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_20",
-   "sig": "5vbJNaY4J41jyNePtysgg24KHy4BfsumRn79F8ktVcL4u7MmGQo9sKxysi2w9mQcMGeJPgKKj5DBU6EwuM4nvHbW",
+   "sig": "3YEPkoWcTPggZQ9mdV9i7kDS2rUAZRyCwvgGi5aZyPTEPkRNr4JRyR2RhtiSBsCWr3T5w1jq2ssT7VBdjSrPeoRV",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_22",
    "sig": "Yfx8x3PLgeaqdgqBQwNDqSXKYF93D7dZvCSoYnM9PMhfHKRELgfA3EoytnQBeztZESMscppKvs2hzi9QNkLjVy6",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_21",
-   "sig": "3k6jvZxvNypW1DVduZSNstdNTnzF6UZtVYV4G3wc2AMzzUfPhZgT3RrpARY5J3jfq5wJSAGMWcwr9Dxc751EQrWb",
+   "sig": "3eGqQde5Lpyht3FPJcBGQn9bNYUTsb2rNmpmmAQzan66v6n6HRZTj44RSL2BSSjMb99hfGbkKUEb4vEuSxGMHVHH",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_23",
    "sig": "57mEWrUDtiJio1KCi3qxA6xA4ty4CAb48rNhZmXyG5rrG7uKGhg4Ko1PrWkvdYUncngJSPYPRy2ZrSXDjhT1RDBJ",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_22",
-   "sig": "27k51un3vmxKBgJdjcsmXJi57EygpGP1s6Ts1Pto7MJsC3EGNGhGd8KKMF3wCzUbbtkJk4toycmxMAHENxKpVt19",
+   "sig": "4k7bTGjLUeVLHEmfK2iaRdefMweu84jKaEdxWvbXhyHv9ca46fwXo8e73LCm84ZnV6omeiggpiaiPmGHcrrqViRD",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_24",
    "sig": "2vwHzspUd7d8azrutgcPGVyuzu9ZwMP7MLcNJdDZERDMXeJHRbF5LGH6ThqrND7voZ5Q8xQUyhNkfyTWMqDfufjt",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_23",
-   "sig": "35sBBrqJiyVCfi8iu3fDDL4xXhrcvguZqMXobJPwis1qk7HzUS16rBUkB5yAkHZ6x364SFbNYEFqWqSpy4wEdkvG",
+   "sig": "52YPNGoQcMc1DqFscaXYbXu31FeUf3DHpBqgaZwnPC4auKmZmkcM2imKdoXxZdduehv1Jg3jM4QgjboZ32pwhY79",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_25",
    "sig": "2T16GkDGftz3mAWsA5fmQXbc3psLQvwqsRZHoG8GBRXKRe2fY7iJQsojxZRjhCbj2gmgkD3nL3U9WMeW431YpuVM",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_24",
-   "sig": "66NsqVSQCz6HD8wMdZoppkh3UnayspnBivJrtfTsyghUEWMk3mC2o9MXxUp7My5DJCCnTKRpqVUvBLCRVCj34W2U",
+   "sig": "54EAr6qUv52a4fVZ4nMVCtqthdKR7AmaWNAcp4KSuL4mZBx5VHVmUeZi28WXge1ytBXHLkimR5yefifGCgCUQWxH",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_26",
    "sig": "5K5yGvVxT7pa17MX6QHx9RJGqgVWm23vAMv2o3KRtcNVfiqkqVmLCXWGCgC3ahErZfQQvXnXN9K9gJKUZyfVC2WR",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_25",
-   "sig": "GJRukF5Gets6wgCjksfzo7m4DaPm4wpGKJcUdw9aFkE2mQRgzpNLKkLyrHjrXap2sL91ykpPkPP97YKcFeXZCVY",
+   "sig": "2tEq5aHWz1hP46A5Br4FtF6dWxvKfNed1yw7pcMU44qa8EKPDKnWVXdaj2FmhxKsWie6sLTLfmp48u3nRJm32bPz",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_27",
    "sig": "5KftqUyRrqoQi8Hmag1E3u4SrjbDuaNEaD2E2UQe4aWc48abDAceBuop1yYTZGgSLYStJbnBM5hTUUAreUhwAmHt",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_26",
-   "sig": "3egtwRNxbhcGcuW9C2fgLfTY8jwMgowZGRtanJy72Kc4KhauHx5UYw1Zm1m4wpPDY3H6QKReC2HhgctNHHNfgjRL",
+   "sig": "36K4BSjkt3dYZUPTfHM5N2TSSrZVzCPhtmjuwKEBb9R3F8u3U7iDHSYVHC3U7pYadaT3zxfka783oztySeYybotS",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_28",
    "sig": "hgy3RvUmdUaS7FwudT6Nn1oioyHpya17fGytePnab8zU6vKTCsEKYH2YQejxErLydhXxAp7X3yacD86EFzAszqY",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_27",
-   "sig": "3Dyvp3MVBby4qQzC9E2oAuhh8ktQDwUUX4Lc4wK7uRyyuxw8h5hY54qYYR2eUEUZp4UyfHWMQLec3BUVu2bkUDz9",
+   "sig": "4x4ycnXGEKoWcLeUQxCdcmDetz5fmYwT8hb6EXK95GBQRsoQRENsYtke2NWhKtNx4XvT4pR6eP9Hpe3QZqGewVqL",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_29",
    "sig": "4p28LgzSQJjQzbJYNwrjVoXa4gGym2qjjAyM4UnixCYoGwSRvh5YE2h9BNEaLRqsNG3p1yofdJaqrS8HsfzE6baN",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_28",
-   "sig": "5YGfgHhtqQsjuvQQgG1fQ6e5NMMceQxi6GePNZckwESergNoxCkhhzM3nfKqfnPNS6bKofV6BYXPEgXD1B6AJnX9",
+   "sig": "3mMfrsLdSdBFVHPo1ShDoSdgnKLDa7bk9htCFbUgxcQsQhiJqapVgGqM7gXdMSbhjcz8RU6xn8S784VbHEEKncjC",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_30",
    "sig": "jjdPXQwJUP4WtK291oqoa3PrFtRKb3LdUDBqKy3SxvEaLGiEmHyLzwR7NdiF5MheWqErzCGb71dZ17p4KKyCXs1",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_29",
-   "sig": "2TXAm6hwqWgJdPZefw6cf3TfnD7TsCGC6JtUaJTGuybV25wdCxV1aRJTkAQVTmTERFK8HrUZv5e3vhFmnYym7iQQ",
+   "sig": "3j2WMacAU2iCMDHq9MKfMq18ZX8njenFZxSqpFJM6cZhVJWrT9JhWXjH2DugAgXJ8cHUxmhmZ3P8SfPhNCsrgFsN",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_31",
    "sig": "2sFXuWVAmZvgKmHinQwTdE1Hjabbqjt72eEotodc1u4qR4rrd1B9XjjN8X2EjAQGn5QjptLaeAb1YXCWuHH6EuiF",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_30",
-   "sig": "LPRAHPEw8C4e14mPYGfLPoSSb18oq96Aaz2Lehw9C3pMUyfwLNRk4BaY4cpNGPYrwUmSKx1SUXEKPaVJ5BpVYMG",
+   "sig": "4Px32CxrpYgLjfMHX5RSU4XL25DDd7qDfQV75oNLYi4V1xkapxQvRhaijcHSgygX2nJecjHxNUBZzt9HPjfBN431",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_32",
    "sig": "2ZaBtjnDTZAMFkLHArTZEP6fqsHxHzBqbFRHhFpfEFt1GBTFypfaa9WDaCR6ZJFfGbGex2p68sDQumc5L2ZHGtNA",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_31",
-   "sig": "CSqCJsEEWpPEcyWsQcqcsN9sAZkbjGDozkQCiHq3kkUVF4njMdXhedBCL2pagfY54Cm5GiffFKGGVqsH6758QLh",
+   "sig": "3oqh7RWreM2qrhAMnEDyq36r9evHDVmt9CMWiapCMMHcdobkz5rD5keWiVFwFvJ54UDR9sSjzge4dtYrSWkjRt4v",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_33",
    "sig": "3pZzd6SteeKPAp1H1eEa8nQaDpxKcUwdxhr5AQu4HHt1PmnJK2vNFGk1v8qYh4QnfV2LgyS1fEiJzNBRgqo2QA4j",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_32",
-   "sig": "5RbsbNyRTfw6KiZvTYHFPLVrLBqpqabWpmJW2qQNS2VefpLDeYqppS9b4aNH8vwLbSze4n7UKbqg6dLRq4g4Gf5a",
+   "sig": "2bdHLwGJixUqcY2vJHDe8q85T3v3Kq9tRhFtvQMfink4RE1VRcqPUysQivCDJFTXUM7MajrWGQkTe2qL41yPdV3g",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_34",
    "sig": "4zL5bdSjywJNdHPjwjFVXECCuL6ar8PHmg7opbczkYu7V85LEaH7HTaCAFnYxV61q8PDRyffDY8yfufDPZJ8Q8LN",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_33",
-   "sig": "4qHgovq3UPkMsT3z8wC1jnJoEvgt9seQdbmh51ycw8xLXaWsu1r85E4WraPzrC7kNMCFzZN3JMdVc74YCdY7gtRN",
+   "sig": "UKM2Tc7EpGw9dKbt4vNcxgvGsQeJ5pVFGhbz9MMEpvtDrQf8gNFRMPGSfX3cyBcsP9kHgguEb2UkX6aoTJb2q4y",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_35",
    "sig": "5C8yYtXfbAdEQhLfa2tv51LcnTCaBGQCDhzuJwviSmvw2d3U2ToajwZ4ogiPoSXQzJvvp8EY3GcCBULuyCZCky9h",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_34",
-   "sig": "3zstfXHGUAF4CKRh55pvRcLYCMRpG1DzsXkECVHHDWnTbQdZJ4cSE9DsaXnmEo3mv69XcYCxVchCq6zFxsFfb9sW",
+   "sig": "4viBpBPuDK8QyvXt6QhpRqTp7rWvPNN9JD2fwTrxXrBSZXVHu45cwWsvbzqb8RSGXMR7V4nTFHZxadMW9KVkcXjc",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_36",
    "sig": "3jkqMxp4uSNo9kxNyZmRxWHjKBtk9yeTCDKLBHRV6JwjhhcAUh5SNiL5LkSdByoDWQttBecQ2jEA5DE5A9UVi3Yx",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_35",
-   "sig": "3ctYnUBTfVxBdjUU2EQs12aFTcDCbBpdDhXVNLTqTGpz7Gt5io6fiw9YHJC6djzm6wwHJbomRyGv8jzQErfTuvdi",
+   "sig": "rJZCMFCUkyr9LUGoMZANs66hENb1xM2EFJQNkvZNXNKaANJYorLJdR7xtPBZTpEt8MttagkyZHouUp7kNSovNRU",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_37",
    "sig": "5Frn2TB8sr6NTyjeHLxsSyotJ1z9vFryjKTuqe2kuKkvMpat8mwnJ6iD6B7hPU9dVKRce9mBCc7XHAEvmv1MFAY9",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_36",
-   "sig": "An8zVtpfGfRUvcouTcR1DeFp5QwMmSHnSBkGXq7S6vsYRFgGxPKREAM8qrbbRT21Uuka5mfa64DfX2iMMzYRhEh",
+   "sig": "2vNMTYrE6R3HdLHFRk6MSbx4L9jEhu6TtifZea1tQM5NnYoxYoSndmUb2XdQMALtvadpAotJ2eGfCTHpgUaHPstf",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_38",
    "sig": "5TKvAKcPVYAQVmkWEPqoUvwcWBTN2fQtFiGSGk3DYegztND2qFWUrdmCD2mY87VxwQayJfMSfYr4HZLpxkYrLvJL",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_37",
-   "sig": "2z3mE9kwJNCUURxZbr5xsJLKja4r2hV8md1rZsZRTf3hpwDbDnDWLXxiuu2EM8ZgMG1G2r9KyQXa9YAq6i76uSxV",
+   "sig": "yThcGdSJkSskvCF3ccc2y1sFrjaPXxsTrb2AydixCXjdgDrFNbc9jmPXNRF5Hy57vWgKABA64stdXjgH8EfNUjt",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_39",
    "sig": "5vp6MPJTJyBuhRr1aKrMGXTPgre1aML9NyMbU7oNsBght9qa22G9LEqRLYCZZwF4pyJaYtqQaY5LFxfgnc7Wo8Tj",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_38",
-   "sig": "4TnS5fhWG2yfavAUQ3w4Hrf9FtVidowinmKMYFaxrUVjUhWHUeN7M1so7uFtsz58MrooDKY9iojXYV6AUmZWNjaA",
+   "sig": "5vjyQjSt4pW6wuwk9ZWdBZanEQMsEPSvSGvV3LF6yqu96oC8uqzNfkA4KuAoW6BdD9w24ZMvYb9z4rZhdg4MVhF2",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_40",
    "sig": "5UmE4XodUWnzknSKQXSfvVDMmZr8KXzdaNMfgyRdEX4PLKri4q2tupjZKThY65p3HEQUrdc73uXv2xampZCwGgRA",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_39",
-   "sig": "2FyvCeMVJu7JerksbtTSqwd2BnSHKKChagp7MrXfPvHzkjjzva86YfJYfxKLfdndtzMHiVRmUBuDo1a3hsD1E6de",
+   "sig": "2Hi75JAUimacJCHSqen9Rg6p66CKCxVhs9eKevVrvNL8mvYF69b85nT83zFT2X94dXzHpPQ1tkfCPNgjqZrkM9a3",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_41",
    "sig": "3jxGGMicuxNFUeZP7pKpNq8Sgutri7ce2utkp9mi3juZWr4SmGW3cScUsSz9vRxDubxzBCiR9C5kDeuMQkYj7zpu",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_40",
-   "sig": "4sitXX2UT7yz8wyGX8nyGFf1kY8RXKJxntvG7UmhLVqKqhuugau4yiXm7tuvfYsF3T6SJUTBsNH8yWroK1spZjJL",
+   "sig": "2TrREFqttus5B58TJ2Dz6HSwYzecuM8gmd1rBgd2iM3AcNirDLDmoCLLLVjHsVuihGkNWHJCgDJc1P3qQzNCcq2B",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_42",
    "sig": "sWJ7VKkXWATvs5me3uDfeqigduPMoxBTyKvcDB71HqXx9dxTppyVDFxexu2QX8kpvt8bhKPhdn7JYSCFuKTHUXQ",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_41",
-   "sig": "3EjtcGvAapUSuScxY3mno5mzBb2ZoNiF2Fcrj3okLthmkPj989S8Hd2BucLei9pEDWwfw9pHDK6V8xfpGnd77WBe",
+   "sig": "3L7b7GovJQSTaVJANFsCNTfKeWbvqsL8UZvKbCc2V5ysGwcD3JAsertFCu6h1Db8hYcWV7hydRmoXGpu45JPgpyk",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_43",
    "sig": "3Yj8vJsRJzmjDFj43dNGMSjZbQRvDigKfwJ1vZPAwsoqMvfdxXK3NLrzct9MVWE6bnD2yrnZD6QCVwSNDWtYJjQo",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_42",
-   "sig": "2u5kzBQpXAsMBrN5cXeHU531RnKkhfFsE7PDj8U9mDH73jWAd5B9Xy5e3SznxkX6TDnEwgCXLRTo7V74SaHTCepT",
+   "sig": "5gN4eQkH4Tsv3j1DDyrWEZB2AwcFGdPRgrmbaR17NimkCh9Y5ddPPevRzbMu4QgZgVsssUuAD4d6RNHZCKD4YHFR",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_44",
    "sig": "fMFxR1Yffd9fzyhGjnoMKG3K2B6idDVgS14vwPTLTvvxfdtd4SndYTpR25fA6wGdG8ss74sqdRphi2FjQMF9dMN",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_43",
-   "sig": "5qwSL8t47UPA1WbDu8T7KR3kARmtQSV29UC5jhh8gWrFEb3kjHuf5G7AoBfv4jwNsDK8LrNav9323tNCVUCkEcpY",
+   "sig": "fZox4u4igj7gsMG2ynzXKcNTDRmKZY5fwBZqChtB6CzUqPu9WWCnpULwgJGvCYm3LQfQkxVbHS1Vo9ZBVT7UPYH",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_45",
    "sig": "4DyNgxTykULaSTxAPHU1yMMCWY4b84ymaZ2a2z8ZGyHCDPr1Lbm1tc1v8FTo4WmSwJVNUP82dwyT1dbR7uCSwWEc",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_44",
-   "sig": "EKRUe7SqamtMbnd1gSHdQ8VvgfpCUeekhCoDWwJbY863A2fasFbMyaRW7HihkGicKX9MKYKaiHmFZvvmALPibL6",
+   "sig": "qSkKt62YrjTuGTAkQpsJhH9VoQeo8qhoKWeJc3b1p7qAXXApYy4yyELzTerjEhkqkgK66vwRHUoK69YzeUitqEt",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_46",
    "sig": "2j7RtFiCCxuzZvUU45jVp7cRPUKY8qgyEdj2VHSADkTNetCnrfzHUmEc5cwrXU3Zvg9zUvTE5WpkXaFvhkmb9A5y",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_45",
-   "sig": "2TEXPZBQgnJGmuCB7ES2KAkdQpAPXZ18TBvdjxPYj4hccbphifDr5PDzp9aRhYYLhNuA29zypuUFgEDDtzKErJrF",
+   "sig": "3QhXq1YeAzTjcGg23UKAuK3xwVeryTSiwUdpwbixTCL1XyiABLEvnNsJR6k1LmqJNfmYXH7KMKBoR5H4LFxxsNR8",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_47",
    "sig": "Zy6VocWKhr8kSr3RZQs4RxFz41exGYskXVxdrorEsyYYDxmATNJM3TSEgphVCx1BQdLsp7NWFkXKK2aNHC7uAJC",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_46",
-   "sig": "vkyo29JSCx8kEABGskJ8fN94wedhdNbpFmmpQ2AsBvZABwHzzpnHXfcnzcubhTSwfEwsg8Fn4a73iQckrenwqKG",
+   "sig": "5fSzTmzfLHu3DATLeNhD379HaAp5GRAqGCoNaoqNRjrs8piByE9Byt8DDZUnHbCHdwDLWLKnedbsoFLBLfb2fBBZ",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_48",
    "sig": "5fwxfh5XL3mgJAAq8KWHEPiEzw29PxyDbJZeEDLzzdjCPgrRiyabmPsvwigZKvfnfQVnVDh4SFvZptWk7Q6F7Nnv",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_47",
-   "sig": "Rx4KahycadnkYRQfuSm432pQgF1i36HshA7pRsRXjQVK2seedJuZ9ckXrejrdX5EyjHW55AJhkKXYFKQyTBwnT4",
+   "sig": "4y58xVK5fGijcK35cJQuPHYahMdzsLjGs7giDSs9f2y5vP2sdosUjxUx3PZ9rfCGBZeAsWBtmKbqZLsGP5GQgaa5",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_49",
    "sig": "3S9gxQU5bPUQvmmatUE3MbGywGCrUPWEe2aG4dTAUb5xVY3fZ3KNyW7qZV3T7wREgst3Ga6RyfHrXCLand3sKdFQ",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_48",
-   "sig": "31ckFnPrKDjXABQqBrdTrfCke348XdXSfJxtUzDBikrHVj6zK6PieTWtX1Um6nH1EKbSGPpX22CJtauM3YGsUsGh",
+   "sig": "4pgr4Nm6vYosLxiupZckCyjzwe78fyw9woGSsorKLaJEpJ7eqyyMHLgTMzd4gv11CHBL8M92x4P1unYUcuwm5ya9",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_50",
    "sig": "3bU6EaB4u3mXoBcetE18KfqBcxchrRcNRmujUuorcNzkzsjshwSeeQZfa5MB71wLjojNuT1ZPZgtqj9utYXJ2kkA",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_49",
-   "sig": "2uFDEGj4Hx8GQLwGiUMAWhVzrBjYx67jarhdhcyj1jXDMaU979jYwZR9T358SaNoHsAzsiCG7Vi2E7qteNF9LVPh",
+   "sig": "5nkJaBFXNbpKuAJ33ZoPUMiXRjKHMZusVUDxKM8B1etkVrfNFDVw9g4rR3ExftSv1T49rd5gngodNkDKL23LsLt",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_51",
    "sig": "4bNGoa9UhgygUG1zts1hNRaWdBPvA8ic68hqA1XN4dYURRB6JJg9f4fuA9G3uCs8dYeqrtZn6JvaLSxEwds4WJpC",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_50",
-   "sig": "hpz14gdhfxUNCdM8ZNFHzHEmHs5RUDHPXeaYSz9A7oRKDe6EbP8LCVmBVohjeGqmY4x2urDPveWugQrxexF4zj4",
+   "sig": "3tsK9DKdtRxcd6d7DZRYZ7AWJtckw7nmT1K4w9fYV9c8pNQ7XU1tW8amuPEG9mT7mCz48FsFoeQppPuTxGacK4b",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_52",
    "sig": "4V8F7z5qRF3BfTueGYievkV8kiUJThGEusLJdpgeAp95v7To3Y4nTj2sk93QzuTRw79s2u9V18zk29565AEHG5Wm",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_51",
-   "sig": "5vid94PH7J1y6PEvj33yuSnfYsFzVS8LS9A8XS9nKdxTpdFjRHevthsSxoJ91KmxeXDZn3j1cfdHKTNcDVKvq5Qq",
+   "sig": "4WLw69PSgUq86eztyKyTzPJ3BoSFDajtpsbp6gYeiLHogTnHo5Geu4YqkVn6U9FB3u51WePhprNXXXML7xLhsVUA",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_53",
    "sig": "35JjguLscDhajRaxSdxFrcoKBhSvBhDFpsKUaRQg2NAoJP6xNrD9ZsTB24k4ZgHepiUXRGzzhkMG9dfaEiYPATLj",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_52",
-   "sig": "uZHKSENMJVdnQF74kw7CMN5pe256QgQWsAkQbcZyEAcoustJEHjCPWkwpZoFaHgNDnHBNH6e7RQoqr3hUZfBUCH",
+   "sig": "28Yi7mdh9VnZXfzCDhe8cfb1KQKUf69mSpKgVjRLXyHxWHK8zgcTMwAs5Kj4dKuHZq3v6yEHk3UQAf5aXRSy2bqL",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_54",
    "sig": "3oFoppqtTCxVJY5bLXcgsLfM4M4PJ8ALkRGuNz5PKLVPRVkaC92UBfz3hgoLyggLpMvMDyveNR8VMMhWv64sr29",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_53",
-   "sig": "5M4f9t8zSawBBLyaB4MWQoLRsfiWQg5u2ANxd1c4H7btP8mdh4SF1xyVekijTKK3whdwSoYCamfJN58SSSXetgtr",
+   "sig": "2rgGd8a2QaZkJ1jkY91DFQfY4dMUtTws89y4hatn8XnVSQ3zgY91ALBiTSASKMiiHqK1uv5sPetAAVTcXsiUtkhX",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_55",
    "sig": "2Gd4reBrmakTdvWAjGuE3K1o2Hfkg8Y9iw8owHwHkrJbc3uMw2zh6N8UTsVJPoRHCB5xbU8r3pQuP3k5EYKRKX9n",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_54",
-   "sig": "5GvaNawevgZiXawfkTrWg4B5yPrbDTFsHgMoc9e46sS75pQrQieCtzQgjbCJS7NWYLiefawP1qThamsTtgQozqyq",
+   "sig": "FGDcQXxsybTMAM2fJtWKeCKGpoXwzCEJe8Z6WaDJctKg9WqwViEECCLMUrkycWo5Xs2n78bHYEyDHg8GTKmbRdo",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_56",
    "sig": "4ASLmnEhACaSChWzeGFJUgqnBGHzVtf6hdEKZzzhi2cTHNcCnY9NwsHcNBzZmyGUQobwuDXQoXcBxBwiMC5eEnmW",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_55",
-   "sig": "3r5u68yrXHHezcp2bmPftMenWSFdSjp2TDBXT6MyGqWa43tSvHN7pLc3jzFKV4NMHEEc6AuT4AaXwqegE4sjMtML",
+   "sig": "65MVREDXqs965JjM6ZifQ422e5Mzt1SMDNSHsGtiXdockC2a7uk86Sc24sHGHurER3erJ9qbPaCLMtZHPXpwJzzu",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_57",
    "sig": "5SmCdDqyKy5b9cFjQKnhDAQU211x4mHhpV5PASWBmpx34YDQPyoaKTDzrxD4xVcxcnbdFigMrvvyu3vrcsjAWzHA",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_56",
-   "sig": "5VpVKzLhUSf69LaHGQi6KSpnNBZVnuamUh8nAxMuUriJ2pUyNZ1qDUc3UqAakCvnZbsrzMMSWseTAq8PDHKSP5UK",
+   "sig": "2QAWsZmBiXjK7MLJcztedPFBuidZNhWeCTPCX5Bc9Ynq396B8pWGzbYNPgdjHoeLn6UDXbZmsbH37Ly73DdyJguP",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_58",
    "sig": "4PsT99osc227TrvuRmb9RdWknNL1w9A8bDBac7y6ft15jFuU3SAsT1DrV2wYpzLy1K6TVp8ZVFFeD64ZRH6Z92si",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_57",
-   "sig": "2d9xqnP5kq3DsP5LtxiyWVNaAnG1NiEyWqe3H1cY8XEh2XgNPGtyBNp88MRFBd3628M9ppaRqD6GpAMikppsqtW9",
+   "sig": "4dKJiKHWeDXSkxo5snGT9v8RsWhCj9hSi7jxdHcPZaUHAjLzh3HVc9zD7kZUYiRhNR2ym56cAx7uHffFRskCMhvs",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_59",
    "sig": "3gS2Jq4b6Z7ACEGqc9538pBaiMWBSCYhi8DMLVP2ztYZKXCXW4YPRe22g8L6Hg9YU8iqxtQMPrKwsBJMd6TVXMZ7",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_58",
-   "sig": "SMPjZxc21XSAMeSSpoRXjyPmCPfACi52yB5zGRSEGKpZiDwSmfGThwRnvRgrPtM4Nby5TbXoWKCvNkQXfA79XAC",
+   "sig": "5Mn5W51a1mHxMxSg2MwiqJCNqpxAtZi8ySxLbG8wno1dZj9iZMtUzn2HS2asdfYqD7NQfxLkdvCeVM2RpBqB7J1Q",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "commit_59",
-   "sig": "5DuNZMTgmH4y8XdvRMjVgUdTES5U8csgPo8hjTNQWcyT1TffYj7Jn2WqAvn57VypDasHtYDPDz6cRpRCudXq9Cse",
+   "sig": "kwcuY7LyLHFuU2ApzxLofXjEeBrrFDXB5hPLAvvdGFhEQPnS3bmdfT6w4BUAEZHn1xw8aNdrPwrw3331RS2QAeR",
    "slot": 459648000,
-   "cu": 30723
+   "cu": 31389
   },
   {
    "step": "approve_0_verifier0",
-   "sig": "GcKAs2gctQsnpvKN86h6BzQHRb8RJLzoqLj9ugUFuyXRiTQen1HJQdv97nzkCaZqzEGJdTwA5S45JLv8ErQ2Zt2",
+   "sig": "2PvDC847hvy2qnDbwY676SFtFzXbZzsiwFhsDHAaH8VTMv6SETbLCiy5P4fqZ7u4NMzxVzcozEL6cGnZbsjYXt7",
    "slot": 459648000,
-   "cu": 32864
+   "cu": 33288
   },
   {
    "step": "approve_0_verifier1",
-   "sig": "3FYTSNCUHgjjGCFxgcZ6SnHjEMnbAuETbNzQ4j7derCM2MocLAf3Ef1TCCCi3LcUydSkFv2VqgHHj55zhB5Y9ygU",
+   "sig": "2Tz2xCmfZSfByQULbgWkH6rmMX6cCQc8hoAqELDqSST6UjC4TL2q6nUyBYbfsXQny2vQhJfyXzqwGaWHwtbwqQE2",
    "slot": 459648000,
-   "cu": 33930
+   "cu": 34162
   },
   {
    "step": "settle_0",
    "sig": "3zrhSDr6wi8EBXBgmfAyCXRhWepj1nawwirtr1yZDYQFqrNoLmMsFTQtYiUetA2jp97ovpcouJcoTHHmMLykQB3d",
    "slot": 459648000,
-   "cu": 24163
+   "cu": 24594
   },
   {
    "step": "distribute_0",
    "sig": "554MbVQBFjic9MHTVTcDp5aqyg3ctim3UxEgiudWWVK7RZyBB7ffWZuR7FJ7zG6iBfXKEZjg8vRqXT4qPiX89nJj",
    "slot": 459648000,
-   "cu": 30427
+   "cu": 30856
   },
   {
    "step": "reveal_60",
    "sig": "4FpUkSXQuythtVbFj4qJmAXonCeA4tfq8xmcr6Ry9tSuHujJY3TtMKEgqghHx1inaE8UPrjN4ZrruX3TEcdLU8g7",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "reveal_61",
    "sig": "kkEz5U8baxdMuzte2e1iLrDwC1NZZRYtA1TRFMraBDAtvHxyavLuYaVYJTPGZuzYzWL4J4Rj2zUb2Z886EwCz1H",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_60",
-   "sig": "25HiRKSH1DujedwkZv538UjRvxzcxAf5QMzMmW22pmJBWMFSZFrbKn1rmyTq5eByhPpM4Ftmj7gTuUvMXe28VKyc",
+   "sig": "4uLZG4UzjgNBjSbFAyxWZ2CGo87Ndqhebj4xGBkc2ahazQ1iGqimVYtquBDpcGe2J99U7TSx19mGhaGR5sGsXPho",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_62",
    "sig": "353zK3BLaRJDQEMyPd46YWmkj5xrbMPk1LNvTVhcL6ioy7bgyrhEaAHHjZ8ShWUgYCo3WnXjL8VJfQgdHcrnnzpX",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_61",
-   "sig": "3hjRJ1XsYSAZeBDhPiwv3FAHMv1PwkswPDt6aNefU4sxamHuGudeRqC3g8McQr2yodSN6wiicLSZvrC3zP2yKDG4",
+   "sig": "31hyAJXtrH9bUTckpMYhcC15HubiMwSjQtRr1ccSuDPtmCBzJm1nEjU8QapqHUbcZC7RJuBBh59DjCpPKje98xmU",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_63",
    "sig": "2VHvc5XBzWXk8iVEJREi8J2gdK4MufCxnHDja3uNvkea5ftc6ufU2XPRAzThKSCHgBdEHCT8JB1BsDkyfi2YhooH",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_62",
-   "sig": "5vprEMjWEpDFPnVAgTxtLkKuSijWFknWaCGjVdqtJhU6GMHdA8aCqrMMTVuNmWTL8jMMxq1sZSGTWZwmbwTGQRwg",
+   "sig": "39Raqs2s9jnjzWf53jcZEAwRPyZHTCYzvgTnBz5kT4suA33sUiVXnY9LTNNwDeESfmEwM2iuNmiRR2gncYMTxuD7",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_64",
    "sig": "3DaCQCh7pAvSmdaY7fLyxg2eNyig2GqVT3TfcsETkwNibmH2Xe9X74k1vVvHgtMXRCSthLARbhtseX5kYHbFrqzW",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_63",
-   "sig": "4Yv75se8FLKry9jfGpfJffE4fNxxs9QcHnneK1sQLzpniG6eG36SRKyRPQcYzUcco9k6txQFFKZRVEwvrPZWyXdU",
+   "sig": "2cB35m8NEfaXEnoJ6HXP6Ce4qA8E8fAN7SSjXtW19Dy8hkvqPG8NmHpcjexgj81wzkNErdYxbMR5N674Jah6vDTb",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_65",
    "sig": "4a9Ct6PwpySWNguuHjTuKq6mzCD1L8ZJuA81Knh72VSiNxEYPxvZEgYDNeZhwp2MstjGwitpBNQmPPurGBcpFAkD",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_64",
-   "sig": "3YzchRE5ax7wcMJLzGKUE3dr85nrd7rwgbtEg3kUNy7XDHtynJfrhS3xdpTo4zjqX8rS35GiqXvwz6Ec3cvXBdfK",
+   "sig": "2Fqr15GbLefrbxfqatoG38BNMquhAnMCEzonvmdcNgjk6tp7YqVqJ2BCfZH2D4nZKxdN7RTBXhtAy83G2yeLAkHc",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_66",
    "sig": "2Mh1m6Te3YjhPr6KbBpKxD2ub9xfyNHXwCQ51j5HZWogLNxTfAbGRVNjg5cD5STphFxzFSgRHmFdHFhvNshrmxdu",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_65",
-   "sig": "3vjGn6eUZTsgHYGEECCxJCj87XK9fUkb7gkBAWxmXBhpLgshZrphESeEMdUif1L4xxCwmXSUC3XHGzVk1pFiNvAo",
+   "sig": "3Ffk3CDcT7iMPS59qYPG4K6k62baBbvc2VopBnPGoNrXUXd8gZhVBinmojL9rXgrrEucgzdk6KJNoHpQwUySNRvA",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_67",
    "sig": "65SYx1RGe69kUjumxbVAdAMxA8X8BuohLBCdHT6kwzdBYgWJXcoUBhyEfE3FUw7Gm1FLcszd4EpZMkVLxy3aid8g",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_66",
-   "sig": "3CQcXJdCx1Zneed54m1TdyqXiSXjYMNYGK9w18YrpSVDmZQUBv4LdDYQsSrDexShuhNhW65qMY354aRExkqxzzVM",
+   "sig": "2voQdtk38YyWGiuPVJgstpHVA3PdLDAhQ6aABxqK97fxy8vTzk1SPgXpFrbbPjPawC5KaepuWxkwQ9TDT1LNYMYn",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_68",
    "sig": "iEDobBa4k6zJC15JCPgi3Ad1pWCwJ74EVBUy1owAwsPzDeLakRyyBwzCvE8YYYC4LyTii8RVhv7JnbnfgZ1fcG3",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_67",
-   "sig": "4ekk9Fm5BVRMC5SpaNbJnZTP82qexpMLKGkNFRmrzM6GtbYCN6ugH5RJCYo8LgpgYSszVsgFGJwWQJqD4mMmQmaE",
+   "sig": "5re8thhBi5cLztJikRgVtLc64iZd9mo4kwCdJBSgoM1df9fHJYax2eDQoQ7wVk3C6ehi9c5qFfErDPJeFmpCD9Nr",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_69",
    "sig": "3KKLg8iCuo1J4uVNAMpSCqJYkZVhTQtpWBbUb5RM7Nyc1vYhrUP9fqJc2Q5mcmwQ2TgYUNmpxXQtKWJB6oUP5kEd",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_68",
-   "sig": "KkSYayUsxM7NTMxkWfKccVZEZwWUszpSJhYFi2trqmRBmje5cqzxayY5xaXePe2u4U9SDNXSGjYvy6WQ1D2QyaE",
+   "sig": "iXbsEYafrTZLyXbkUNQsvBdik7GMTmwwoFPVEffUhtrq8c2s6H1bmygJeTqbcVdZTbM4ZrgCNcxPTgWQqyoYALw",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_70",
    "sig": "4r1Jb6bxJdqnggCpexnZXQi9nLwHfx4fBfY1cXXwS6AqBuLHHQUANr8fc2Cu1Ru5TgDH2gWwWBudYDwNPba3Nx8m",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_69",
-   "sig": "5eVRMpFpJhn2wM7dSf3DNqQXB7DGXUG3t5wiF4PS8jy2pPNGrBqmjvg5XBNqMuqueVCKvYU89Y2AZiZFGhxfcc7",
+   "sig": "2dTX7q3vWJdKC4MtsQ2c45FKbXTqTcEsyx3VxZvLmU73DinH1y4YdRbSucXmDXiHDyy9K1qFeoxVzptVqAW9kE3b",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_71",
    "sig": "5F62aZskXU9Nc8cUxx6Y7eb5Lz6HnK82ipTPYgTtFMbzdv2JXY7oePDFgMTDLPL7baZ61hdmmBP1FNKr6UFuJgRq",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_70",
-   "sig": "63Qr7gguW6j7vpbYGCTvwag6853J7CcWi8t2ZmuosbcSditSoSCty9f2ydZutcGE7bUpHGdoB6cf8Cd2jYW21Z83",
+   "sig": "49vGC5H7bX2vK1WTxydPoPwkQTJAGfsdQxkg896rVfF8Aa8YKikN5mgUQdkovYLZB74Y5pn96vmT1r4zpWfshGJu",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_72",
    "sig": "2Ych4xuWvAECCg15K3GdmhL1SFYoMaJfgA9yYmxmm8eYgTAHGwempaLofFKpAjTnbqUrTZiJHeeFFinavAhUNMBu",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_71",
-   "sig": "23iGydyGcMUzrsntfbcbTnWdQicacYy4zJd4ntvfuWgkEUh8xUtfxZWmYVbedBq1zLrNLpw6nGuacKQiygkFKztg",
+   "sig": "5hgRNhL9gtepUSioDvSRx1VQ1oBfSNSxucHSs5PXmSFN1MyebHbXqdAvPtKiwTxmzhb5X3mtUxMJiUU2bpQEgPDx",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_73",
    "sig": "ygbjeGLWRLUtwqC9z5tTMqjo7ytQ1motFsN9XRK2zbtwbyVSYLSgXDs4k6UkBPjU51L7PMdyUpvby933rUuCSLU",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_72",
-   "sig": "eCiYSH5bnpuWs8gY9PFgk2ye1a9PU3xTVxebZUQTTgqRKBX5BeVcNCvWD7v1yzeF68GbSiZp5TBXAvuduYoRQfv",
+   "sig": "22jH9sTymFw3sQmxVBpsUFYTWdpWQGsKNnJ72g3ase86eHfyjmPCHaLHSXDoesqsf6byAeFaUbovcZ2z18TbiG7E",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_74",
    "sig": "3ywVxv8zW4VLqQXRQSzbWgarJtFcmJny7bftNCqUFvfSydD8TsZUT6Wb1gqnmprnYheocg8ge3Qzw6ni8akZ9bwg",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_73",
-   "sig": "4aScLHpc9cx8eystLWmToHJ3zY4TVWQEdc6zJTabHZuZnAnzbbjGiirR7HC4gXj8Q4oVf6SMpqNhwPWrso9iA745",
+   "sig": "3M3ZdNqF81mZ58xz3CzHLVm1TXSYxFVSC66YqNHsjrAHPjQDhKg3Ja2ktvRnZ6s2pceEi3hHqn8xc9JqNSQULnqB",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_75",
    "sig": "3erm87Ha2iqY81EhaCAFWZKPEHUMWhZKgbs49jT9DfnuddJK5DnDSx4hYd7toN6Kkwp8mspZrUy88NjZAks1eiTQ",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_74",
-   "sig": "C1sA2LCCt28eguizxKpQKLww35dq1zryfxMBXXhGyzWPyNRKjMPSJibJwbfpMeFtkFK74FNC6dMFULePUp1M1NB",
+   "sig": "8rbmRBd1ec6vc1FJoH3yb4hDgSkMfWCHC5exyKohZumfWSt1zqx3A29BFo1kRxJjv3WhgT7BZUVtA8MGbVts9VQ",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_76",
    "sig": "5SebKWAwr6qzYCnGr5dcuQvMuMhYuiq7G33vymYULGenpQXW1E9jgyZnWsnVNVGu4jNoFCEa6cwtsY3vKDoRJw7h",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_75",
-   "sig": "5rDENvHYYN3kvgvwQvu58QxPrmmCbvzxQEMaJps18qTHxMiBrwQrJYkbZXJZkp1DVJ5xKyRWPBcAYQGLTdGcvshR",
+   "sig": "4saoV658XCd564cZRQ5EeAgCLd8z4K9J5UKuWBNmp1Pn4NLRy5imRQRv26Ra3eAJLqadJCSsXHDx9xh6o91NW8UJ",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_77",
    "sig": "3n71zP214YgcJBQymWwafXmocTD128AyNQHJ3nwqtTwN3nfC6k2NcpAERZb2FUz5GA4YFoJ42DYZjBnY1x2nmgRD",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_76",
-   "sig": "3GPffSnVDi8WVYCcWX3p3yUBMJsqxiiYLgGUVYEFud4nEAmaJo1qRgKZbdd5vYRs6qzV8QZoRudKrVyaox8t8kGg",
+   "sig": "38MyBYBAMpjAn624S6atNjXBcmSFyscceYzQHJMWid8AXN5DHRa8ZyrSKFycNcTsd4LJrEDncS2MyzkRLK1wJYH8",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_78",
    "sig": "2x5N8rULtgymEwx8BUk3TEMPQybWUxaQQo4wm2f7gbmwciTjdt1FWEsT1EdhPHB38vXvk5mf9GdkNcmvjc7TxCWw",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_77",
-   "sig": "4HTHYYS7PC9SXokwHUkiQp7wum9sMfzhMZD8oFDL3xd82qYvawF1nYNkqJ6ZgECteMeB5LJcPWPjpxAQ2TD8KGEv",
+   "sig": "3inXoFHMnH2MuDz37SPXCa2TQAc6gkcAC4SB7u99hWf62VyNjC3YQ5zZGnU8VpYEzn4s2qahpyahpBF7gpNyduAt",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_79",
    "sig": "4NC23kBYPRYT3QsXV3GEqMQsYgwTJjtee7Hyo1ZfyeNEpNFTJp2DEBgKgNLsiBNQfiy2n63fyBcqvGBhQw2YXHxH",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_78",
-   "sig": "46NdJcBTXLwyx7EZ1inLcKLHr9FgeCGgn1Ez6x71u1BUGinzU1z1qip6Xrnu3nBDnEZpBdVw8icLc9ethnwoH1ak",
+   "sig": "2dAMcRS7J13DPKCm1YSBGxvqJg9Uh8MgipiiaHYzhGXXCTLr6CNBmSmgoB8DPf5XNFbWTFZ5RECqerjBZ2DYAfWD",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_80",
    "sig": "2GUoAAEzMoH1wcELR71RDtXgpnU7votGG2LioDixRznbVEL435FWY2wqjrsXKcCePtLNKQC2ykunVw5WoweZxm3p",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_79",
-   "sig": "4ubkZnzdsUbmqpPhhckyDpc2ck3RMfkXFxQriDhXSUEaotAHDFoVbNmXLdtbRtGmhShSbAcfkXWAFenUF1n6JtSQ",
+   "sig": "nVT1iejx1M9ron1CtjpvRFphpKs5SchoS4N8PMr4DApwWfYxSrjjU4rHkKANncagnrdVGDJpuPy2iEAaaDv4LFp",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_81",
    "sig": "VmA88chLVoiYF8xhU21NR1umTUjFeuEwpC4BGQTRwiSeQqU85Fpix9Uqbsqbf8KPm9GGUtYuRBWGnGtXfJzrKAZ",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_80",
-   "sig": "UUTWgBMYdAkJeiqBZ6DwXfj8JjbrbExo1WathtNK93WD75W9tjE1ihY1HS2REpguaCq1cpx98TNpU7ptS69sJR9",
+   "sig": "zxsshDchcGsQ6ZP8DyDom6BzvPHFJaLTL63aoH7HTVM1BYQ68J3sjSE2ANw1iRv2r3ZH3X3Q3Bo9FLcKdompcw5",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_82",
    "sig": "35xZShVgU8wzhCvE46wtsdBDnU8Fr6oBVDGn6DUGMtr5B1go73VquUaTyTHtPdjDT1NGwVryRWnRbhxAvbLVqAxv",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_81",
-   "sig": "5HJ23qbXABXCcCcohAwS5CQeiE2kPPJUWM3mNcppYYS68p6NbKvfzkx2rWiV9M3eiZZbd1Zpo72AUX8BboujJpAL",
+   "sig": "2LtQGigkYXnoYFszLR8NTHv1zTRoLoNcbYHxo5gWiD2Q4AZuREFkYMmgHi1Rgoh7Fd1PNaQ2u211rTdiA5msm6LD",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_83",
    "sig": "2doPfZrw4cDSNWhtv6tR65PaqarouNmeWUT7W6Jpmfjibz73C9xUM2nFJW6FeH7Tb8hBSZYQTxrniRTxykmgPimi",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_82",
-   "sig": "43ckDsPTK5ToJkV3vNReRzzjENHrJ4TP4nGfcrnqB4wS7PFiYp1cPsJzt1XeVpRqBGkwV9juTGSGd5HKrnsKyTLx",
+   "sig": "4kjdK99rninc8uAREVa6oV1dPekvi2v5kY1RYmB2dtkVirWQh3NmwS8bZg18prhMGt6Bmb8dx2Dr77NyUEG2GQAv",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_84",
    "sig": "5zXyWhxsj9CD66RQBiWMSv3diFw8xstHaNWk5feQSCC8uy7BbKfukkZU8NwFGob4QgXi74j49mtEK3gbiPrro7Fe",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_83",
-   "sig": "5yZRuZQroaCtc7HYizMnNAMveESbXmHnmLfnoAMY7Pctw43DdChXtQ1vt8X89pYD7fTc6HF8dc6QAb1WXB32QhmC",
+   "sig": "4xUQQvQYRTDmbEgfLC1Sob5d1n9961XQzrMgLT5SpwTwZYs42gJM7GTXnDexNwdkNDhhu2EMSF6pGSoaH8ncEEh7",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_85",
    "sig": "5osvhBwp85dpJDYps4zq11ihQGrX31BqYMnypUtGQZawaFyDUuQCR3dCLWzX2tuKoHLjb2dqWNW9md7dZM5MushD",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_84",
-   "sig": "2USFNzyX4NXnZvWWp6rMowRkSQN3ab42uNs73QwvKhmgk2WKWd6jQjuzM6zfG1fTTp1m1xqGbDMLgevV1EEZWojd",
+   "sig": "3X32G8fhfhdCNwpSMmiPW3VKTbxsxQFE24yjnhRGYEjKsRiqwzvssPC8GtjAttbWBXDawiuHvPeiUVDwrGV1ndEw",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_86",
    "sig": "42y5cZYgTFdo9wbGQ3aqvaPbNBBiMmAxdVC3kWBUmFE9WQF3am2JhKJKKriwF76P3FKD58vgu73YWkgjAGWUta2i",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_85",
-   "sig": "4wkKv2WUWbcQh3aX1UK1Xc8rnYaxtQPr2E1ayBFtGxhtgkyPJhVB5KcT8qpXfMxDZhTzDN5Lf9mXN7dy2nvA9ZSk",
+   "sig": "38FX31LgA9y4TacZmaza3f3Lr3J8gkgpVKNkwVEWtbuuCReBe4BiTv9PrN97khA7RGdYZgpXZ7gwipEFGR9YvXr6",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_87",
    "sig": "draa6W9vq8DaXfQgQi7PMo9ipbaQbzuEMT8fKA6NzjTuqXLXS7BRDp19KhvzWssFHqyA6gC2gRecEwW2MmMX3pe",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_86",
-   "sig": "3hnduZsZcCMvLkaHd5xecYPUUNeiXdYUdiKyADq36UpT94CCvJ6qaF65Buw2Zc7L3i4PgzuBiCQWY5GvvjDWGr7T",
+   "sig": "2QA536ZTu3whiAVsKoMePQMgaZ48GqdztLD2tdXhFwiTC3asYzoFyYKjr3doTi8sjAJCAvhQFbwXsqzcBL6xiqxX",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_88",
    "sig": "224v8JLrTzU8LqsM874r2x4CmbohEwPTgPCeowzR6pidrdxXwzKqyKKNbVr5mPWQbKJzgWPcnesLwRLwynJ4Ctqx",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_87",
-   "sig": "Ds8BiBQYyRsf2vJyGU6bhLKu8cSA91toJPUmTpEfWt8fNJrkxG3FRnsUW5QZwawDrJSPuXbsEauCxn52MwbkvRH",
+   "sig": "2bY2cRdbMr4Ro5YVtLioHNJLokZV61DxGi2xncbudtH5nqo93CuymMvU8jraZYwkGxpUHK8KgdVDFq7dkL1EAenk",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_89",
    "sig": "36Hr2xyxgZu9up68u6Vq2Q7FTBzpTvqsGSRdeCUx3jkACQThGKzbkhoHkMMq3P9RYKmHrY5rSecyvozjuMezjRZp",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_88",
-   "sig": "5MT8nHZ6LU86HfYwPAgtk9gJEj8EpTpMHE619o9wYqhzhGxYswv6B8kr73vvVbbyQjorKsEE3ab8wY29nY3KpBtV",
+   "sig": "SFPsMgLXdh6ung934YhMrZCDHMdVtWLu74qoN6Pi1fAqv7gkhkhZar5ByqrQRAWcxdHKNZPPSeYmZVfsrMsbKQU",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_90",
    "sig": "UNFVdhw9ub7a4ViJu6HUUS48xXgnA1voFxhLgVgYgGjXn86L4VkLT1tkbNnkr6MkcNNw3ZVJ8pYb8rVLfyhE5ui",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_89",
-   "sig": "27te45WLkWkYNuvurNZAp58ca5WKfXX53LDyY23K3jCsKXngX9amkKnfVdE1p8vUFoHTzDzymxN7hXCCBSrbTzus",
+   "sig": "3PNokGBGvuP8tnV6b5jiT9KryRcsPYBUZLYcL6QNRprm9gtswuUyWkqmKCuS6dz3ahbC4eQxpExr6FJptbFATJ6W",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_91",
    "sig": "2VAMgtEpHd3TSva79D6NGPCN2ExGRjLAHTkq51XC8n7Avno18Ja9aHoYJZ52oyP8444KPL4dTpee9fHUKgsV5A76",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_90",
-   "sig": "2kLaw7uuwDhrHVWDXajLwE3KrptcJ8Xqax51f7vToYb5CHVJNq83g7ULTSoNtZY3GYsSMsABen1TsHgbGZFqdWTp",
+   "sig": "3i6FWLWG1oEwXfFSC1xvbFfzVRvsHiMrWDbc8Wk2pBFb67g1A6oUZqhsErfAtFJouN897an2MEpgbWZqePq1qTNe",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_92",
    "sig": "2kS8DkpUESjcm8u86Nz5UvkqzgcEWP6Y7f9njmAUn3dfWMkjFWdtMFMaH9Yx8wBiP5BL67jqj6tM9Wv7hd94BKMr",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_91",
-   "sig": "4WBDXjXUfyFmDwJ9FKY4HJErhTQRDMM2opTHajVZLx6T26TfVUp8ouLmP5oA14aUp9iuH9CMNsGmZbWciX9oyfA7",
+   "sig": "nUuXmmV4N1Gk1brAV1RKoDTFfuKwCcwkauASP41Zt37BFf7Vc5wuA5jPquwYW2ukMSiSftk6hRvL9jJHTwRDSkd",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_93",
    "sig": "3np3N4xrxiUSyZtSkhcG5w8ERLjFakKJTGEVsVUbmYTRDM2W3PDgcETVcq2iCGiMWJM5GpJALRedziTMCqqn7KFF",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_92",
-   "sig": "3FrEPPCzbeATNFdPzrG4jkHp3NYwrjGMCUjnx5amJAMa2xYkQ6b3Q4BNXtfiYFkL3YJJLccSSmKT3rPAcSquW4To",
+   "sig": "4Vtu2jmjQFs6ec2D42NuJYmExhVXJ5Tyn8jZtA2DJFVe5Gchy8bQT2pzT4HnAJRJffEBuKKcL4LTevoMFGyjvUaV",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_94",
    "sig": "5xFyYNsLii7Qvgh7ShH9y6jWT2RnmnFWXDqYm5FcYaXv23TYxYRTFK6ZaiLH9VvZPVUgcmJPpwB4Xc3qXbZRWtV1",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_93",
-   "sig": "gXLetHviYuLQCtVgC8U3iAcxysw6eyevyqPjMNoLkmzeXMA5oNXqwooZTet15VFi4A9SF9RuXKzf8gLSYoPHPPM",
+   "sig": "41vdaZ1oF9jCqDGBj75WyYDtECTKYqSWphpp65pVX2QbLsugsya2cJojZvbMaFig7Ramq5PgaAQdog4mVMFGnt63",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_95",
    "sig": "5cZrUawz31rvQaZEALpQViJiSwutEaQrCgexEpuAAGQdqepLVKeuhGdd7vubsNZBigV75uz9SK4hV2RdpVow5LTx",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_94",
-   "sig": "2h57WdKggfia78SVvsF2VVrhn5rgY4ebEDJq94Xdq4ZvQ9LuLsTkxBpfe2X99vYAkstVoZ354dQ82TKXnK9e1qNs",
+   "sig": "49FgiKwnQJmWirf8sfJJYt1qXWSmkhxhRuEtpeJ6JgSaF9t8fvcxjXc7LRitfTKcvSdsEUm4kyjutkJsi7Bb1DzB",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_96",
    "sig": "5pFKNDMo7z6KAPJ9HDfvPF4FmEkr3kpdiqgf8Z4AbCnefWCQw4j734JCE4H8uga9djmWB4gFwHNACYzCAHo9Kncs",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_95",
-   "sig": "4EfDcxoouGDXBxM1Q9jToc3CQgtTgrfQQNx4zAg3AhccJ8oE4WqcsEhGTSitTpGip3FeLhz5FZyYi34pMtGeMQhp",
+   "sig": "65Hd9fD3Try5iCxZk9PAw8yxk9LSdHS89ErZEa1PpGrA7EoRQq7BU82BApQgbg34pESWHVx4xE4neFfrovWT5Ttz",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_97",
    "sig": "5zuttzzaLKeh4JpxZNtnTvq4rWnJ9ufZm7DChYcJpDizuyRZMuZn7iDmHccVQ5kek5wAyL7cX4Bb6SRi8A7ighdY",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_96",
-   "sig": "3N6VnjJHBgcQVv1W2qhaVCrWHrS65WTD8cad2g9UWEp6dinWiyyMhqMh5ZcPxsfet6WRb93dcUH6A6g1PRs1KhZL",
+   "sig": "3iSz4Sw4PRjM8pXwvHShnn9PV1noCeqyEiYyuHcSuMHrQLgcQB6GQbrGLz86KHuv6GoF9RrT2MS5VzFkBaVCfgKH",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_98",
    "sig": "djptgS4RgNbqLXpXbvp3UuWaXJ5wdaGMorNHxqHJ3NhbMVVVaETtTsPjjPmKcZZnzbrhwc9PfgVYyoQMVR54NZc",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_97",
-   "sig": "qFJWFZZ5TEv4c8RrdcX1yFJCKvUq17yrUBiaydSbXwvpaGox87pqjvbMatfEePezuhbMStePrvx8hsWtbyDyXBA",
+   "sig": "2ybJ9T1qoicBZoahe2AY1nQxwc9VtsBeWkZtrYnGWhJrLQY1FadJjjYV5STLUBusQUvay83Wtdzia59hsm7CStxA",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_99",
    "sig": "2ZChcEQ6QRvTkf3Xx4K7WgEBaH96accC6u1mQm7Zab77xw2rw1irVRKNSyEgaD76w5s39yPjrEiYPvrw2tcMHhoT",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_98",
-   "sig": "5u2M29cwTu1MjQxb8kacbTyFuBGaFk922Qqf3Wnaq31HGez69oxvAChEXAFZ9Kz5T5qvdcoN57CfZrEcmUx6ZxSm",
+   "sig": "CCeJYCqTEhKVyuzXnR6cVEz9mxn4XiSXeAKMdbbXBUJ95ggDyD5Qaihx2NsCS9zbVi51pHz3XfDvqYC3dYTWECf",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_100",
    "sig": "E2n8t6Gq5yixo1v3NNouNbYxjXGMHhhqq6AWbTK6LDp2tLdmkmXQQDNcNGBjfw5wrsYt2hgfvrgnhVvzmSbZ5nB",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_99",
-   "sig": "5hj85d8K51yzxGms86sKbUN2Vd6TzkVPky9xvfyDbaMPzmBuaHPjd126gTKJcizjMyV8o9CJtiiZrcyAycxYM33P",
+   "sig": "5xF5uTPUMDVd2RoXdvqTmx38gnutJo2BRhFYr8JwbDvaaVTm8z2YPDeWGiKMeRDj6MRedPUEGhsmuhpfzQP3rg5",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_101",
    "sig": "2kb1xrjwiiERFJDJaLpGTTx3UHKa3VHKVficagzKMWMZbxEA3NLo6QAy9GaQRcDwef7Az6WbauGahgA9txgojnxn",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_100",
-   "sig": "4neTyr3bUbMNjArsSU2n2jSUKAEPjpABQ4gnbAjUtzcoic37Z8E9ZTy8QdQa8EYpbmxEytJNzErqmXLYkUWqiRXM",
+   "sig": "28d4UR78aezNDNGs2JyGEQvRzKeknsA4Z5cf4WFDyqFEnKiGmiSH5u7kbnmsLZdTNkRRyQQmJ6MY82FLsKU7seFW",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_102",
    "sig": "5HXEA4hJcFmCTVDfGHDiVW98VRy2nspsXbAJq7FxrhLvasLdWSsa2Ahb6zU6aPbtYb3kCKrbhEsEenH6SQPMuEpn",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_101",
-   "sig": "61Up2UDRG9aPCJMf82RmAPBvTTx7577P23J9Qy63eTGU8GL2pM4XNdoHr897fyMYwGr2uhGoBkhwtvufVNaB5gFz",
+   "sig": "nnqwaSA9be6LiQuT2J47VbtbgcoTaA4rVTWwSeNndDg6QgfHjDTEhbxkWuV8A2DAP42VYbATmS1Y4Tx2cEigE67",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_103",
    "sig": "61wVDjD7yDQD3e3c7dZdXDiFhkzjnANZsRTXmbT58kfZt7iYn9CsQWjx6UdGDuqGa3q4v8yG2B8a5MGeCPSAX9TV",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_102",
-   "sig": "DkD1CNN82AEupiWpVVz5xnTo5C1vHHmCmsJakYvdSxKm87cyxnz4hnJxPaHg3qPGCQtZDY9W9WtuUYySsREGUce",
+   "sig": "5r7xL1f33vPhcKqQU3c9wraTosNd5rgVoykBbmexCbQ8xLZKqHDyVGJu4tmXuuNrg7yQ34QKnPV7D9aBos1QXqtX",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_104",
    "sig": "39t986QjATvvyDezp8ohKX3omL5pNLneHJoTEoFwDBDPoiLqzU6pxhvR9362shbjrr1F6nLBzBfrphjC76YaG6QW",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_103",
-   "sig": "2vVd3XXGTgNYRNX6Re4PHSkhhcTd6HHg5kLZCNukWSYcfxjJ1royrBdMSYdX7U3LUAL8DFZmoeF2U8ask27Wv6o",
+   "sig": "4hZv5SuNyzaQeMPiCWDfnnPrZyY2hbfYCmPjaDSSNv6YYuo1PEaosbGc9UKErSke85eKdHHATmoc7UmpcoYtfHc",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_105",
    "sig": "3TgQWsu6YWZhELccph5vLAHyH5Y5NJRjpZ1HotWiTc85izktJkTV3nw2vsoxAUZEDX3rKph977ZioJbm4xB9a4eE",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_104",
-   "sig": "65pL2pn3uVg3ug3fNG8KRCtunikbemXBYpE96WWYyKNKHC2hJ94oqCbbbLWsBoPMhjo7Q5LLn4zLJoEVGycZkjcT",
+   "sig": "5iCNH8uKM9Mn4Pw6MQdyyQ235KSR2RRyqybB1JEjTPpW5SSLbJMb3UWruzBpLVxzQM1uPbtbQuKrFj2D4dZqCZBK",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_106",
    "sig": "47t3nkC6eCxUdAN7LFqRe1aDGbr17gteumafxi96qADYXgh87Js6zPKNGkwqTJrPsJPxNquF47Uv4BzFnELdWYw5",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_105",
-   "sig": "3GzFQ415ofRw3ySuCDTecwKqpDi84H1QqTGtKySc9ZKJscgTNnmjferuVz4BaHFkzkPTirrS5uA81Qh2h5ADkqd2",
+   "sig": "59hBQAZpxMGB2VMivABLvTDZD9GbdVDDh9kRkKQEvQbkA6FDF119pxjgSRVNL3hqAALqxhip4mnZMmdYXYBU3RMe",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_107",
    "sig": "5Yo4WwVLV62RsHzQUV9CvnkstfTKNF2jwU3Lar3J8Nwzxq9Bbvw3h68L7Bcp7wCj12wVjTLyiqsBQ8egetrSzDTc",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_106",
-   "sig": "49D1NVmstst2XBnstRengPkA53x7tscS94WP7o5efYPppbwV8Ha1MnY4NFEN4LdHyLKkbEBZZURZQpcgXTNud6pp",
+   "sig": "4ehA76cQa86UphDF6h2ZAboXev3f5WtKUCXSv1T4PpX7gc8ys51mUpJicGDHpURPtrmonatxtEKMcJ1VQa4yxijC",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_108",
    "sig": "4hpVngBW1EY3eFEfGALFDRuoZ5s2e3e7kYZujFG6amFDw698EQpNJsZNpBwXcNxzYUtFqqeeASMsdoZkqRtzxmX5",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_107",
-   "sig": "3GXEmBb9NnTaMcbx3PmKwv2vsx4P3zzCbGBZKGZ9qWNzZctP2bY4kxViNdLpdobkRLm122MY8e1B7xa246Sn49dQ",
+   "sig": "2RPBPdVE5G8im4oJT5m2jefK1d1sDy4mnraecrZniMPf3LLxPYPMpak49G2reKGrXLnMXii6RiR4by4GVyScWyyT",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_109",
    "sig": "5MDyYpgKQCkADc4qKQEG4EPh1cgATLoNwvnjpq8TRq4hgCNdizf5hXF3TGFdYnuUtNrmnyabEvZKv4xh2JL42B3v",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_108",
-   "sig": "3fQJnZYULRwTzLe9rFUwZyfX1hav5zikCQmjcyPiczzmpi81xHtMZjWHkXvrwtKUycty2eL3n2PNpzMq3fXeKiJF",
+   "sig": "5oh1bt6jJxPsMYvzJMRWR4VwajdLyrf3AApr7HsgDQryHP83dFHbXRJJqUy7VK6tsY64tZtgf1zztB3EiSa5qRVo",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_110",
    "sig": "3maW9Coni5iuEnrqCKKPMvAUsoM7EUBezr35u4HdWFaV1piBQMGZCqJZ1mqN8ytvrLZKq2MWRrNQhH8Vit1p8Hiv",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_109",
-   "sig": "55xPGcgdqHWWnCitA1msvoJeuW9NeLPpSjXKUr1sJWFBTEsdaDv7UBdHnazwcDskDmwjeZoqpbwHNeqhcy2hKKcf",
+   "sig": "2fJjft6oZ8NLZtkK3MARDRh5KbL1SKsri7pFVwB3sfpC9tKEhbv5ZoDyxgngsCbC6C6tDhBDH9Y5JmEGrkFNrqFZ",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_111",
    "sig": "xwKBKnv2yfQQTz6MQsTvmYBSMUc6FDfU7CLtPf1TgELrFqQ9NYmv8tRxzngyhBoeAGqFe84eo7emcxnQGdijWEd",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_110",
-   "sig": "4YXNbYNQYqs9mbzNXkhHbdsw4zws5atgekbbZMqTkyAR2PzHnhLpCTFyYrcqvKtPZpdGHwfcEtikELCoJDr6kaAv",
+   "sig": "4wYbJQsCxkmDX9NUw5WhomG6AEzbh4iFEKPMLZw2yk54LbpkKBPiPQ6sBA16VZrhKneXX6ZYdieSR5jWbhnYD2qJ",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_112",
    "sig": "5fjHNRBR2f6DrroQ45jkknKjcHPDefATRoLjWrgPgfZ9AdzCG4KvXC17QZTGWGoQjaTA33mG68RT4vhhHNawNTNT",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_111",
-   "sig": "635XLUaaoPx7eYgpLDS6eNZUTNgJpjvob3Roe5ybJztDHY6B7Bf8UvLef6FyN8hAvo5inu3BGdmbCQ9vhXX31h5d",
+   "sig": "wfVrRtAeephCPpHtEd2xSnDU1sGWnyUxyWs2fbY9ma7a2BUydPxviGXxqQgwooffha4rUhxuofXkkshfsqh7Xkc",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_113",
    "sig": "5r6eH6AqX1gxXCVDJgJfCGqN4AdhueqMxUd6Z8VBfU7VPds9YBVrnAU7iu3fdt8Xwru8mqdn76Z2KgAgsj3Xz8sr",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_112",
-   "sig": "37Db2CMdD4G5dCcYzucae51G8uYkv4pT6i2iB5vLagYeiGittPBNTPeYEyFJTfn78HPEqXL6sXhLDP7oYTEcwdAn",
+   "sig": "28zox2QUX6kW9WF2FP4Excec14NfVRjosW6H29Bkmshhvfnh1hv9MZ3JuRHQCLyWRL7MhMmkh2DoQpmoszHjt9Jz",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_114",
    "sig": "4C5q1uEJRmfQZhbo1WurnRtpMZVAJPjLi9nrDQgKXpZSVD9nRqC7konuB3BG7K6iXwNEJqWJrRkCtXY3ZaRUqbyT",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_113",
-   "sig": "5BqQRQFe1a8AHvBo7uygQVFaiap4xrE1fUpjKB2R2zzimQfMzJLdUB4zTTM8bWDVWLLS2Yd2uoiak2UprDLZk5dt",
+   "sig": "i9ayoJ7pgmDHn57tZh6aabqovzHnxAH4ktqdiFSnKT5aE9tZyFgFHKffHvbDiNwqME3NNXG3Yh3nprK7NaH9d98",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_115",
    "sig": "3AXR5uA3qqWTegEtRAtrCxjihtLPD4JP5SYJAzHPjE155ZsX6V2pZbSyJHfc8ayYyD8V6qnAV7Vzd7jmjSQBVLHR",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_114",
-   "sig": "64zLsGHRm77AVnsXJ6EGxHMp3nJpEWPHs4gESxBnVuGrW8dopkEfyYVdHdV5tHqYtY9iMcLsgEdmuShBuoWnnes4",
+   "sig": "4EJJ4S8SVKez85ku46YYZ5sTnAYzWpwBwfBasL3AWUgjHuuHJgTBUHaf9AuU3UDcwt51MWPCJg19Fa1yhW7NdeqA",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_116",
    "sig": "5YDb2MbALGRNPseN3Ju7ob1dMu9gn7mKQDKBSfjojGgWa3VLfqsjbgc4tF6srAo4722Lax1u7kSDUJ3DGfU1AuLY",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_115",
-   "sig": "2ikdDh5NKNMYprbQxQkNeJngsB4sPk2Dc4oy6ZtHmJ9XBB9EusC9KoNrUdm3mpCH1WLhzxBzTyY7i7Sy9BJoMC6z",
+   "sig": "34zWzAcCg1QdhU2svrT8nThzMZLnHe8sBGvMiG3htW4PJkghy5ZQkcxsvkxDAQxAhKYzpSPktJigm9CLJHQdEJeL",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_117",
    "sig": "5sJULrvzFtuvXEJHXGgzpHBQHQEtt42tjqkpFj5DFAQfSsVqWbi4rUtzkfsiwmQzLKPzmJEqbY1xBsS93S8zXbns",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_116",
-   "sig": "gbBCiwa1WSKDsBoJkD99BJqGJd3stpgNgDigxXUMSRVe2ZvA8LSTRdtkCTbXduyjiSVzifRXemaVo9xGjtCbmc8",
+   "sig": "2o1beA3yFHfn3uLCbQyVUW1aNAmt7j7zVxcgdvoKxdJxZkF2gy1LyHcHrphZJSuycLsK43eyk3vBtkqKshFBiTWD",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_118",
    "sig": "4s4nSrtWNaCodtPC6saE3TYAsn2aiKMCGay8PtDSd76BXtowX3NcsdW8D12zka3twQkBydFVzj9WXzERVxJrdEYS",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_117",
-   "sig": "5ZikaCx8qf7n5vFqpbcC3cCNJdukR8HCkG8KXp3fzKEvERNShqWwTEMCV4PWysT5JBmjHmMyPcg8Pu68agdCRpAv",
+   "sig": "5ANReCGKH5ZgqmgJbCY1igDAPf7ivyu4LP4adYJwtrrrDLDgBarS31LuNXQDm8GqeCNDf7ZmhkhzMBxFjQRfRPJp",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "reveal_119",
    "sig": "2gGDCCdNPfYPT1agsCUF1BPuB44enwsKYQdshDbEfWcgDZv3VFtGpWtw7wFXwMdtqNHaXLCpaw7Y5SaGEExER1wS",
    "slot": 459648000,
-   "cu": 47418
+   "cu": 48405
   },
   {
    "step": "commit_118",
-   "sig": "2i5qG5Ssc13fVpKXsx8MULYhpLjnyXNXuS1ZoakZ4x17twEmsnkYCBMFKsFVXH7iRHYjsYGmXu87wtPW69nYZeUg",
+   "sig": "2bEiQcsSxnWyfE8KiXa7dnXVmbeFtv5KxyCvEuPaeri8CSntjPJpwoKZYNVLLSF1SoxPwwiwQPvTbP76yxr99U1V",
    "slot": 459648000,
-   "cu": 30677
+   "cu": 31343
   },
   {
    "step": "commit_119",
-   "sig": "59hwVhQFQMrACxxtrRmkMQvTsXraNJYaUrNWzW8pVVAs9VxiA4LPXRp7ZwN3bPjvWDDVzA3b4H65447JRSzRktSV",
+   "sig": "5MtigSPzhLnLMx7XM7jE4hRix7CHU1GLu9zhX61Qe4kmekTXVEaYfem5pQArEZb3bRkYhkZxzGXCWSbQKYyP7bn",
    "slot": 459648000,
-   "cu": 30723
+   "cu": 31389
   },
   {
    "step": "approve_1_verifier0",
-   "sig": "5JonGNtV3LmyBxtS7N2Mc4vDA4MsW4UkP1nfV62kaJ7MfMv2Kiu8Da5ZhzSgMW7AmFGM34sNV8hYTUx5Je9hSWkE",
+   "sig": "2iftY75g48KmrNP1mhv4N3csMEwDLgMj1ER4BBA3gs7oZLZgczpLoieBwjPwc3wN9XgAahDr5j5goKE1Uq4Mb2zC",
    "slot": 459648000,
-   "cu": 31364
+   "cu": 31788
   },
   {
    "step": "approve_1_verifier1",
-   "sig": "2xi5RjN9H4sgNTozvWHi4FbMQLuczuVxSAQDZNa9uyEnjS4v8DiTsXCr2NzKpYqvbjkvmQJz7mHLR1e5MzQNxwDi",
+   "sig": "4zZDZ3hHzPYxZZmQsCeYBxHgffEmQcqUau1nLXyVumfLtjMaaQgnooQ4p7WxgVsT9rHxrbc5qQXweiUoUMnTMRKr",
    "slot": 459648000,
-   "cu": 32557
+   "cu": 32789
   },
   {
    "step": "settle_1",
    "sig": "43Q5LbhkYxDgifzbpWBxfdwGJEX4E78JQLp2YajVvKtQeHDHTDp16KwhJidLnRyqwYX7djtf5gZYX2c8bsTCTFCG",
    "slot": 459648000,
-   "cu": 26497
+   "cu": 26928
   },
   {
    "step": "distribute_1",
    "sig": "474yQE5T8KCUWWGLhFFJfuGXJE1kodPzgswbQtVkrPDFVBKTjqVEpF4EYScsJEBZ4TE5dEZLJ6n9JPNBk9yeM5Vk",
    "slot": 459648000,
-   "cu": 37569
+   "cu": 35740
   },
   {
    "step": "reveal_120",
    "sig": "2UNba6odYDWfBncoN9y28BoV2u6YHGuEhCUHocF1Nnjb1SL87YYvPfCCcMzckABvbjTUtWTUMGqY8qFwGnJ7hJ8M",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "reveal_121",
    "sig": "Tp7JTNAkkxbVf3kMmrhEJUJNsMpvctDxva9Zyw35aaJ36w8xCeB6fBdaCmz9SrdUQx4dcru2pDda9LoFwiJxiiy",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_120",
-   "sig": "564NLpBBHdsALBWHA9AVHHBzvUiNom96eoM5ZLJGrY3fveeBJvRdHvmjs34kPt3BoxUxuDtcjsoffL9iJhvgzC3E",
+   "sig": "126ywGGF1d2av8V1zFASUKKdqbDu2EMkvAuAVuxbpEHdEZjy3rP3FdVHrxEigHJoMKQ7p7QAL75XwDd4ibXdSebu",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_122",
    "sig": "2meKC1KB7Nr8kybSpkxhpjzzHKmGfX154dXfUYpNS5gLn8BmZmmXHAeATyEHmbgByYomQL7rQacEXzzaVRWRdgi8",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_121",
-   "sig": "GM7jizewVTsUBrvMoW2xxhAK8oAbxtgapkv2RiWXR97zNikFaFsoQMDzVn4XL4sMPWpYW2VM5HRUGneBcAnFRFa",
+   "sig": "4T6xuSsb7pDHKBup5CNCbTetDGoeP1AK7eTazZSRohJnHWkrhQnfsPQF3Msi95KGwP7wnLuGHmz3o5e9KiYb9w2r",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_123",
    "sig": "2WvpJ62uFwLrSGUKryH6MMAi6pwxSC4raujY76sKAjXjuH2mLBh5MAPDuGdVtFKRdoRjDHTMzrttwopBiF8TCfXf",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_122",
-   "sig": "5bDZ9VggPdxdob22BivcP8TC9LkEdkcELaw4BnrTkixzPjzHWhGJahB6aZbhSJBug1YnpYcxkhxDRMzAEZwTbEXu",
+   "sig": "rEopUsf4W2r3edsM2DaRPhQqjGgnWWaephcGj1NVswe5NCqpuzUouy2QRqGsD5tm3A4Bhdc8robeseee14foaBo",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_124",
    "sig": "2TMNgee3NV47HRwa7zAJ4BiGiTR5bGeFzVMfDdcMtUFW5EoPupLHRkT8HudUrJZ3TXiXAbsF8BEMKgjVNCxBBMdz",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_123",
-   "sig": "5SWBgWu9CC146AxZNrKWYmYSJEkWKbtk1E8HcJp5KRzJcHLoFm7xVucAfRrNRCJxyD23Abm7cGvQ3ViogEtCGbaY",
+   "sig": "4x6FBpx5o1i3KMtT4KScQEFUrGMYV6RECfLCSWGGjzqyjmmnZH9HJMMhFUpFPmS4C3SrSBGBXdvhUKaPALYALPpg",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_125",
    "sig": "oyXgeMgJRuSfC1UViFKujLb2swozdg1t7sQbpaX3pFx9U2CACdi4ZrRMBDYrTdQNq8KFcDCU5vBnSfJcRamCx8Y",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_124",
-   "sig": "62yEEvwoVeoTpBgtSzQGZVs1by2fL3P8jEGXQ4ymWb194zE3gwkWpdSmaZBjZoXjbrivfKfvbpnu22e8cFFXJZdJ",
+   "sig": "iT17BqKwdkDBdPFthFoVH774BP7wy1imdAxVPjPhcignmJVg9WwWScjQSK4yfY6TQ6jLfe9uZG4VMuMaSceUNNc",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_126",
    "sig": "yTMd64Y1hbLkbSVQKztDZwBuYFJQ99zKVajY4zoQFBukAGZLxP4RabyShZNjATA8A5pcmzLaWmBstb85aVS9VoN",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_125",
-   "sig": "4koEr9J1nAvCb7whno6XKRUeRHQg329TCD6kHuS4vmDkfy8ee8GAQP9K59K2xPtaajSVhV8qe2AMHH8cstdDajTR",
+   "sig": "3Hr8j5td3QDQ1hQ6zpej3KFdrkuYkPbRZdJ2w6gfcambPexhT6By8D1rrk77hnvxFzbKwP8nYRDqduwkZzfRk6r7",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_127",
    "sig": "zYik5Mv7UABWHezzhqHk5YziPNa9CCzve3uvnHA6S3JpBb3E9eqgYQ76FeXMTkMjsrgBiGJFMhccRANKbZ2yQeP",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_126",
-   "sig": "22LHAexCAtWM14rbgxMuAsUMhpZRRy3tyFSVphdvZKqpEPMGZRE3afYcyVULWQrwbbMajzDysY5KY2AA7Qv21eJF",
+   "sig": "4usR9ea3tnTaUQcjaPWzeyP1S45uEvZzDw8cpczx2ypECu3HxFswJ49W22QYYqUkHjmtYejuueeFwHUxUaRAkK38",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_128",
    "sig": "4cxkNk45RUGrirqVyuwUJ2rDGnP6GZs2fUrP2tmZPxg9wcbm3HFZLPeiBsCyZTUpL4xwjtUZ8A8gKRLM5y7zxDQw",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_127",
-   "sig": "WE5jnra6yzBNbyXBiDL6bXDcoBtga76fhxhNkkpMBzdbxMBQFNi76Mp5YbzdSciNx9JDST2QVpB239qc27E8iNV",
+   "sig": "64sLQT4VeNEboVrExdHwAokXxB1QCLitqxXCLvh73SLrkZqSZFWCak5iu24tDFkUWYQNVgGAdfWmmuEGtuPH5FAg",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_129",
    "sig": "5xWZi5veTTXExMLJifniXVAfrPEsxYDhT3f7rfccJYRifoGYYVaAhJUTe4gB3ECmPtMBfXbdEGd6vyNBpysarQFm",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_128",
-   "sig": "4pDrozR126dRB2jgYQqwiwrY6WvnveeFopXFJ5moToGMMMsGSDknYTMgC3jduAyXMVKawBZHcmwscnh7QCXoi3eW",
+   "sig": "n5P5K5qMwbe1G56tDcdyS61DGuFij4cV2ve1zwSVTQ18k2t3L1xdCXQDm9YEuo8meqhA9sym8cP1gaF5my9PkcW",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_130",
    "sig": "4Se89UWg457CNmvzk1ULwouverMFnNzujWzdxpRZp2XLhhMbz5itQvLFz8FY7kfhMBqNJgGF8swy86UoCywvjGDM",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_129",
-   "sig": "3VEWJzyLiQxWJdKkeRSygBURWioqMouwtkuaE5S3RjMjGwrfdrLy2GKUiAsV72WhiUEjnC2ZDiDhmmJsLTFGvtbv",
+   "sig": "5v1kgiEuA36GpXoxr4ZRVj3GcvZYWD5mu8LTzuGF7fVx9ZFzM4baywHuqNL1BAM2PveUiV4tUfRF1ACNSMXNKG7u",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_131",
    "sig": "5LvNU8UrMeeeFG67bg6eMJwRs6JJqiSLp1k3pVv6TnvpS2Uhe66wcsb5LzwT22rxiXWjdqE6ihbwBMX5Udkzups5",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_130",
-   "sig": "66YEYkQEXHZyGXQw16a99fzahS9JNECCFGDSYooniHpzkAeZm3diM4rMz9pXgfaY2PXEUuU2ZjabbRGAcTu57ViT",
+   "sig": "2WbH2B2ujKoKgK1QHNp5Fg2TYd9jw1BBTUiAM4SM471Xj7jrbTEZYp5TEwsryxMoqa6MHvidd16bohoBmLeurgtw",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_132",
    "sig": "45LrFarqW4YqXQncxGVFG3MuJceYDwe2GybHxCnCiRKNZSucjmnCG1sHUMzy7LaG9kXVorxHajLA1scLJy1gjj3e",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_131",
-   "sig": "3D9kkGANmScbJ8RPpzZgnf9ZGWuc9AxU6hsWV6DpmJgxt4DZUiVLD4iyQda858Js4BiJmvpinJJUUSiBqQpN1EWq",
+   "sig": "4PBuHfshhFdxrieqRrwELp9xdSEDb7Ff9VDtdYwGrJNrJCHT4VYGRCwHamRv12J1o1E6EUCofbL1BEBmPyiTsUrR",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_133",
    "sig": "43AhVYex5PzWxTngjyMMnfhqoDCzpduAZEGrMcB9gGpaLUKSod125bUDQJ6mEvowp2GVAQZbuNekUByvUgH2YnW2",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_132",
-   "sig": "42yRMWoX4oRrT6Sjn5vp2TMeMmjz9r4aCJbtLMwn1b6nJEAiH5xRGMVTmmaSaXdauDuavxtzjMA91Cd7AhVkSGnb",
+   "sig": "2zkgnK8TARq9Xevb8vXfaTcuyTRk59muEPeroepDz47rJFM4oWmK4i69NuM4sJYry12oBZENQKfQMcfKBJ1hug3r",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_134",
    "sig": "5b6dHotw3kxdXEqPEUzYdeytHd6Wpvq82HWepg8JykZcZMpb41MqkuDXENt2yUzovZoMbjNbjFtfGJ9hgnnxtuLi",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_133",
-   "sig": "4yXCUMNuegh4yk3hXghc25AmG3g3568GWrU7PCX6zqzh9XKb4c8s3cu9LCE5np373EQACZQ4GEkhWHjTPdzQXix9",
+   "sig": "44EufQj6Jkzud84FvH4ycNZbAVLwJQKMuap1CVyGt68EFUfL7kHEi9Mccf1njUKExhZhgxLB6ZNWHjZKGdy5nVL8",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_135",
    "sig": "5HHneKuy37PWMRCSMXBNgLD9dU6HKWDd1BNuHvwciLSwDYiSvM4Dfbd7w1HjK5won7fdmUvSNqvDyMcr4GuPjJNk",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_134",
-   "sig": "2iMrv3wMW3VF379gGXWmQ9D64p6DAVWQm2zX6B43UtrMao7gAxgWpVooKnMNh7Ur1gYQ7SZYXYrYtM9NExC57i9Y",
+   "sig": "5LQw4Ed126NNUFokHrvSqFJQVyyiHQdbxd7dMy6cXCPwaiTEwSa9uvWNqbPFLeZ2eWAQGnsytieBKFPdGJABHmUt",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_136",
    "sig": "32UVypB1tC99BKuiBArdyrT8Gr97UJwD9D8yr7KUqekdDNJ13TydRPh2f6yp439jh1j7iTvUEXvVMrN97bbSuTDx",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_135",
-   "sig": "3xP8oX38BHMH7AJdKQfzuBDPVwLBhw4hzLm3UD3GjtayMv3R5iC8ht7Pvj7SHxPydm8r9Tp6p8GrAS7FUTvJkpoS",
+   "sig": "2G1kLoKkbY6aPPszZR8aaaSYiJNj2DmRc7ZE83gnCnDTL878VNLuXXcw3YrUzaVrAGAcmG99E11CDyrGB6pdQEDA",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_137",
    "sig": "2yzvcbXDzdFpx8heEco1zm2SaUYBYkNXuMYRr7eE4bgHkwCn9UgmA8zrYVmyhjzBQaTjDFKpppwaXTHJbNLqAECn",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_136",
-   "sig": "5HmwYvdhKZjjChTiuTZrxBnqcvx61BgaVaKBR4GjxLGiunSxHkie777QBnjQbUULtZEWaXc6nANxEPouxrExsFTJ",
+   "sig": "4y8YcC8eZ38123faF5c6XLfsSCpSYg1NWjMrWMo6iy9B8jnNkEaPaqxzz5Y1ARLeASda7we1ikvT2vnQnTi3SJ11",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_138",
    "sig": "4QxJFfdnZfMx4HeFWeyAFWQs7ugMiCQNewuTydG719ABRS51CXVPzRwmfzcNhfgqa4gvbX9mA4y4EHdagfbzMj67",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_137",
-   "sig": "5DG43BFArScACCGHWUVhGbfLQaogJFLXSnxqp27Rpeuz8nZfM9zUTEFK41zvB7g76TsDaKBppKWU9BdHDbHvMKt9",
+   "sig": "xkTTHptLyGSs1WPVfHw2KxNviSRphcfGu6d34KfKz4CbwApfJZscyM1p6kaY2HWdYuPg88KJKvYqHd4WidimyLf",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_139",
    "sig": "53BYgFTVHim9b1bVnHnJbBdYotFzQrQeEQtn6q6pDaVVGHpJAKeKUPAcWhFGdFCmcEQqGCaUcXLsNbubGStn11CS",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_138",
-   "sig": "4iaykcG8yixT7vA8Kkeoh2NnYNzc6wA9uydcKMJNUZM4ZYd3Y6JpEeQtmxj4413AyF9asB24dRtG3ummcEx5EFap",
+   "sig": "3JNiXVnN4ittH9yhNfyEt7RViNEPNoE25EXbhKsS8mfYj8GsZa9s2qGKQCAjmormEEv2Y9cdtRVWkxPx8WtWcHNb",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_140",
    "sig": "5TajVaqa5FweHu5GWra5YaDoTAm9n29ebhK7Dqo64fKf3DiEuRSkTacfRW5etufUTygbz3ihZgD4fNNznA9tYG1h",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_139",
-   "sig": "389zh7oPgRW3ffy4tivcKCLQ1LHShEbZqmKus7uqBiethtwh3FcWv9ruwkD6ej6xM1jLL3xrD9dfUyXeL3nyvHHz",
+   "sig": "EsJmiFk5gxXuRXvYzuCYCeQbQkjHPM2VSCzvxQ721Q97mYVSeSGmJ2qECNvMkajZXqd8CW6Xf4enTTpCAWcJsdV",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_141",
    "sig": "4GDLgJq7QT8zDd1BqeBYiq63n2Xb9ufGFyCrtJqg2qJ9o4iYoHjSiycX7zPsmPpzmwbQpx2nePjwYA39GjwaPjJ4",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_140",
-   "sig": "2qrcspaaKEEF6mGwzZ4b1t1VnWFgbHb6QvGze1Y1agudKvMi5CuHKJ9vStqL4ZpfbZ1xA1uV6bjxp6qKNybNsDoC",
+   "sig": "LMWydLDvej7FwTy5p12S5dmaVoKoYqpwGjGw6MA7GM2vtXrWjzQ5sKcmoTTgqXP2uvoLe77SeAV5ShuHana1FjT",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_142",
    "sig": "5zZeZmLSVKVBNP7ZG2Nzr42d71auGjS6azdQMMS5Wgkuzhv5ajWa2S7EUG1ddRBodMP3KjTrqKPbgpEDsH3k51ir",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_141",
-   "sig": "2hbj7jNJnVwP21rhhFrg8DGN3Fq1BizjFook2sV7ekVBsBXoSWstt6hr6s8fbPAst2TaNvqrrntRgmvxhz7TMtvQ",
+   "sig": "4vFXZTdKtQVuzoB7oFmh81oynBvFpmn3dezhQESZqL88wDwufLzQXo2hyzmnDwrinbbo2Zz14NnwcsjBfGg4EQBv",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_143",
    "sig": "4ejuEZKrCdN3JiyeYejJfPJ4WjFitdAmJ6fpXikvypZEm42vRppKGCmkQrCMsVA2grFnuHbvWDBaMzusoKgW6Ejy",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_142",
-   "sig": "uxnyiXcN8y5uZDeQ4pNGvhXSzrvS2cXKEV1nqtpPMDogridzEP1ov3t1Uj9yC5YcA3afDgtuxtYGAVe4TzYWnf7",
+   "sig": "2XLcLfBua6VdUqNq39AzaaPA13cUWuinAsnjdN1Kp2JboVKAKBoaezK2VQL6oWBnJq8f1gxygv8T8Ybopq3BQ29R",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_144",
    "sig": "2DR9Vs5q2cUGoPh2o4ps8i5oL2ua3NSyHH1bZcW1Epy6jAeLx2xhyaFJnbENXStvb32vTcprdZFYt2Ru3XMeTPsx",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_143",
-   "sig": "44UR5AZQVLMkfcWpybx2EhBt3exfVStQojEVs2nUCxEyK9FjvZMSKvzzgZdxQi6sgoLY2A4ZEmHM5XwxUteK9num",
+   "sig": "5SUwAACz1HYgtju2aszJS4BNwzNk7yyRPCpXrBiKZpaxcY4hS4NWxjrQunPsp8uSVVGwqckPWKJw1k6h8X14NwXk",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_145",
    "sig": "5ARGcpHwtJzLWAzQLHEWXLxRogKEeMVLmZEdSHhT6HbAEPbggS3iJxvQQvk7xoV25CX1FnqMCoDR7n3xgpz3ZfRy",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_144",
-   "sig": "2BDJtgGj3sZ7eZX7665a6y8WNbTUS4eZFoQGdQvXJQu7scFGJ99Bm6cfyrx1bBaannuHvY3WuS8G4Pawondjdiw8",
+   "sig": "27zWeauuht8K1VSTH7eRzbvtkrMBXxtkwtyjSy9qy4YpZodxEYzjDEMr5sAKq682vFnzWpQcHKa4YmMken67bew8",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_146",
    "sig": "65WUpn4Kbk8cAoutxeKeRdQfQc9UyedDuBkorYoW7BvcG7HZSMR14ZactoKRqeTNoVgg6yBueAYjQbcQLL2vsbB1",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_145",
-   "sig": "4uWWNJDpwURnsQZqGk8AWb94kVfZy6E1jjHjqDdko9UY9yuBG7Uo1JTyx9TryzKdeABE7aKLBjrXtEmNbHqAesHD",
+   "sig": "3kMLFG8urFasnkuu91TSV5yiNtKfwQCWLH5qRwATH7zD9YiWWasfvrQ83YTpu8bV8DqgQQo8t4pqMkDTmT5Hvsjv",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_147",
    "sig": "3EUxx3Hq8Ya56RPQaqhB2TJAwhJuqqAAEePeG2GDEt7df1VdDU8wCNdrnV73UjSdLMsnunVXPMLw4if1Ad2xNnbe",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_146",
-   "sig": "3oQ1FeFmnUj8rVjPGoAVUrYoXTcCv1Gm7S9ZUJHPmYz2eQ64P9W9rRqBSa2HqF7wKrK5oJEEHfLN4ery3wzkxDc6",
+   "sig": "4eLi8jDeQjojtZQx6YJBfgu3oPAWri5tWzrg6NwK2mFfM9ssrFqHzdJ8aBfh91mfY2nuYJ77JbAMpQVkRavfv1PA",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_148",
    "sig": "5bJ8rnKALA7TqFowg1GCKaPJJDUs49ycUxkpb83wQSaMRhUQ4CF83AjCFChRwT9ATsGjBkyadqVJGDG4noD2bfX4",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_147",
-   "sig": "3LSwAnJNGf2EVtZhJzi928eovQF7Zf3Bz7VmqE46nUU1X3EpxrJpwSZkfjtsv4FgBozvUFURseKnDipGRYvcQPFT",
+   "sig": "3JdAiGiRyUnJNtZc4WTPAKvMmQ3PPH3Tk8DfmRpWjQUG3DbXZ1ixmxsHhKzmGii1hnUdBhEjzvJrxaBHQ7YTAGVd",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_149",
    "sig": "593Xf1v28EcLoBWJWzca9vFRv2bQ3YuVyVwdLf8xnoKR3Md54qArmZdvXtk6F3Xbcu61t7t5ivU8bv2EG3ZksjfB",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_148",
-   "sig": "5pDd1AHh7v6Qh959k4rs771cbz2KHppy79xzJBuXgBYgG9pwwL7ZhRiBvPgQNVDcovgrX5VwDna9vfpBeemD4PR5",
+   "sig": "2kuMmE7pSxLVL7rhzNxMBW9pe9bBSDwKMwoCAXSaDUbnbvMK4h7mDACo7QcCQF48AVdCQweRa9qyKeZSGbUfF8ML",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_150",
    "sig": "kPrtEGsyzQzRGCxSKdeHKzJrajdorGt1BPRoWd7qSJXxgrjU5bZvaq6L6fymF57xKweP7sFFvBwffasKWXPNcBm",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_149",
-   "sig": "3mkog2ET5diiSLhwJmyGEh5jSg9MTzQPohu2u2ky21YfuYhKxcWkxzz1LbMYGLbR1GeKkRm3TTEG5J4VNreLLRH5",
+   "sig": "5V4Czba5p2otT798wJptFj843MgWW8eo3yz1YY3wNTFYEwPFpfRvcxzSjQYnLWpAwrjVbxzQsNuQ6ngY62QZka3J",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_151",
    "sig": "2TK9tZrUX9rMMTNJ7QvFpa5ssxYbyi8GjyetduzU53pE7vMKeY7ruhVqGtENVGib4s7EkL9FB1CUmNNd1mMxU1yr",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_150",
-   "sig": "54WL4QUzNPx6XmfjjecpABm25C9NrYjxBF6ELG5PAUv5RaxcQXNp2Forn5eDmtqF6VkXEMzDyjoeHYfoi9g6wkFj",
+   "sig": "GkeJHU957cLFVnkeckDBJ3vrmriEfmsLN8gk492a2zQLos9p3L1PHLXaDcG3JQytaEUzjULUqFHThLpCV1pouK3",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_152",
    "sig": "M7w6EpGXACUVYxFAQxtKbdg5CYx6RTL8sQfo18N4Gdax3BUJz8BQ1FANPQqmL1VE2uBpg5oR28rsthCwZtgJ24z",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_151",
-   "sig": "3fAQZKyJQmBBs6bNc5LVgeE9p2STqSXTydocdiU4Lz5NeTX73G1PFPxLjBcBkTMauUaHuBiK7BMuGatKF3t8MEZ1",
+   "sig": "2d1KUaSAsvk693Cfa2DmdUtWLPYcMtPjUdjMuCzyDQNGnGXStdUGhCVfvZjqv3JZEF7uidpaRgrJnQVBtKBVPE4U",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_153",
    "sig": "3oGuXzxY6mgQQGVtjQSvcGwJPXtY9pggr1dVvb1wB9HpbVYNA9eZnt7FP5h8sM3ZmrdsZv3GRzwVW9unSRUXAB5B",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_152",
-   "sig": "5xM2cXprPU9i6JD1p2xPnXUh9gEGcBj9uq37fzw2Np8dC7AmxFRK52qw5rDkP14Ez5qpKyaQaiRCUyDXByMympVx",
+   "sig": "5FEYq37vnnXiMfrHXAfkChUZH371H5A5JMEvsjARBSxXarrGrLcKCLm3U1BA6Zr4JDZ4x5T3uAR2Sgfq8QancG8q",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_154",
    "sig": "29t1U52VyfLEPKHstrub52P8KpxgFE1vdwER2ddmPd1FnM3wT9ZL8iFLEvuxKNnE2JA7kgmBijcqCXNBSTfiowTJ",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_153",
-   "sig": "2FFnJF15UuzjymBv19vKP9b84GkQkT82auKxspwPKR7jkVW78dwCDjgxWFmU9GUcWXaq4byfJ3pUYLmJdCAAchTS",
+   "sig": "i1AzMXqkUFcNVH9vrmoN98N6x9JMLJqTkEMewAUzo77tcjDS5yMDHcLB6DkDvGs2HEFzQbp7XNPqzAGuAVhEcpu",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_155",
    "sig": "4bR1iWLcECbkRNsndWLrAekXem6Hhddyi74i7arjfUB9RMqkR4G9wAHXy8wDj2p4xf2gvL9N9iLdz1YFtatLKLbD",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_154",
-   "sig": "28P3bFH9VqUGyxHUZTmrWWXeiBBuw8GmKPqZh8ebGq1uMuDaMTosf3oRSa83x1zVGheUkd5UM2qu5m6kHVLopt4S",
+   "sig": "mqknHyjpxCMvT3Q31joPzZZBMWBUhjXj9UzV1G5UZyFQMYK5H8W23D8mwMVTU9qJLzpHqsUJGtEXG6PaRsseRJa",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_156",
    "sig": "31z19hBxymrYpQqpRKtVbJHbsiqZcoNpDYNzvtzwHe6KxAZQoJuGRTBtnF8kp8XbuvXX6MhzkA3rxkqSavAtdrby",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_155",
-   "sig": "4zVvaYWPnk1mWF32QAwBx4XqiyuLAAEZk6HdSf9QA2CdPFxHuimX24JscRCUMVubJmuZTnXyKn7Vzi6rpNesmzU3",
+   "sig": "48pcsQ5M4D8JW29YAf6B5Wzrkta6PMWsZYgrTz3hB6uxQNUhFtJ81H6bd4e7js3yrYmZMXZVAgCjwM9MiWuLwbQn",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_157",
    "sig": "3MFdgidDRTXU9oQVNJuXzKJuYCiZsU4QK56Uh3bQVyNC8W5RvAn28bFAVydq2QwzswJsSSGwhhw4p1PMDM4DKgPc",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_156",
-   "sig": "2qcqoEqXGZZ5aWSHRfsTCkNP85vBasV35Kvp7UZBTNmxtRoU2wxiD12hpivFVvLsgCqcE48QWi4GRNFNAKKwd7uo",
+   "sig": "4suDGqDLT8v87aEHW1wBVQQUVsZvFPR5xEvBUads2tF1PALnpkiwmsdWq7tPrAyFwLmoT4gMKym8dQwaoVXGmenF",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_158",
    "sig": "55UTDYKtskC4Mqi5FXRHkhvGCgp3Xjvmb7EUugzMaXxNjdvAeeYUXkZNDTT9ai9VJZZwCX9BMfH8wcUheViZQUC1",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_157",
-   "sig": "5Q6zVWkXfMUKdSrv8scPReQUfUw3owBb9AV1S4npiDy48GpKDyGxqGeckfSoYJWEf3Hm3QbszQSJQcxGPc2DDEn8",
+   "sig": "A38dNWWqx4pcBqxgW2dZazsxVEQCSQauqBG1qVrSkHQhfjXAakBBBBiRWNXruTAuT1jXssRqfrHRLi9a3s8tTMp",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_159",
    "sig": "33TZZDrz6pja8jUHogRiqd8wQ1ab243uphL8tikBg9X9UHmzC6dLyydjUDgwPwhKmpNZqT85x5rpNdckLSd2bPdd",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_158",
-   "sig": "5QugEqb3BfJeaSeuzfEo2z2SuyvbNfJxEt3uBSDgXxPSroHnh9KZZKpAkFNkwqHbLgAGnME7diRGaoebQ6Xid58p",
+   "sig": "4hAczZQ5uLF7EM22BaXcRvkc3KWzzTtDTRxG9QHogGyHtBWP5LAdBYwvverB1EnAseTvRPiM3uxKZQzZsbje9azj",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_160",
    "sig": "5sppaazvfNyts2Z8fpPC1aYuLFMMdYYRSm8qQrEaDMJutSKcJP5DaXWFiRmr91QeHgGjSsmuS9MrJyd6bfoKx5eb",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_159",
-   "sig": "3yTnviFrM2kbr2qFrZFBUK2HuMfB9qgeHbPP7M1VTyrQrHETX9TxZypZNveTtsYEs8eW3JLRKRoXxbD5K1gFphfr",
+   "sig": "2q6qoH4sPxFFEW7XngtaZn13isLTD4NV1Se6RnBiZ9MyGqh2Drw8ySKLaBivYks2iWmZJ47jA9o6yZVF1YT6eGSg",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_161",
    "sig": "btb2K71BMwvBdvFXEkGesw1v9RA2a7UNRPJHZ6PUrYGX3YpR8cWnZaCZ7ZHZW2rMhUwKMbRh51p75vifGZXYFMM",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_160",
-   "sig": "4LfVL3o6NukiFJfVoz5h5rGRjYqXUDJHY7CGexTk4Skjkd7yfPf82zJBZBnsbqnZHoreron7bp3hW5x6Kry3DLzv",
+   "sig": "4PaMGfnJQtiRAdfUXYrCbqfAH7GNEAdeDuwEzGEKTSHtPeAe8kaVVPTJNoSQxgp49G3RjgEgYGtFJrfxRWLrkt5K",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_162",
    "sig": "2EEMLvoU4ytF8YZ415yedQG8K78LBsRs45daQNp5SudsgMcUhfC9RWwvUQKgTEhxeUs3YQvQD1fp5k11hPqMkJvh",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_161",
-   "sig": "28KDfrAzsS5gMdMS64aK4fRiAJaEk8KnBCgTnE4otgtMdJ2oUm4vY8cKnwPZsksZuyPYgdpFSb9b4uivdwfdPVYa",
+   "sig": "2jWcKJTLsZppfhscbaKEk4GAdJDc7QVk4765EtFRHqhTaRqnr2AwZbPJySJYuZXyWkHXLnAcp1gwdAHvyf1QCmhf",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_163",
    "sig": "429wGAmjfLe5FAt2f3hQgxbf6W9cmShK4FvggjTCmKEehdMPvgz3cicmNan51MhKfAzGGSpsRfr81tFyGdHkUrSL",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_162",
-   "sig": "3eCzZpicDDfJ7saXLH6XPt18REex1omNTmFuPYUrc5Vvqm2MRTALGuj7FHkvESLEB9FiqHNofokxh4hL4ZGDLrCK",
+   "sig": "7NoX96NY3XVix33c19QRdQmMnxRsKwqcrdto7GNEaREHgy3VwVqQGonmRoYNwYwkhA3kz2cpYx8oB3tscQ4wfz7",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_164",
    "sig": "58eJAKLWALSLoXCxdAymTX8BmYsvbDHg2V4A8ap9S3MwD4FJDfbkJGLKbRKiL7rwFRQdjGo89JXPuzHR43NUS1Fa",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_163",
-   "sig": "5RpE3mAR3PLQMRURmwmEAQeJ52Lt9vrnXUHrzGkqNmeJSVgEvfqCGwQGGpYf82V3jn5Vfmuj699LqVhnSbRRKMT2",
+   "sig": "4QogAvpRJ8KLkkBaYLPa1PDAZf8VcTmrZdQH9vpuwh3QPkNYAcJiTnW9Wbchho95KyevbzZgvwu6nFQBXpyHtzB3",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_165",
    "sig": "4B9QMsWfCtB6A7MsvH3tXC7zskk4UKYZkJoogT3Wvqz9aeMrS5qiQVjKmt3ZeonhmJEyKY2M6wGzSLgUpMYnSDyD",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_164",
-   "sig": "5Whm3aZQg4i5ZTSHKZLwvNn1Qr2hKB7QDzCTo4QAnxnsS5BKskh2Ymthh14kW8U3TF4cXYzPhuzzC3Yt5KMjfXQB",
+   "sig": "3QFUipN9AFPe4cd132nhd1qW6aPhSCcLS9eFX9se94CEDr6zbwFyHojYJEqVeB8qSSvBABw2qYqLNPQEZe48oKtn",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_166",
    "sig": "56VyHwuzmLhZXRqP98i3XC1zipPSixDvxmoiMH8pJt3bjKrGK7m9ZQAkSV5D5d9ztr6azAAxFjBaEoQcoK37gBnz",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_165",
-   "sig": "4AMoFWfEC59k6qzrDUVGDv67a7yp37hh9RUH5ZF6QDrenKhib47QiCcUNHs2M6Fp51yXLuyVfv7cVtcKuqqViEJw",
+   "sig": "eUSSJtbNgdjhLYvMvTutjFxCCZBasjCrjZMCsq8hA3zr318d4fuTtAVYbckeQvBUDim7FN8LU1dkmQKmCgfsxTJ",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_167",
    "sig": "3An1rUUXt4jduuBoCyfmJTysR79NsWSteBGg9fS3uKdxNwZonKzM5Hx5Z5i4KYa4Hf8MCUL1wXio42fuRfcKnP79",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_166",
-   "sig": "38YmLj4HLte9FwvwpJkktVSqoGw6cDQ4Fw47nh5KcFs2zvfEseTnT93THRkVqXFfXStES3g5VF25EpetKqsQPsyw",
+   "sig": "54a9HE8PrPTRNKHFY8JrfgomVrvQFWFVsPq8MQWA6RmikPpRSCSBjgtB57vtqPKK874hshaxYkXpBZReSRDp5Cc3",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_168",
    "sig": "5Cw5TDZJ6oK1NkDmM1fHmPJunVxeY8wrRiDN8M21rFMNVmrqzXQHgRPnbnriCtVYkzTNYaibLHHBCZ7tY7kS6rbv",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_167",
-   "sig": "UXJ3TRoJhc67kXXsZPV2JRn2WbGURdpZStb8swykPno763VAWpXKge3jFiWaDHyAeLmgHAkrZNyduvVzdoWsQJS",
+   "sig": "5DuLygxc7fG9YsCuWYH35grW6CMSvkjyr4wdYfQeY3DEr2bh2nb9HNma67Brx2E5DRsvyP8fu5LEWysaEWR2NrmP",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_169",
    "sig": "53aQnvVRHNv14Ffdz2xxHp6HQmkFQ47VxrftNJVDubvTnCFf4KMCDHmgLTC2URnNHDpSbvvSGmGCVMFMY41RVARu",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_168",
-   "sig": "2ghz2Kax93rADWNM6X9HCak8YNv6CAMiGVmsv7k4EC4y5nHM1P4wRvgd1stEkhdBp6fu3Xo2Wsog9sWVLnDthPdX",
+   "sig": "4LFTUm8A91tqxv8gS9uarUrXDyt3cJnvhTQzW8WGk7TaRaoWgeyjEpH2FoVy2yPkj3MYTa4VymYUp28cFNniz6oN",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_170",
    "sig": "45SQUruW8RYuu2H1d435vcGdp4LG8REgwXdzuZzJPf7zXzp14wtYHFAyq51Vtw6KFSJXNC2NwY1a26rUbvhej1q3",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_169",
-   "sig": "ujEFQdcgVwmTbm7zAgD1VpjkcP1V8fyXovUGJyz11XviLSeBdHqSkU7ZHM1uLxbn6NqGmkEXKH2YB7HYKh4dmv1",
+   "sig": "5jk9q7yh1PcvoktT4t4g5Sp1PGWAihB19D8HKBXDkpxtWiX62u5HKPxtCgQdNQxhXmCoBD9gcc3Hc249n8sNM7Ap",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_171",
    "sig": "21zhXnFtYA4bHrDxouh1eoLLhBLguvxphPsjxY4TVHGtN1D8WcQC7vbwMDRYEPEGLfvyKmC8NTS7wXokjAqrVTjo",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_170",
-   "sig": "eQkBbANv2SXkD95fNtcTuhUef4uUcnMNupAneNB5wBqxLjTEekiuJCEi7TiXhp8rXEUPWU1W77M3BWBkYNYmCZH",
+   "sig": "4VkAji9Q59bvAgk2rC4zcrTzJkEYy98pyXsctcnMSvG5mdFzks7zyu5zqbsDmte8WmuhUYM5j3PCVQ2G7RD4BmMN",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_172",
    "sig": "3SYp2eJTMnBFF2PE1Q5dvD9d24rJgDg9zcDcU6X9sJEJVFFJnZBtmqGeVm1uicMQfWUpHtCMQtxSSTpio7EvvrTD",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_171",
-   "sig": "j2Mfxga4NftUiGus7uLBFUgf4k21QpQsqtVzTM71DpAMG6qNwVjyPQRXSBLz9ggmia7bTKwLKN2EbTXCb44PTgJ",
+   "sig": "3dfsBH7QjmxBGxcKLhitoJpSHZmstvggz1cFpPeBi9imwAJatf6knMS8WXHhkq6xMfLkPA3rLyxugw1fUCRr47VK",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_173",
    "sig": "4SayLehruYLcd2ZHapqYmZcuuiupowYBnchEXeyxYQifU2r9Pri4yS9xDiVqkdqGviTBcVe2oTCM8aDn2LhDdr7m",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_172",
-   "sig": "4XrVistH6VapKSo4SE8qyDbkBBTDWFaYcqfxjy4kBCmuBi9yfudNZ12qzcRHjypJ64YmJ8bqhxUVTreQZYGBW8DJ",
+   "sig": "G4ZUMJ842ZorrK2B9XP3gh1WcEN1WJmLPDo55yjNYhM5SxPLeYTQeVFDSEdcKigvMnbP5dfvVmEc1eBGwdVioNk",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_174",
    "sig": "5qQgMNbabZxSeBXsrZ3kS7TD77VvyU6WPVMzuo9ZCoqeRqLzRNoWydPnkocLAmYh1qRMd1tFZfvnUWuYvvTxeGy1",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_173",
-   "sig": "4jYxn4yi2caB2xgZAuS55dST7nP7S7TsxK3mtrqu3HBtKoKDiAnZ8K7KR1gzkDb7JSG1wfaDTunMYXQM6N3zF7sb",
+   "sig": "HzghogL8wuns44bBN8zKFywPPkwFs6dfpEchNDxBmDdAgZW2ttQEnemYMMAQb3MZWU7kYBUGoHffTCzfCRJk1Lu",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_175",
    "sig": "2wgjVuKPDZUtsTXV9gHHDQ6MSDAaXeBtj9xEobqYJfpkRuwFBsMoagYYtnZ4jG7DbygGj1XTeSRzowaa3YQ1frEh",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_174",
-   "sig": "2cXvrAy9mfXYwyatK5joy5cgHPDzGHZPUpJd12VZ5rpfdg8mvwgWt8KAAJH1B6r9T4oheVCEFLyKr4XE6qSE3wAf",
+   "sig": "3XviopHNw6XW2L3pv8jNBWVgVYo3EQMvi3ZruP4rG6xTWemYXgV3SAkggZxwE9grsf5qTe1moHGb7bagns5FJu46",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_176",
    "sig": "4sy4G2deV2y9agxekskQ5Gj7QAvZNVh4BJqJqjBP4bzUXrMdgBYeEHxuwcaAmLu5RcpiYbaC2CtjXyYa8BB4Z1op",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_175",
-   "sig": "5xqLf3giy3GbgyAapsLG4sKM66PLSu1L6R2LEdKyaKzbFKy68TMhNtKCvjeh9dpoxdJAtqbumuwKZsUsEYRoEL1o",
+   "sig": "2vX3iMRYn6mBhbrUT2W5QnnTYQdyrFa7RV2uMHxQFxnWq9xkBqP87ipy5zTDpJ4ktajpxsf53NBJbZhCHDx1t4FU",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_177",
    "sig": "5EZxrQTv7Qb2N8rvS35P7ugXv6RAw1iJJfVGui5e1GrqNwpPK9whpsWnvLUzSnbNKR1cQw6stajkEkaBiaKGNPSA",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_176",
-   "sig": "3k4nVUcGcQSs2bw8nmGpq4ErQBTY9LJSTvC3GRyF9otJt8oN67KnkhKhvFFjkGZMYiwKNDTnsTVb6LV9CSReJp48",
+   "sig": "3PZuf7o1jeFRR89DQDDarRfMJMBabYmGYEwdjmQhHwEXb5nByFYyTphytuUbFKL26oNzDiTsUziCj6eNumHwn4dE",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_178",
    "sig": "3P1MDHEJdw3YGsZFpbKrq6SrqMDM7Udy51nFcBPCQeZbLZuWGKJmX84z4HuXH1noofXYMGysRYwb92e6vrSNMxLr",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_177",
-   "sig": "5MF9oL3YrZirmuAyBgRp5TCPKiagf75HTJ7HVkZvdRXLcwsoFfbo2R4nXwXUCDKhDGiFj4WS5y7YXn9PYPLkzvmg",
+   "sig": "41QXxi9DnpAxP46sq7KA9e3C1Cpdvn8hyhaMk3f8zxLnUxhFbp3YE91QUtFv2Rf7HDhJXAbcjmq4DYVdKE8AxqLo",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_179",
    "sig": "2ztGnUKmsJ7PyeuvA5UuzZ4krAixKr4VL98eXUz492hZisG6cwU4TLEYuKPrbCVvDZhq9rdswiSSp6FnrAqxA6yH",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_178",
-   "sig": "ejAATgpvPZeJizai7ExczJT3T11n7g1KrwhndoCfkkqzB8ov3ZF6AbEZzTYdnCuuRcdRyHaLvciMhWBwJQreJ6A",
+   "sig": "5a4dyjcWbpBqFcB1zKhvVM5jsU9CE1PWEGcCzCkqDNJDiotHM4aDPfNx1m44MahyZ9JKjkRpxYRHozps1FZceZgt",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "commit_179",
-   "sig": "pPotzx8eYQgpeWZe9ekihMsoFhgVuSpahUE6MDqxNWAuVXASvUmBrigwwxYXWREXkKBWdGuFRsqqZ3ZXatgVZot",
+   "sig": "2rV8ALjirobMamqhQysXc8WQ4oD7FjE75vKvxyGhjeQj5hJjMLzyC7voB7FhsgBTetfi523QCxchztAU3JD4WmV2",
    "slot": 459648000,
-   "cu": 30787
+   "cu": 31453
   },
   {
    "step": "approve_2_verifier0",
-   "sig": "3ZVL7Z8UvFQkY98zBv1RNFgmrLRpmTT6zjVUVL4TjKqEXWZKAatxkpTufDr46NpLggciHsiHQMKA76jVgNz8yMMg",
+   "sig": "2n5UzPaeT3ndLRSvrqkuyxqsJDFDno2gxor879KLacJSZnNmZHaAodGikbcy2ybsgipyzDHWfMB5ddeLPpdfAAHN",
    "slot": 459648000,
-   "cu": 31445
+   "cu": 31869
   },
   {
    "step": "approve_2_verifier1",
-   "sig": "3jLhCEZuyfo77Kmzap3fXp76tCKieVju3vpprdcPU1P1sVphDPun6GALq8fSHmmuq6eNsNKV1zvTpVU4s5h9wApu",
+   "sig": "3UUdYrLZmDHchKkynGwg3hJhaSKSCxYVo5iTgMXiJDRwhUTv2r3n6FuXDPKnYP9S3V9jQ65iLgxqe8zNHkKdAwSU",
    "slot": 459648000,
-   "cu": 32820
+   "cu": 33052
   },
   {
    "step": "settle_2",
    "sig": "29mHH3kX14yJxq5uh3PZRrvq9Z1c2oeubuhuJSYTYFQ1MCLc2jgiqFyzBvdQ7bKQ6e8Ssb1puvPz9sHguFJ2Ngcj",
    "slot": 459648000,
-   "cu": 26497
+   "cu": 26928
   },
   {
    "step": "distribute_2",
    "sig": "YJtnBJhY7fSXq7bQyviS4mXiY8va2gnjay79o6FvzfHwtbBw4gXLS5jE84iR5Sk5GhJ7AQYmrtPEFQrpzWLAT9K",
    "slot": 459648000,
-   "cu": 37568
+   "cu": 37999
   },
   {
    "step": "reveal_180",
    "sig": "2PSdR8Di1W7hru9TWt6ZKhY75fypUiE21Gb1TtAGyFkVAhdUfZQr458wE2gurZ75eSvNH82GUTAXZeKLEgEwCjfH",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "reveal_181",
    "sig": "3ZtGNzsunfjUamej9GzM7tmodiKxrMZxWWhnRNuhJwXeAvk5HMq8VRL8SLbS8ViCMmyC5q7tqvwmvM97yo4ZaD95",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_180",
-   "sig": "2aJCxmwwJaWSkzqXNNEHMvCJeraDu6bJqgYdx38bfe2AgP4iZ9HsPiraNuD4RXFwoC6gNj1Wj3R7ZP2WZynRp3k6",
+   "sig": "4iNQDk6j9rTgQdt9Mq2B9v2VbM5yLhHSUmj59Ep2tpbk6SnnXRTTh9fngNn7qSu612mFM6HXkjXqN1tSDNx4aF1H",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_182",
    "sig": "56jGdpnDqHqf5bm3QkhzMMkmY6MYkfbUdQ4BeT9dmGKSHz4gptePKrMQ4crqBPJtizCNmx4d83CCenzfXp44ghaB",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_181",
-   "sig": "23kWXfbgH5n1Gspa3ymuHDGF5uJqcHSXk114qQM6Sy7uMhJ3scx1Xg6GSMRXP8GJduiPX3Hf2jy7pVMU3DPY7xMW",
+   "sig": "3xnBYF2PBxZdUF7usbfRB9EdiaDkgPVvBq69uz99t5Qc7KKzWCxbtVr42U3WsUqm9AVibXjSqgfjuCWma92s3f5s",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_183",
    "sig": "hyJtJuak8cswPexp1rWguumy3urp9ZWUSRUJpFbU52Z1h7ej4aA4WiDKNZoKccSxRzK67CFpgUTNoQ92vmgrqq9",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_182",
-   "sig": "4x6teKXtMfXesxWXGwRVCc9ms9HWTf7iwstYsQRzP7Zsso5Wk5nJvyV7JkZbcrWTgPQbYvzkDkCmeKkHL5VdWCWV",
+   "sig": "2ePUuQbpp4vewettvo1nwAaN1aWeB7fGuLikiNFKiLTqojdPg1aRMkDycK6g4NqpGGQYs7EtTeCAshhbfBVjubRP",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_184",
    "sig": "4YqNRcW3gQh6Mdf8MXM5ttuK1toXuPYzKoX8vTWBz1KzWzqTG9RW18ThbPRjUhFiKWpTkDQJrJmZtFmoBfVZwWRT",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_183",
-   "sig": "4aMSjRyqPsDqjzKea36U8ugvXjFPs3tj8NgEoJbFosZQgtDWcEu5u3HPE6s7Jn74r1sjUMRuogJ83gKDRSLpJTje",
+   "sig": "4KYLtjv7GoAu6UP7z8Whr6YWyPhgoy6XnTwzYtn6kWsPQkvRNUqXt2EMYQbYMdVzkTET2GAyZzk1SKXnug8vwtqX",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_185",
    "sig": "5mjhFYhNhSKBaQKiT3QpQQmDfC9UKZ9XrfrZ1H5G18WDmbFL9eUZG7268ALvpewTCL3Sco128riZXwQ82P5MBG7y",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_184",
-   "sig": "29KHdHNVKRFeU3CywvXZrctSHWY142rBW7LVrM5SFaMEFKGi4Dynzkh3LUzcybnrGQK4zFrTNGjgMwRgs4owq4Yx",
+   "sig": "2Q4fLA6HP4EPXNfBrCuLBsfpxDA3WsWk9CmmVyuq4kGaiWG4aseYwSnARdVV3aBQwSo2qC21jLBYApNdVY1UyThc",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_186",
    "sig": "3ktFp7ZnVYWQz8d5HybWGz1E97JT7HWT7rHRyiJ5pJJeHvmcnMdkZeU3JtfXzi15H2cndax6CHuxkq6u5NcrHFQj",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_185",
-   "sig": "5pWE7EPVYSvm68jLqnTBe7LJLNUQECSprmKaatNFByxk4dz3t7nJm7ufWPAbwmuzxeTaBU7SYu8psF6ugSkfrGhv",
+   "sig": "32kYA1eSxztX1gGFtWtKmfpfWC628RfJfMhB8KmACkCizGsyGanxxAGa89wUrhgDWKuts6B6iPE5XKvz6Y4CazEX",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_187",
    "sig": "3sAdpBbinAwZ5YbNQNJV6fZ8XDiWXQSVLZsd1ZovgAb4sJg5A6MCcRnT5bv8KYhK8cfA272PXuMJdUtqjJvr9Ve9",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_186",
-   "sig": "21mc5GreMnpcG6gu9r78asZuMboDPzPGXy5N2QDkj35hZ3FugTW97g6Nrs632YCiv61dxcyE7bfgCNnnaffHbDB2",
+   "sig": "2ox54C8ikcBmk7TEHWKTmg2yp49qjoeZURLKYNYooNYgoqoJAGoUoUxQSQ2mSSf9ctSc1ziHExHsB4M93gEF9euK",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_188",
    "sig": "451pnnsphGpDou8ukE4KreUSAq3AxXQR8K8Hzz715kksQDeNptyyyJ4XqH7ZC9aAqkJrB6crG7DtGd4vRGwZYEpw",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_187",
-   "sig": "5nYYoL6mWb6Bzc3BsQMoirrLTmmguudGaffd1eZR4WHBuNx9MQ6qdguvAGSKW2peoSSERfEmJaMZpfd2dW7dBG5x",
+   "sig": "5H9u4JjDbKBjVMxgnRLbiXZvaepBtik9eD8dAyRZG9Kh8WGH9DPsgCCbHM4YDT63wLn9NVsDEAgdZ5fMdGBKwct3",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_189",
    "sig": "3GwS6LbxgPq5tK6ScZoq5d8T25DxiTMVfvZfrZ4xBsWNEMbVpZgVHj2eoyaksjUodDstRBq4U1JK8PsDbvm8gLvM",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_188",
-   "sig": "3pZrJb35kU5jZq8ni6P9dNSnFr1gG31Sr61cLkjL9jNQMXZPDzAHHqWF6UVNBf6o8pJ72eZU2MN46246KPEBYHH9",
+   "sig": "4n46JnuE7GZLu6iq4DyaCQtEsrHdgzi4uChyshmeL1s82TrL8wUJQYTSSKdoDGXuh7qvYuJ6dym3XixetzoXtp5p",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_190",
    "sig": "5Fpo1yj8Y3RvzWvRB375n9CRTh9UCT4WoeiNQRVyDGPoTLZmL88ZuATH3z24kJC9jQXFDJgkQaXCmH3uWt35BFpZ",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_189",
-   "sig": "MBcrT31ZmdHqHLWhioczw4kajArZx7ynRNpgSksBkDwHbF51c4RnhnRmK6zdh9MKYRzgctyei826Fafo7ijv6Fe",
+   "sig": "2P7ESaZaFPTGb4ZL8AYZXNrMJ2KtXKxCxreQi9XkAnUFhPttexPNNnTxGWysF3hzY1fPss4pTrzvXZ7Vz5RvN7zk",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_191",
    "sig": "3nmKuL4HSNWPnRpYx7DChhMdHoshbtNujfx14FyN1VJVB4rBpPJwsMqP1yUd1pNkQwwgGLTbEoBv8Ee7BuxRRJ9q",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_190",
-   "sig": "3RBbyMVZhatY4SBVdMyueThnh3XJhxYYsQ3XRnLejuGKxRUgoVzQ2ipSawk7EDDJJyb5NCqzAM6WQZ1Ni3E6Hy1v",
+   "sig": "5JgCrADnTZStCsRYQvmrHVTHPrWcUH8KJJi1CNzbNnqkPrGUkhv7tfefyAn1bBhWnUCmEC6HX5BgBNM7A9FN2sdX",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_192",
    "sig": "51UJNsarnsrvMESWg1NsBw3TVgu9BVZ7uUTMY4UAwAkGhg5QzeATeTD4dR5XPioyjXMc1cLitGJ821KmL9ALzN9L",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_191",
-   "sig": "EpJ9h36LhW6FHKoWTvrKSS2MpfpX93A74smEShAXhXj5X1E71qsU8KFoHe5wihttxYAp8PUxp5KzVzjVCaiEk19",
+   "sig": "5Wkzz1xB6JR7KMGinM9xmGV993tTaxxo7Tu3JzmHCMxgNiZChceC7YwxrUeDqUmgw5pDshdcyRWc4osmt7aLuyhg",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_193",
    "sig": "2MHCLEAGGCHnFfh2igjfjNcxTmTPF8TwfVzge6B1ece8aEBC5yTduMoXsoPgeSad71rbRvNygkCKQYvmJSyP2D5n",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_192",
-   "sig": "3Tm5GcpQQybYvhtdsbUeNHGqck7tppSoQuKG9PdUptfM2yvmUGYPtT5VwvDQ1q9eauUZvqqB7rXkCop8SAx9Qiqr",
+   "sig": "4DXTcPTTB7tds2LmfKjDbHRxPwzahvB3KrpQQX7jeZ8NBwwfLq5AD825k3KEReK4bJ8SRGrfhNypEC9aMaLTqQj6",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_194",
    "sig": "5ERRMGz7rGApF9kwxgNZSmFkgo5BKbkS2SYw1GurQe1p2DcwSNJTPnSa7CJL9p7F5gEZwdwwHBsuL5hbaDzqsYHc",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_193",
-   "sig": "5V7ssL468yc7pnxikg5sz6NGJnYYiacrkfaYM4jDsrfHPCv9a7s62By5ELQnr4WESogNCrb5KHSQLD2YgjS9tdkX",
+   "sig": "4Q1Ski2EmdhYN9TQYTduaPwHeAdWsc9umT5AiE6BVTSx1ycXucJdHjZD9JcEKAiYWVVAQrsxe5hL7t7NdLMCBsx6",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_195",
    "sig": "3i9qdjaAzdhvXLNpeNAAUCD2H44DdXYeZYmsuoedHYvxZv18sfqxRKAj2F1H6GvCCyL18M7UdTWDVNDNDzi8aKv7",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_194",
-   "sig": "jZJjLn7DFu9mHQjGg5qvwqkbopyt92QyvodENWPhT7xGNt1q4Z7DFenk6WbZxivAEBDG3hCxNDvDgsJgr36vcBz",
+   "sig": "5WhWC7nCYYKouuct81wngzQUAcyY38qeaEHvG9p5kKDiFtPDt8ofD7s3C1hvSGbFAMpCx5MHKWXMjespb3ghDjbp",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_196",
    "sig": "4SfvfuVmw9nRehXgP5SpfgnbQhR86xxymFYdR5AnBcbkF1UzuAuVY14bxBpuxr4yiGjnrrZFA5oECuWojNjDPWnJ",
    "slot": 459648000,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_195",
-   "sig": "3fkdgTMnZX3xjregA97a4ubXUZGmQYB4SaWNSDYy13tDdXnfq6Z7jYXqeaNzUXDWFA3hdPkGVxro72uEFTUrWXNJ",
+   "sig": "3QXFXboXzzSTdDdn2rymVtBRyrRDB5LHMQmfXTfr9t2NvgVc4uvUUnFCSWPVeSoWfaDa39YnFDzTuWtDYGAPuShF",
    "slot": 459648000,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_197",
    "sig": "4z9s7juNsz6B7taqRmWEjm7LP12pE1gy9W7hdqWq4LcD3qZYXmHwbUQPKt4sUFHsLEunw35ynp4L36w6aqCkAEfb",
    "slot": 459648000,
-   "cu": 30908
+   "cu": 31566
   },
   {
    "step": "resolve_missing_197",
    "sig": "5wKPZeormPPQdmjnJLrcPiK9MVxMqeK3quYuP8cE8emghBH1NEBji2goV5bSaJx4ebmQboeCNFQg2kMvPMw7PNCC",
    "slot": 459648026,
-   "cu": 29190
+   "cu": 29621
   },
   {
    "step": "commit_196",
-   "sig": "5YZRxsysxti4kDzKPjy357VFXXtqC5xw4fKmovVFQxvCbmVZgZW2GrfbjEWNho8nqSKfzAA5XQH8pjzVbDyYg4W6",
+   "sig": "4Bc4YoGPuxKQH1HbqDptHrTjNHdBg1WZUhDsFXBwhQQisK13Kf4CnKcYGry6LF2tHx53CJTNrQprCec5pv7w6PdT",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_198",
    "sig": "43jG61dxpn8HppSYLt861WdZcFCZAsgWAajUY6ZQDAtHFR9GRdbXsJWyMA5kMyqpM9xdsM7e7x9GUy8fsA37v1Ss",
    "slot": 459648026,
-   "cu": 47655
+   "cu": 48642
   },
   {
    "step": "commit_197",
-   "sig": "8P3gg2CtcRkv94tZNGBoZXg9t1d8tTYqy9oeuP3M3h9PhCMdtrZXjL1riEWAAUU9gXSjsrnPz6HMjNLyqDuCdeW",
+   "sig": "31tzyLg4Bmtxy3QKF63dodnbMBMFu8bamKaeDKHKZhqrnnp464SkaVmXuvWHVv7sDgXDcDX3kXTyCyAjZoBaaihy",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_199",
    "sig": "di6TwzJS8ze1qCCKFcMgYhtuVGUhauLhBzQm72P2d1HNCvm55qhaoTMFWZxDGS7jDnjiCfSyHo8bSzXVg2jZ3HV",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_198",
-   "sig": "3KjjnUAzBEsuae7oQugsosRqAs1rRraWDWenf1hBCuTodymRXSYApqCpemK6F7tSZ5vN2sJqt1FgGcuBrQAhd99M",
+   "sig": "5nPexQR9gmDmFST3cNWKVhsTDhVmNTMY8ornHTw8dbP3LWSGBfqxgrqFF2McgraQwZjxiNCBLbwTcz8xvrBPqzzw",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_200",
    "sig": "5cdxP8mmQyfZtqCRuhEpjtXe13vnTQsbHAoAyDvFUNFR9BfoFRBkVq3M327c83uY3UJu7wBcU9MQHKAEyRHjGGm2",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_199",
-   "sig": "4NkN83ffZAZ6JevYAtiPonbazpjULXEv5UYx1wLFb43bqkYVGsuiVhErHqsEUHe73W2k3W5pb6c6xQjL1kexMDgH",
+   "sig": "4eidomJiWUNVbH3NxcxCGGv7Dz3oaAC2mt5tSWzu6BkKcpR6fqVcteD6GKe5QdUuMabjZZyf16kxZM6qSuRoKwdR",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_201",
    "sig": "45MVnqAhd2otQoUmLjfKGvzM9doBfKEVtCrnPuc4g86AFDUqYvRdVeBNQmkcGQtxmW8eC9812U47cRzsgRnYLozT",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_200",
-   "sig": "2KX4puVh4n9iX97zk1CUCsP5137FHPuMspBFizNyYsy4hmicN5nbg6VzLgmSXyvgnmrgx9b1KvoKaPm1aNyGr18M",
+   "sig": "ZK8d4wXuoLZhZnKd85FkepmM8oo8WmMSeSzSVe1ps3qTztbQEPdTpGBncgjVwyj9P1L3UWRLb9Vjvd74nEYSiGm",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_202",
    "sig": "Vz9zj7sguFmsKcNPyRHc63XE4YYVX99eMFs3kzMraEoYsPDasRFGZxhfNpm5YMQwrw2DK6hswicz8NbKzhcBa2n",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_201",
-   "sig": "26NueTckvEgThfY6NtB44ffXNTazHRSTQS2JUJhi4fZETGFxpRCLHGLiUntgCJLvj91zJbH6psJpAGW1W3koWC1w",
+   "sig": "2xrkJt4piNCZNop8QqTHK37eJVhF5iRgdNE1u1ddaNjZFCamfBPTAc14DPyfRtyUu72GuLTmdry78hnJFe8LyYqv",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_203",
    "sig": "J6WA5r6v2jCoqJFqymBrLgzDrfdmJKfzXz9cqTradm67QJ1WbGUaA8EJPzemu9t84qXxmkBoB6thTq1sbjUh7C3",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_202",
-   "sig": "2RxgBfHMT9yTb8KvXmjV5WkQiYaJ9mFs4daDGYpm93yofCgkiYDWFq7AFWv6mWZzsG24jXCQUBpMbMQAyq1De3hc",
+   "sig": "3hgArNC2jegLKgMJ7Em9N1UFZKW4rK4vXimsdUffTyfYeZGA14XzejthtA5mY1sGvbfAaujvrEvoc7acTfLEeWJe",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_204",
    "sig": "2dHGEjb29Vs2grf8SLD7jnyxaY31Kc8d86S6zRFMKWjd4LVJgrCiGKMCtsnsmPitu5RenxbcPHt7FsHa3y5M6Bh4",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_203",
-   "sig": "H39gYfb1wYHRs7Yv6qEjqRenLdEAYjDjTUs7Qz98FHisp1en3FQ5ZGkVXkXaDRA2RptxhjrV4rgcH9FD3ZB7p75",
+   "sig": "2tFUbpuS3f5BfRmEHrRNgS5gnZkVnYMscwLXXiNVKDUfEiFBauQTbExu4Xw8WjhCFAAWDTSDkh7eXhaBsyVU9wJf",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_205",
    "sig": "3vuLs8h4dhCfpYLTD2BojJKLcL4jLqy85HCgQNw4mnTxQ1EzMQoAstCZdZqWiY8aV7gzTJhcopjfUqK4k5U2wKtN",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_204",
-   "sig": "4VqtH5cLg2HRGbeEfVANR7h6jRfGeefvGVqAKXJJ5mKgH4NVKpa9qyvERnW5ZVTo4UZFwZpSL7cSYwSagf939BAx",
+   "sig": "2PjhSLqgzRjZsGFWRfN81emCS4oZzgsMfNovgcd6iB7P7n1H966egoECYYg5DR4jF4fptDMhjuhSDR1nGN2f911D",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_206",
    "sig": "RG8f1WG3FUBCBzA46WB8Ww7cJ7Y9ynuaWRH7pa9vU5s1tUN3uWFs4F4QAg21pQLY4NuF5GHSZxGtyumyWUm54vL",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_205",
-   "sig": "5yiUuNSSXtDQxY6RCMhLm3Q4wjsc9RDpjnvskEMxv2iStbetdtjbactPc5SdgXz1YxGYvjobYquGtaQNrjdNKdBF",
+   "sig": "2pz1zpC4awHyb1xVSjoHiqbZpa3LwQL79ohvWqwTvZ2w2seskZb1YjTob1HpdzQky6Tair1nDkQa4A5s2moNuJc3",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_207",
    "sig": "5111EvQPWh7UMNmCVJYPj8iz1sn2tntxYhpczjUJLLv4rFxsVViLKwkFbkEWmbic2ius5tyHuKqmaCkXAoFdrZJB",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_206",
-   "sig": "4y2WG34kVeBSqv1sqfUTQy8SvG2X4C6Nemd7Z8ahmjejXmuD6CpyY3DnbT6bKbnB3XchtqRDswYZxnD78xHVDfyX",
+   "sig": "5dyXhDWKXWvQSw2u838tRKFnywk5CRNUS8gTxDBY4T7yhSfRN7pYwps5eqSXa4xKNxZ8X8QTppaWDU5VhHsH3iHJ",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_208",
    "sig": "2MF4U223peTzs2DemNw4PwNb7ypinPKB69D3kab42C6frorMZ3R29XS5Dfs1Xeo5GGKxytvQt9BFRDweyTSQEGQb",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_207",
-   "sig": "2ixj4xDfcC86B16phrwLQys1M1XzabRCn1EoVmRx7yTQjEdbvSN241qS7qpRmXFNqeiw6e1JPC2UNcyanq1xUw2G",
+   "sig": "nQiqRQKxHco4W1Uame2zoNsD3LVgqXYFawnMkPYtwbqjWDC96LYco94MxGCqua2cmKe9ShGjdRkrEzux2YG8uRS",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_209",
    "sig": "3q5TJG42koSyDSV5nRmquaY779Rg2zEn8fwGhYavM4xq2FQTw9hYJX79pgp3jqSqtVA3tymhYKKC7GsjubK3aUAf",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_208",
-   "sig": "3GWJ5r3c6fjBEV9tQ2c6LqUKS1LDDUtbPDnDcBPoDfKEknb59Yft4NpUzvkbUDY2rukbMe5yhWnxtV6rYj5zKZf7",
+   "sig": "3mCex3D8esqGmCcrZj7gzsRtcvahg2sQRoBdZhSEcLLGapeTW8Y2kdXJspCTgQnur2UGovo72HNCnXtwDKe3VQH9",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_210",
    "sig": "62dR1LpfxMF3xY4QACHBPSnbd4gCE3JF56toLUeQ7yYgnzuQJcJxom9jpEbK2e3MjD1XauDbsrXzwYhmKQFaQDf",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_209",
-   "sig": "34enxos3HaYmiD9zqx2FYe9ZRZm7K6VcVczBQ59ETfyEtkFh5kqPb5YxbT1QeV4gGvGowjdLUBN2YM3BHncFhzpb",
+   "sig": "24ZZerYEuR8pmiGKFrky3nhczD7cWjbFmxKpmQJyL7sj9i1sRtyreMnTdpANztSkV9ivjJjBSrqbHp3Gp5UAvpYg",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_211",
    "sig": "2y5FTb5EpS6v53wpf8qnxbHPtwQPTVMqoc2YqCMbW48X2iqacc1D6ubxQxv7YgU9vxtj4z3AjDgLB6AZ8cw2hgrf",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_210",
-   "sig": "52RPMUT22L35BneLRQiCYJG88CGvPTACXR1xy2hkpjtsyvfM4HqLTfiEA2FuJFnkLrK7X3M7xb2c6c3HvXmBhwmT",
+   "sig": "3CXARSL2EJ517atCAUeqkwiLMGsqUxKJangMGsuaxeZxXGyNTYwkBdj9RZaLRJR28ZxqAHQaEaYoTWCGN1HwzhjW",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_212",
    "sig": "ed1GVejtnDDtCT25b7D4AyJm55RAtr9nUriKLmhf8NpTWukebKucurBsY5fuPGc41E3Jn5wN1FMBR6uqdLeJMBQ",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_211",
-   "sig": "JtdxPneyZpqGwAV6giXixgCVregQxTWLMvahXTmFDEPqSW196s42bHmWP1o4d31xZHFRvtAwbr5nayUUFYPwjXf",
+   "sig": "oqcocE8MBpfhW85oiXqi6y8Na7nVXtSk85sSRpvthpQYXnrNyy7vzHrw1fMVSDFKqKWUC1pqfSNqiu3nnHCD5hV",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_213",
    "sig": "3tt2fcVmw88cimZTdgsWSpoQH4AmcdDfnmkT24YFvYpm7bQ15caskAjcHdDcEUukTkCS6Byz9q3hiF1iENpaRM6e",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_212",
-   "sig": "pcGPShkyy2gJzKP5S6WbMPQnFZbzyLzfjCVJej3iyfCgb65s8Rv3HyAEBic9PEgLdWUSusouUuRqgRBqz7syWEg",
+   "sig": "5uTQ3rAyVx8nhnMKEDcQ18pmytye6tTGk4NVpCbctLHCm2j8zyiWYfwCfw3gzwD4LLykMZDchaMugrc5vgeoqEx",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_214",
    "sig": "2oh8NqowkJujw6TKhxqYtDHEXkdmvkw4QfuMznwr2WwKsacyFsT15pDHuZNHsBJxHV5AAjoMCrrwMTmf9cLvJhpd",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_213",
-   "sig": "P84VT9fncpLNip3ioW1HN11F6GMJm2Ws62DYke3Msq1nhbduX7Kam4jHANLWJ4w8kA8JyU5HsQNf33Wbj32M6VL",
+   "sig": "5HWsgxwzaQLPsUfRhCnsgVf8zZz99abBhWrE9bnTMMwnzCVLtRzu2CriC3rYRQQ917dVZdRMWRTs2iDgSitCcrZT",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_215",
    "sig": "2q4a8etnJdSUpwip5mDxu1mEN7Ck9avABRF1Z9J5UbgTYAvyDjrGgBnXczfa1A9n8o9Pjr2S5m3eDxsiTtddCRih",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_214",
-   "sig": "64rXqrf3RbhakZYky4nJn3nkdkydLPj7JDe2b2GbP9eQK1nwTqsLmnh57RLV91aeFNV1yEGN5TE62n2rW64aECbJ",
+   "sig": "5rHSfHHQSaSdG327ViX5m16anRhCXk65W5FK96g35nWh53yabpZSZhPyiY7yf7RS4LxoTsPhQEG2KP1HkvvRDcXH",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_216",
    "sig": "5TiocWq33D7N7GtSYnMcbLfEBbKsz6BC5QwAh7BxM7bk6XLv1W3AxP5qG35kZhdWLb6x13HavynVTjz8YF2dEGZ",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_215",
-   "sig": "nDctmsxhKcbyGRLf8wjSYUYYYzGbFyo7wSXZZXNSUg7Lo4oy5JqdaGEfgzKPJ8Us5gd4qA6SCWkjEVw9E23WMHA",
+   "sig": "VzBF1YYbFehTcJxXyyHyFfKf4oH4zToCURLDDKTuHHYzoyNcbaiLFGxucH8Y6RHakXr9WA3H6g7ow43AaF9RDaU",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_217",
    "sig": "3XwCcDb1R9eWc1SCPWcbFJm2zUC1bqprwj3cYyP7xaMy4wvRdcxuRmSUx7BH3bzJC5jCu9MJM5Sm7zKT8E4tNSib",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_216",
-   "sig": "Qfr8dvFBQWoSbWzfpn9JsKr1KnhymhKjrUxFGcPU1imiqfHdgH5xEBnZ64vUFV3x52DHucCkjCU6SGfSTLMpnFQ",
+   "sig": "2CyZdHY9JLHUUcF8tJsuogsCXa1XqF7fUEzx52ZUwHpj7Pv4vQ46jogUMG9VBaN7WTj2yECBTZFoSKzfUdY8CbPz",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_218",
    "sig": "5jrTsYogL8ZY3Q5R8NPxi1RNo6QdtJo8jYypYNw9UM1hVxfeRh5R8UexfjaQXzzZq3Cm6jCvQmFA7r53GvQs7BBs",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_217",
-   "sig": "5Ap9NB6zD1ZDxaZivYv6NqPGfdAp6FKhfBcDgGqpEX5jVQ3UFmU9QZh6QtdEyJws4j92FMNL9PmJmhuaJLUvmt7v",
+   "sig": "472fTajecS8dnkxxFndmg4wFE6EFMN41jBNUuZPC9cJSEjD6iMeuGYpgPyqgFdckF5ZaF5BpzSHFPF8ss4rADegj",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_219",
    "sig": "fFex41smCqem6PzXxHQoRqMBvJDm7bgVeY2FmiLZZMfcmmaQg5quf5TY198S9QBdPpGjRL6Q8nAXaZ6k8xcpveJ",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_218",
-   "sig": "3CJWYtg7k6ZxYzRUKPHqimnUmJ8X3mZnAJdmAXw2PyNZGPUH3zBLfNiokRWyocK8Qfw34DqqLRQCeuAioZGquiWo",
+   "sig": "X2w3SuSpgE5rNGVq2x332H1yRGGhoMudDn3PAdMGLLqXejP5qQJLWFnfLbzma9oJdQxev8F5NDyfp77uw21dvbd",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_220",
    "sig": "V7Tg6qvghPt29KYD2HWGtK8ParRu3EfXu4FE2xzphBorSde4hRq5tVapGtdDEKrLTHVa7Gkrr7CF2HLdBMihyQW",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_219",
-   "sig": "32cjVTWGiSCNbYc56ykHi7YjRutqeShBEtXVudgc36eBawyxFU6C4jv125UKmEGJv9mS4Ps3Amy5YTcE5i7nTCjV",
+   "sig": "4exhjs587ubjvTkBEf9RzUnULPg1ZFni5oiYBmZWFeqJPkjSnpRe9aV3dz3AWibDAsSaLScUn2kQZuti2eUaomTS",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_221",
    "sig": "XbcUaNwEEc4N6859ZadStr1kT6D46GJQDZDFHWgFhZ3xzXRm4k4wRmjMNtBcgMVTkcydnY1cPC6byhq6HpBvATQ",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_220",
-   "sig": "4TiF1tza2HNXLoeHikLyyKALP2vUoU7PjVxzKXVHxocakAWGT3NWbgf2s2iUYscbpAZZrFWzLhNXPwuYDLCiHRm2",
+   "sig": "3pembi1ayGrb8SHavHW5QDuAM5FNjbb3DCiBoPTZFWCwQnw4o44fbhjrHRLeLThZn7LvTbeUUnsYpCY9pLWnq63q",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_222",
    "sig": "hj46t7bLF1YNMLL9CatwzUSdc2b7njnFViLy6dpZrjSQkg58MVgLoWSPdLtVgi9AujLgmQmA4e73aAVGg1i8Fvb",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_221",
-   "sig": "WAUJ2xE8riX9bRyqdcMBq5iUVV25occC5YF8exEuuf19ThLebRH538udmm5S9Nft3A5DR4Yp7zmBB21CBLZtZMa",
+   "sig": "5LmUZu4A3WTxgfBNVr6PDhNnqDsFgXYcS7kHSSqe3ADiEGPK1dH7AbGBUAAPQSEFhyzBLBrGEo7NT76FDHvruWWB",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_223",
    "sig": "2tQofoUBWVtB6axtHGQXTrZ7HiXDUG9GB2ofZ5oWduWhiP5RNCRS8tG9JyWWtboCNQEQ3vzKiVwo5dLr6SSF4K4W",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_222",
-   "sig": "4QkY3R9baG3PQuaPJhUotxHvV7AzduqkjS5fcNA6UNpYnsA33iyudTiyn2WAsGoQUC3jDJsc16Ex8ymvbgwRsdYc",
+   "sig": "2p1sqX4sLvGZ7iSBY7XYi3Wu8L5xzcUtn6uSs6XJTjKiAVeChxiZUSh9ZXkGHu1zdqwwdN3ECZJ4tLuo4R91d8T7",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_224",
    "sig": "5hsNQ5t7zK3RsnhhshVRZCgWraZQTJfvYCPhzYVStJ1qF37Wf9YgSthXCtfDfCEZV7RENdhwv2SqkED3oEEokKxJ",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_223",
-   "sig": "BBLs5k55PvcxwMnPmnyzfygpTQqRzJDJSiL6zkEbV4P7uaxYuxSn9zMCgV8LC9U7oj9YvdJHLZbZUHkT2WJtN8K",
+   "sig": "4z2acXGieodjrRrgepBqWeeP3B6rwPH28zkMvPWpy3GNng5sewZRNESj2iiMukTJFrNmibo5M58Unb5vmHEH2nsH",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_225",
    "sig": "awHmB6rk1AxyccAnyFAXDrd6wyvKh88eiowU8u6xszyuEtZruHZVascQAYSqmJL7hzvJ7VyRRCFztLoeZQddwxy",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_224",
-   "sig": "2jDckd8Bd9vMjWtZMF2qDJVCyHsp5G2AQF1tx2mBbsgS58ub76SRvTRsy6eP9VsDUp9LxScuHKYm9aT3HdGwBpr6",
+   "sig": "2zYmLuksiZfmktC7ZNRKRf4ih4QeFWZLY5MUfJ7grVpdeGJs4U82q2SsD1XTCz8EEKJwnaRQ4jpKUZPSstigkNen",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_226",
    "sig": "5Zqn72peA1kCk18e8GmXdVFLofJyQvpSoQE9wobKc8rpTXm2eWWoahMq5BuoP54M9WtAo3w2ai7HZuLvZspipgSS",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_225",
-   "sig": "4ef32cApuJUkMt5sM9KBDg7DxGo9XnqqJSz3aZTr2GBiejoWfMGmSoLQ7G1EpcLRqX3agJuJTpxKacq6NdpBmNHG",
+   "sig": "38zckbudiAyDpwABh7KuN6vpr1KSJxEguhA7t6r5BGUFuiAmeVqx76w2UCY1xcAUqx9ZhCKe8V2tYNrNR2QFg22F",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_227",
    "sig": "pzHDzqWbwiCMSotyuVnieeLofxats3AATKEB99qqCz5ULBUq4CJpQYP1f5Tj186s2EByeRHeVbkuK9QEvfA1cY4",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_226",
-   "sig": "58QZSAYsMdzy6f6tHThaEZYLcGuhipgv9TcyfMwoyfkbxN3YiNUNqRgRa1jKxzMYvnWyghJH5yC33PhXT9ukBvkJ",
+   "sig": "3idCt69rLpn6WBbDNe49EqtejUkyG2f5LuQdCSMMjkCouNodSrscZSyW3aaHNij6gfP8AdqUmaChgyBWj8uLS3we",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_228",
    "sig": "4S73uQycN5byxByq6ixCNUydLbRJDVLs5fYifNXGis4rvg7NYCGWuZp4fQZNJ16HeoXSKcMqy3ybzYwEVAQapXSP",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_227",
-   "sig": "31nZKcjbcHKDnDRdw716YuhoY5JT9xSGNFL1vLiR62jRSLeL1YqjjSFxEwp3AAuyNd5Fnvt4TAqzSkePyZL32D6C",
+   "sig": "2Xw3XYTCQXjV7cXQdZyhr5yMVLX8sqKNmeb9p5bD39HJmGTE5qNRXptRnmhCkN6Ldhuh72ESUBSJfq28fL9SoCqW",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_229",
    "sig": "3v2fXRKGsHtdHB4CZVMiWQXfWB1F4FuaG5ub4mfYs1j8MpQ77iAC2o125sgR4XEpfNwF2CxuuaP2wHjLxiZD3JX5",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_228",
-   "sig": "5haZzdMNp62os2eDU2F57M8bfrMJZhuw7R6ncykKCSC11fgrizuBcZSsPisBPrQi57h55RYYErHKUGJkefVgB4mV",
+   "sig": "4p4Wut4UD5ftTXXDnYd6eiutVgCtfMMGdiYGZ8DRykaeNL1gpBbRo1qo6moyjMsFgX4AAJEA2wYS4sCNYVdU2J92",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_230",
    "sig": "5JP6uu3rQPpFisN7QvypBfMxpTGDg2Cz1jRmfN2FG2w7DykrWBK9wB9yNikuP7ybbj9XZQq9wLsepkYYmbNNonoh",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_229",
-   "sig": "612ceNPrTUNiPBc3i6165vq1k8U7H99hVV1yt7Fc4mRXFzDkveHdWnirBDygvojqJ3bBkZy3bTSPnipsCofQvqyV",
+   "sig": "3TLiUZ3xBkPVLjt7617vgtCY2YYie1pVsYtXsr2Gk5pFVfSFJEDx5PXMKvDBRXgKZa9vJvLeKeSP9bXbxhkdQb5S",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_231",
    "sig": "3ws5DKM7Xus6gH5CQAafg8fkyFVtXd3tG9QAU9TBXiaCjTvfK52ef7e3KhTY8VEXAaX2G1k1H7JjF8p7uyqzXuoC",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_230",
-   "sig": "3m2Cjuf6PDQZypEP6shHVqnnoForDKTVSRV8qQ2SKkaL68kynUKMDSSiwXYNXpfVuwkzbGDLLfGzyo49ZowQj6A6",
+   "sig": "4cnoAzSXgLLvLhZvKufoHuMn8jC2wzPaLPpRw2Wf6Lk7Poo2iJM7meoapJKX5XpStyuC1Mi1bKPQmso5L6whpDE7",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_232",
    "sig": "3DUgQKbM9o1bGxmhFdNkmNU4spYJ8TKQ41kReq2BhyPM8xHYkQJaF3pFueryTuTdEEYQoN196oqTH61jDRJVMeds",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_231",
-   "sig": "N8CerNpHGhwnzCXGYXZhexXi9Q6cbeQWAUAs7X5qEDEemvcfHDRMuHiUwjZ1WeqWJmUHcAHsB2zuE6b6MGYLCCx",
+   "sig": "3ELAZ7NwdAUvAMpfMdaYZCyv71FYNG8HVQPpZJnuwQ3pzPoDox46kvQja1rnRbwgNZx4Jp4uDS6pdAMmXSHHLLKC",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_233",
    "sig": "5ezF1yxrDm92R25cBTQqRR33k8hQsbR3vsnse7yFhNauBzYEThCQuMdZp8udosjx87RthAq7jXfWyhnBdUGCL2K4",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_232",
-   "sig": "5TMxteNDQrJL1GWVYP7NszSzeWWr496rdyFH4KmqrtQeSeptrCo1E42ZJGSKpDZ2rkt4XSRSNEoe15PbBq4xJ6dp",
+   "sig": "2Byk6Kvoy2Pybxqhh7qc7xJhGz2a5Ph5NDTttsZE5sJNN8LJvpkbkL8n6BWkEaerjbVYKqXrB7TUp7tgupuF9PGo",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_234",
    "sig": "4VA9PRLvjxokP7UQnP22cACxxynjN3YMejnRooBfwHHfj8HYffQUZMXY4XBET2sTk7padb9dCzLPCrPvYPDwC1Qs",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_233",
-   "sig": "MyN77dYCZF6zyax6cNnmg1SLFWzDisyG3nD39nnS8fSokE2e8YSxqNXV8j9SoHz4BgzXxpZXAW35h2DDX6YnPs2",
+   "sig": "4dL7BzRTRyDrnhu8Sry3vU4c8wXWto1nggtKY9y8bhfpksfqMidquZ8QWnSh2ZxpwHkQfwv5HhtXXLvvYx1fAUdK",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_235",
    "sig": "3mWcuUHiADuS4nNcAa4PTgE9V6Rjrr7VV8Pp6GAmYB9bBijJ6ruAdUX6TDcG2mdJ1xaokeAE8sbHrEsVsRLjpt5R",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_234",
-   "sig": "3gKQ1JtsU2X443CLVawEWUc7SZRGwaptYMNTsmeooqP9BjUPNrLg8uZZ8gpFFm4rQMVHzEUn4q222PYC9c3ZA9iy",
+   "sig": "4KQ2bjrk7vc6M5D1KxFnrddffF5Kd6vP4XjBBT13vXNXoFqkjJcC17C5Ca8LGG9FQDLm4nkati5wnQT9fzNNF8Ew",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_236",
    "sig": "2jYbwnVQig2trqu3cCnRdnzQhthdQZZQELXBKC26hgH5d9vBeCcAN4fErK4JExi5ATvHqHZsYTyuMyxY3Et99b75",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_235",
-   "sig": "4tEK82y84RUN1onaLxT57cbBemaJrP13AmSu3jpNjRtmerhb2V92CeV3tBaU3nEcYCEMMBZqS7HNFFNUSjZprMWG",
+   "sig": "B7CAcM5jB6k3a6HQy94JJ4gLnz5QmJYjHrSqB1tXvMeCjgSqGDB7KDh3Z9QiVemRZ5bFMzjRtp3g6Pwi3Kr7zHh",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_237",
    "sig": "uVHAiCUBRsYQjz2gyCkd6kL1mX6pk59HTxo9CoZvM5e4KREUvhFrCharMFSpLbpSRzfVxZWPbFDDJXAKC7A4JvL",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_236",
-   "sig": "5ETttRAgLap7U3PfjBmk41ypgMfSKbTefq6go32BpfsZxoFnRihAymhnddQC9yYBEtTtZkC6iZM9fBKB2tZxfWiC",
+   "sig": "4W2RcYBwmxFqWRZsi41dL4yuRuK91RYPGTck57Ft6AzrWu9KLLUD9uhx9cpSXAdgSyjLoPQCYD8hp3CXGhJAeGo9",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_238",
    "sig": "3VFTeoYhtByXbu99GWpicje1P6GRUd8peeZXWKZh19mLf2tWNf8dgqB5YSynxSgtAF7x3z4B27wTR3v1W2rzKvHz",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_237",
-   "sig": "2BmjVF1EWTaL5LyvqQbA1uLHZ1N4R9U3rPmsynSULXGSsSRAtqNcdYXfz8hm9yvsGyQozoivZyNchzHkBsvTowXq",
+   "sig": "3BegYu2gLWxejTuhpRxjBLbnmuV7HLR9SQnixEL73rgoWsNuFukpnBGkirdxyy4zSB2Mm1uiBt46dqTmhCBB7Cq7",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "reveal_239",
    "sig": "4MEjTZfG53NhxYiXuTfKzGK3s4mieXzYfcVwvfoPqyxwUz4Jwze6CZ3Lm22rh4tayCtahf3K9PPypE5XsKiJH8iM",
    "slot": 459648026,
-   "cu": 47514
+   "cu": 48501
   },
   {
    "step": "commit_238",
-   "sig": "5dTwjeeEzYK1k8KWJfnYecs1JNABCbJ2mftzjafYfYtFxch5iZxHwfdthbXudc6tZN9C9ZM99EaQwzFtdQsMBTGk",
+   "sig": "H5QDS5agzz6B7nikMe3F3eKx6TYcmcCY5USjbCJVphwrztacie4Y9UmJ6WLLVVPtvuPQX79zn5F6ssvJ9FeakQE",
    "slot": 459648026,
-   "cu": 30741
+   "cu": 31407
   },
   {
    "step": "commit_239",
-   "sig": "XongzPvHTfzZEb5TfxZD2N75J3BANMuYqn9FjcvHqviPz6vu3b1TbwK1qDnbWong6roC4gpwKgtkWRvWVAYfeyd",
+   "sig": "3B6q6KvgXGW2WRgz5CHTz4LAWPvLbdCMDA22V24ocTHMh5HPkFDv6DFdvgrx8jecMHE1AgrU8bmL7biW1cFZsNHf",
    "slot": 459648026,
-   "cu": 30787
+   "cu": 31453
   },
   {
    "step": "approve_3_verifier0",
-   "sig": "62h1DeRcMAeU8CBoiTCD9cc5odTSfX9JZgyM8RGHNThmKSbm3VcgwZXjHHwt527gD1Myc1xKpzauZuA1tjiaNszd",
+   "sig": "RMAubRxovb6f4mzQknvuLAvuLCGz4hh6rMyL1XhtKmY4hdUFxfHSXp9zds6hKc77SMWpYkGGmtUK88H9uWaw6D4",
    "slot": 459648026,
-   "cu": 34445
+   "cu": 34869
   },
   {
    "step": "approve_3_verifier1",
-   "sig": "2PNGRgw7HTrPeGuhoJ6GyU4e7bPKRVoX4k6aH6Xsv14414uZ7E7d4LHcfWvVdnUTnuhM4KMj7W6ALH2Z6xh5hij7",
+   "sig": "2mDqoazmukQcohD8nZVKgZNTu6UZH5RGqo1MNjJhYTgqa46un6Bt53eD9okbiKyC6a3WJEp2AUNr8F3U1X9P5ifd",
    "slot": 459648026,
-   "cu": 35562
+   "cu": 35794
   },
   {
    "step": "settle_3",
    "sig": "5nBwHtD5WRxNgmLDxeyBpCF7J6CX1rHtdBcHDVQFs6Gku3UTHLRXK45jdu4d1jNiSfC4guBkgeMQgRNTnvMH888e",
    "slot": 459648026,
-   "cu": 24244
+   "cu": 24675
   },
   {
    "step": "distribute_3",
    "sig": "9uf9gmDp2M9RKLpKXxmh2xuATssSnUBhbTxHvH1sku5yEKgGSNXS1fYE1duADij1eCQr3Jd7bKtDqYN9754KC31",
    "slot": 459648026,
-   "cu": 33052
+   "cu": 33480
   },
   {
    "step": "claim_investorA_0",
    "sig": "h9QMSCEZcws1HsEYoynJ4GEYGR6DUu9oM3njfMfLqccEBujGmNcVNz8n4MMEYdaLbquZU86nLmGUwBRv3gTrzVC",
    "slot": 459648026,
-   "cu": 17763
+   "cu": 18426
   },
   {
    "step": "claim_investorB_0",
    "sig": "XoZDaz1uvHXegodZqkED9RhQqAfERLxqp8KMxbt6cKWxEUN4sccrrqFQHMd6z5cHz2Cdgo6wZ7pfVAaCBWWSB8v",
    "slot": 459648026,
-   "cu": 17763
+   "cu": 18426
   },
   {
    "step": "claim_investorC_0",
    "sig": "5k6ZpASvETgvY4e73TY5AhkXH7XY8P4SQ3xqmX4kidjov2hZ4zhCr1do9NBZgmAfoE51uqpDi5maVe3nCrfujS1z",
    "slot": 459648026,
-   "cu": 17780
+   "cu": 18444
   },
   {
    "step": "release_bonds",
    "sig": "5iVHj4FR6Zs2T558LPpTESUpfrx1EQkCc42zzKDWtuB6aANm6BRoLTJwczQxbJ5GdULfngjuaxcHZveZVBmtmuxk",
    "slot": 459648026,
-   "cu": 31062
+   "cu": 31393
   }
  ],
  "tx_count": 525
