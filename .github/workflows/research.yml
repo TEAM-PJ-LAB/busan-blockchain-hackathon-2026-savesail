@@ -11,6 +11,9 @@ on:
       prior_run:
         description: run id whose raw artifacts are judged together with this run's (re-run of missing shards)
         default: ""
+      patch_branch:
+        description: grids=STORM only - branch holding the raw results whose storm scenario is re-run (storm_patch.py)
+        default: ""
 permissions:
   contents: write
   actions: read
@@ -42,6 +45,9 @@ jobs:
           nproc
           for g in ${{ inputs.grids }}; do
             if [ "$g" = CMP ]; then python3 compare.py run ${{ matrix.shard }} ${{ inputs.shards }} | tail -1
+            elif [ "$g" = STORM ]; then
+              git fetch -q --depth 1 origin "${{ inputs.patch_branch }}" && git checkout FETCH_HEAD -- results/raw
+              python3 storm_patch.py ${{ matrix.shard }} ${{ inputs.shards }} | tail -1
             else python3 run_grid.py "$g" ${{ matrix.shard }} ${{ inputs.shards }} | tail -1; fi
           done
       - uses: actions/upload-artifact@v5
