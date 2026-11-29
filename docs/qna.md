@@ -1,6 +1,6 @@
 # 예상 질문 답변집 (PRD S7)
 
-> 58문항(금융 19, 기술 22, 사업·부산 17). 답변은 45초 안에 말할 수 있는 길이로 썼다. 괄호 안은 근거: `README n` = README 14장 출처 번호, `econ` = `research/results/econ.json`, `judge` = `research/results/judgement.json`, `compare` = `research/results/compare.json`·`econ_compare.json`, `PRD` = `docs/PRD.md`. 실험 수치는 모의실험 결과이며 실제와 다를 수 있다. 법률·금융 전문가 검토 전이다.
+> 60문항(금융 19, 기술 24, 사업·부산 17). 답변은 45초 안에 말할 수 있는 길이로 썼다. 괄호 안은 근거: `README n` = README 14장 출처 번호, `econ` = `research/results/econ.json`, `judge` = `research/results/judgement.json`, `compare` = `research/results/compare.json`·`econ_compare.json`, `PRD` = `docs/PRD.md`. 실험 수치는 모의실험 결과이며 실제와 다를 수 있다. 법률·금융 전문가 검토 전이다.
 
 ## 금융 (19)
 
@@ -61,7 +61,7 @@ IFRS 16은 성과·사용량에 연동된 변동 리스료를 리스부채 최�
 **F19. 고정 리스나 직접 구매보다 지급자에게 정말 나은가요?**
 위험에서는 그렇고, 평균에서는 늘 그렇지는 않습니다. 같은 세일, 같은 투자자 수익률로 맞추면 지급자 손실 확률은 SaveSail 0%, 고정 리스 3.09%<!--n:econ_compare.json:prices.flat750.LEASE.loss:.2f-->, 직접 구매 0.46%<!--n:econ_compare.json:prices.flat750.OWN.loss:.2f-->입니다(연료가 750달러 유지). 연료가가 그대로면 지급자 NPV 평균은 리스 437만<!--n:econ_compare.json:prices.flat750.LEASE.npv_mean:.0f-->, SaveSail 359만<!--n:econ_compare.json:prices.flat750.SS.npv_mean:.0f--> 달러로 리스가 높습니다. 차이는 세일을 끄는 시간과 성능 위험을 투자자가 떠안는 값입니다. 연료가가 2년차부터 460달러면 SaveSail 222만<!--n:econ_compare.json:prices.drop460.SS.npv_mean:.0f-->, 리스 105만<!--n:econ_compare.json:prices.drop460.LEASE.npv_mean:.0f--> 달러로 뒤집힙니다. (README 10.4·10.5, compare)
 
-## 기술 (22)
+## 기술 (24)
 
 **T1. 왜 무작위 ON/OFF인가요?**
 설치 전후 비교는 날씨·선체 오염이 섞여 효과가 없는데도 가짜 효과가 나옵니다. 우리 격자에서 전후 비교 편향의 중앙값은 2.21%p<!--n:judgement.json:summary.ba_median_abs:.2f-->였고, 무작위 설계 편향은 그 1/5 이하라는 기준을 모든 조건에서 지켰습니다. 무작위 배정이면 외부 요인이 ON과 OFF에 고르게 나뉩니다. (judge M10)
@@ -97,7 +97,7 @@ IFRS 16은 성과·사용량에 연동된 변동 리스료를 리스부채 최�
 기준 모델은 독립 AIS 속력을 쓰므로 실제 속력 변화는 모델이 반영하고, 속력·흘수·바람·파고의 ON/OFF 균형 검정이 ±3% 변화를 잡습니다. 보고값만 조작하면 독립값과의 차이를 검정합니다. (PRD C11, C20, judge M8)
 
 **T12. 선장이 안전 때문에 세일을 접으면?**
-선장은 언제든 접을 수 있습니다(SOLAS V/34-1). 선박 풍속계 17.2 m/s와 독립 기상 13.9 m/s를 모두 넘었으면 접지 않은 것과 같게 정산하고, 기준 미달이면 지급자 거부와 같게 다룹니다. 안전 판단에 돈이 걸리지 않게 하려는 설계입니다. (PRD C17)
+선장은 언제든 접을 수 있습니다(SOLAS V/34-1). 접은 시간도 계획대로 ON 시간으로 추정에 남깁니다(임상시험의 ITT 원칙). 빠지는 시간이 없으니 결과를 보고 고를 수 없고, 접으면 실제 절감만 사라져 지급자가 덜 내는 몫이 잃는 연료보다 작습니다. 옛 규칙(기상 확인된 접기는 그룹을 빼고 정상 정산)은 공개 모델로 계산하며 고르는 지급자에게 ON 연료의 +0.48%<!--n:lit_check.json:by.foldg_g.gain:.2f--> 이득을 줘서 고쳤습니다. (PRD C17, `docs/evidence.md` 6장)
 
 **T13. 왜 솔라나인가요?**
 공개 명령 720개, 데이터 커밋 명령 480개처럼 작은 명령이 많고, 일정·서명·배분을 누구도 바꿀 수 없는 공개 기록으로 남겨야 합니다. 데모 1회가 트랜잭션 525건이고 명령마다 연산량은 6만 CU 안쪽이라 수수료가 거의 들지 않습니다. (PRD 7.4, CI K3)
@@ -128,6 +128,12 @@ FEET는 운항 중 ON/OFF 전환 가운데 조건이 맞는 구간을 골라 비
 
 **T22. 제조사 예측으로 정산하면 투자자 몫이 더 크지 않나요?**
 약속과 실제가 정확히 같으면 96.7%<!--n:compare.json:summary.MP.pay_mean:.1f*100-->로 큽니다. 하지만 예측은 세일이 고장 나도 그대로 지급하고, 실제 성능이 약속에서 벗어나는 만큼(척별 성능 불확실성) 40.2%<!--n:compare.json:summary.MPr.overpay:.1f*100-->의 경우 참값보다 많이 지급합니다. SaveSail 몫 89.6%<!--n:compare.json:summary.SS.pay_mean:.1f*100-->는 과다 지급을 2.5%로 묶은 대가입니다. (README 10.2·10.5)
+
+**T23. 측정 방법의 근거가 되는 논문이 있나요?**
+설계 선택마다 붙였습니다. 무작위 ON/OFF 교대는 스위치백 실험 연구(Bojinov 외 2023, Hu·Wager 2022), 층화와 위약 보정은 무작위화 추론(Imbens·Rubin 2015), 교차 적합은 Chernozhukov 외 2018, 독립 기상은 ERA5(Hersbach 외 2020)입니다. 문헌이 경고한 위험(전환 잔류, 해류·풍속 재분석 오차, 처치 뒤 변수 보정과 선택)을 넣어 46개 조건 × 2,000회를 다시 돌렸고, 안전 예외 규칙 하나를 고쳤습니다. (`docs/evidence.md`, README 5.5절)
+
+**T24. 세일을 켜면 배가 빨라지는데, 속력으로 보정하면 되지 않나요?**
+속력은 세일 때문에 바뀌는 변수라 그걸로 보정하면 추정이 흔들립니다(Rosenbaum 1984). 게다가 독립 속력에는 측정 오차가 있어 모델의 속력 효과가 작게 잡히므로, 세일 효과의 일부가 속력으로 가면 절감이 언제나 작게 나옵니다(효과의 10%가 속력으로 가면 −0.10%p<!--n:lit_check.json:by.kappa0_1.bias:.2f-->). 그래서 계획 속력 유지를 운항 규칙으로 두고 균형 검정으로 확인합니다. (PRD C11, `docs/evidence.md` 5.1절)
 
 ## 사업·부산 (17)
 

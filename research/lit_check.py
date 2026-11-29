@@ -86,6 +86,14 @@ CONDS = [
 
 
 GPP = 30  # groups per settlement period (PRD C10)
+# what each condition is for: current rule (must pass), the danger before its remedy, the v0.9.5 rule or a rejected
+# alternative (shown for comparison), or a breach of the operating rule (must be small or detected, like M8-1)
+ROLE = {**{k: "before_remedy" for k in ("tau20", "tau30")},
+        **{k: "v095_rule" for k in ("storm_g", "storm_g_hib10", "storm_g_hib20", "fold5_g", "fold5o_g", "foldg_g")},
+        **{k: "rejected" for k in ("storm_b", "storm_b11")},
+        **{k: "rule_breach" for k in ("kappa0.05", "kappa0.1", "kappa0.25", "kappa0.5", "kappa1")}}
+ROLE_KO = dict(current="현재 규칙", before_remedy="대책 전 위험", v095_rule="v0.9.5 규칙(비교)", rejected="기각안",
+               rule_breach="운항 규칙 위반")
 
 
 def unconfirmed(st):
@@ -134,7 +142,8 @@ def summarize(k, a):
     r, t, lb, det, spd, nfold, nbad, gbad, gain, ffuel, fgrp, dr, ct = a.T
     n = len(r)
     s0 = cfg.get("s", m.BASE["s"]) == 0
-    row = dict(name=name, label=label, cfg=cfg, sc=sc, n=n, det=round(float(det.mean()), 5),
+    role = ROLE.get(name, "current")
+    row = dict(name=name, label=label, role=role, cfg=cfg, sc=sc, n=n, det=round(float(det.mean()), 5),
                speed_flag=round(float(spd.mean()), 5), fail_det=bool(too_high(int(det.sum()), n, 0.01)))
     if s0:
         x = int((lb > 0).sum())
@@ -145,11 +154,15 @@ def summarize(k, a):
         row.update(bias=round(float(err.mean()), 4), p95=round(float(np.percentile(np.abs(err), 95)), 4),
                    cover=round(x / n, 5), pay=round(float((np.maximum(lb, 0) / t).mean()), 4),
                    fail=bool(abs(err.mean()) > 0.10 or too_low(x, n, 0.975)) or row["fail_det"])
+    if role == "rule_breach":  # like M8-1/M8-4: the breach either moves the estimate little or is detected
+        row["fail"] = bool(abs(row["bias"]) > 0.10 and too_low(int(det.sum()), n, 0.99))
     if sc.get("carry_diag"):  # C19 carryover check: OFF blocks' first measured hour vs the rest, flag at t < -3
         row.update(carry_t=round(float(ct.mean()), 3), carry_flag=round(float((ct < -3).mean()), 5))
     if sc.get("storm"):
-        row.update(folds=int(nfold.sum()), unconfirmed=round(float(nbad.sum() / max(nfold.sum(), 1)), 5),
-                   period_hit=round(float(gbad.mean()), 5))
+        c = dict(m.BASE, **cfg)
+        on_blocks = n * (c["camp_h"] // (c["L"] * c["G"])) * (c["G"] - 1)
+        row.update(folds=int(nfold.sum()), fold_share=round(float(nfold.sum() / on_blocks), 5),
+                   unconfirmed=round(float(nbad.sum() / max(nfold.sum(), 1)), 5), period_hit=round(float(gbad.mean()), 5))
     if sc.get("att_fold"):
         row.update(gain=round(float(gain.mean()) * 100, 4), gain_pos=round(float((gain > 0).mean()), 5),
                    gain_p95=round(float(np.percentile(gain, 95)) * 100, 4), fold_fuel=round(float(ffuel.mean()) * 100, 4),
@@ -163,10 +176,12 @@ def write_md(res):
     L = ["# 문헌 기반 견고성 점검 (`lit_check.py`)", "",
          f"정직한 캠페인 {res['reps']:,}회씩. 판정: 편향 ≤ 0.10%p, 하한 ≤ 참값 비율 ≥ 97.5%, 효과 0에서 지급 ≤ 2.5%, "
          "정직한 운항의 조작 경보 ≤ 1% (이항 검정 α = 0.1%). 근거 문헌은 `docs/evidence.md`.", "",
-         "| 조건 | 편향 %p | 하한 ≤ 참값 | 투자자 몫 | 효과 0 지급 | 경보 | 속력 경보 | 판정 |", "|---|---|---|---|---|---|---|---|"]
+         "구분: 현재 규칙은 모두 합격해야 한다. 대책 전 위험·v0.9.5 규칙·기각안은 비교용으로, 불합격이 곧 고친 이유다. "
+         "운항 규칙 위반은 편향 ≤ 0.10%p이거나 경보 ≥ 99%면 합격(M8-1·M8-4와 같은 기준).", "",
+         "| 조건 | 구분 | 편향 %p | 하한 ≤ 참값 | 투자자 몫 | 효과 0 지급 | 경보 | 속력 경보 | 판정 |", "|---|---|---|---|---|---|---|---|---|"]
     for w in res["rows"]:
         f = lambda key, fmt: (fmt.format(w[key]) if key in w else "–")
-        L.append(f"| {w['label']} | {f('bias', '{:+.3f}')} | {f('cover', '{:.2%}')} | {f('pay', '{:.1%}')} | "
+        L.append(f"| {w['label']} | {ROLE_KO[w['role']]} | {f('bias', '{:+.3f}')} | {f('cover', '{:.2%}')} | {f('pay', '{:.1%}')} | "
                  f"{f('false_pay', '{:.2%}')} | {w['det']:.2%} | {w['speed_flag']:.2%} | {'불합격' if w['fail'] else '합격'} |")
     cd = [w for w in res["rows"] if "carry_t" in w]
     if cd:
@@ -203,7 +218,9 @@ def main():
             a = np.array(pool.map(one, [(k, j) for j in range(reps)], chunksize=50))
             rows.append(summarize(k, a))
             print(json.dumps({x: rows[-1][x] for x in rows[-1] if x not in ("cfg", "sc")}, ensure_ascii=False), flush=True)
-    res = dict(reps=reps, rows=rows, fails=[w["name"] for w in rows if w["fail"]])
+    res = dict(reps=reps, rows=rows, fails=[w["name"] for w in rows if w["fail"] and w["role"] in ("current", "rule_breach")],
+               shown_failing=[w["name"] for w in rows if w["fail"] and w["role"] not in ("current", "rule_breach")],
+               by={w["name"].replace(".", "_"): w for w in rows})  # keyed access for docs markers (check_numbers.py)
     json.dump(res, open(os.path.join(RESULTS, "lit_check.json"), "w"), indent=1, ensure_ascii=False)
     write_md(res)
 

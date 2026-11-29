@@ -1,0 +1,1921 @@
+{
+ "reps": 2000,
+ "rows": [
+  {
+   "name": "base",
+   "label": "기준",
+   "role": "current",
+   "cfg": {},
+   "sc": {},
+   "n": 2000,
+   "det": 0.008,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": -0.0071,
+   "p95": 0.3756,
+   "cover": 0.982,
+   "pay": 0.9362,
+   "fail": false
+  },
+  {
+   "name": "base_s0",
+   "label": "기준, 효과 0",
+   "role": "current",
+   "cfg": {
+    "s": 0.0
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.0055,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "false_pay": 0.018,
+   "fail": false
+  },
+  {
+   "name": "tau0d",
+   "label": "전환 지연 없음(점검 경보율)",
+   "role": "current",
+   "cfg": {},
+   "sc": {
+    "carry_diag": true
+   },
+   "n": 2000,
+   "det": 0.008,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "bias": -0.0023,
+   "p95": 0.3983,
+   "cover": 0.9725,
+   "pay": 0.937,
+   "fail": false,
+   "carry_t": -0.036,
+   "carry_flag": 0.001
+  },
+  {
+   "name": "tau2",
+   "label": "전환 지연 2분",
+   "role": "current",
+   "cfg": {},
+   "sc": {
+    "carry_tau": 2,
+    "carry_diag": true
+   },
+   "n": 2000,
+   "det": 0.007,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "bias": -0.0043,
+   "p95": 0.39,
+   "cover": 0.9755,
+   "pay": 0.9368,
+   "fail": false,
+   "carry_t": -0.046,
+   "carry_flag": 0.003
+  },
+  {
+   "name": "tau5",
+   "label": "전환 지연 5분",
+   "role": "current",
+   "cfg": {},
+   "sc": {
+    "carry_tau": 5,
+    "carry_diag": true
+   },
+   "n": 2000,
+   "det": 0.0075,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": -0.0139,
+   "p95": 0.3947,
+   "cover": 0.9785,
+   "pay": 0.9353,
+   "fail": false,
+   "carry_t": -0.193,
+   "carry_flag": 0.0015
+  },
+  {
+   "name": "tau10",
+   "label": "전환 지연 10분",
+   "role": "current",
+   "cfg": {},
+   "sc": {
+    "carry_tau": 10,
+    "carry_diag": true
+   },
+   "n": 2000,
+   "det": 0.0045,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": -0.0813,
+   "p95": 0.4393,
+   "cover": 0.9895,
+   "pay": 0.9242,
+   "fail": false,
+   "carry_t": -1.74,
+   "carry_flag": 0.0935
+  },
+  {
+   "name": "tau20",
+   "label": "전환 지연 20분",
+   "role": "before_remedy",
+   "cfg": {},
+   "sc": {
+    "carry_tau": 20,
+    "carry_diag": true
+   },
+   "n": 2000,
+   "det": 0.0095,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "bias": -0.3214,
+   "p95": 0.6396,
+   "cover": 1.0,
+   "pay": 0.8837,
+   "fail": true,
+   "carry_t": -6.041,
+   "carry_flag": 0.9975
+  },
+  {
+   "name": "tau30",
+   "label": "전환 지연 30분",
+   "role": "before_remedy",
+   "cfg": {},
+   "sc": {
+    "carry_tau": 30,
+    "carry_diag": true
+   },
+   "n": 2000,
+   "det": 0.0065,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": -0.6181,
+   "p95": 0.9592,
+   "cover": 1.0,
+   "pay": 0.8324,
+   "fail": true,
+   "carry_t": -8.408,
+   "carry_flag": 1.0
+  },
+  {
+   "name": "tau10_x30",
+   "label": "지연 10분 + 30분 제외",
+   "role": "current",
+   "cfg": {
+    "trans": 0.5
+   },
+   "sc": {
+    "carry_tau": 10,
+    "carry_diag": true
+   },
+   "n": 2000,
+   "det": 0.0055,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "bias": -0.0272,
+   "p95": 0.4063,
+   "cover": 0.9835,
+   "pay": 0.9324,
+   "fail": false,
+   "carry_t": -0.541,
+   "carry_flag": 0.007
+  },
+  {
+   "name": "tau20_x60",
+   "label": "지연 20분 + 60분 제외",
+   "role": "current",
+   "cfg": {
+    "trans": 1.0
+   },
+   "sc": {
+    "carry_tau": 20,
+    "carry_diag": true
+   },
+   "n": 2000,
+   "det": 0.0075,
+   "speed_flag": 0.001,
+   "fail_det": false,
+   "bias": -0.048,
+   "p95": 0.4171,
+   "cover": 0.9875,
+   "pay": 0.9259,
+   "fail": false,
+   "carry_t": -0.549,
+   "carry_flag": 0.004
+  },
+  {
+   "name": "tau30_L6x90",
+   "label": "지연 30분 + 6시간 블록·90분 제외",
+   "role": "current",
+   "cfg": {
+    "trans": 1.5,
+    "L": 6
+   },
+   "sc": {
+    "carry_tau": 30,
+    "carry_diag": true
+   },
+   "n": 2000,
+   "det": 0.0145,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "bias": -0.0354,
+   "p95": 0.6554,
+   "cover": 0.982,
+   "pay": 0.8872,
+   "fail": false,
+   "carry_t": -0.735,
+   "carry_flag": 0.0115
+  },
+  {
+   "name": "x60",
+   "label": "지연 없음 + 60분 제외(비용)",
+   "role": "current",
+   "cfg": {
+    "trans": 1.0
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.0065,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": -0.004,
+   "p95": 0.4052,
+   "cover": 0.9785,
+   "pay": 0.9327,
+   "fail": false
+  },
+  {
+   "name": "x60_s0",
+   "label": "지연 없음 + 60분 제외, 효과 0",
+   "role": "current",
+   "cfg": {
+    "trans": 1.0,
+    "s": 0.0
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.0075,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "false_pay": 0.027,
+   "fail": false
+  },
+  {
+   "name": "L6x90",
+   "label": "지연 없음 + 6시간 블록·90분 제외(비용)",
+   "role": "current",
+   "cfg": {
+    "trans": 1.5,
+    "L": 6
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.0135,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": 0.0037,
+   "p95": 0.6554,
+   "cover": 0.9745,
+   "pay": 0.8927,
+   "fail": false
+  },
+  {
+   "name": "L6x90_s0",
+   "label": "지연 없음 + 6시간 블록·90분 제외, 효과 0",
+   "role": "current",
+   "cfg": {
+    "trans": 1.5,
+    "L": 6,
+    "s": 0.0
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.0115,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "false_pay": 0.026,
+   "fail": false
+  },
+  {
+   "name": "kappa0.05",
+   "label": "속력 반응 5%",
+   "role": "rule_breach",
+   "cfg": {},
+   "sc": {
+    "speed_resp": 0.05
+   },
+   "n": 2000,
+   "det": 0.065,
+   "speed_flag": 0.0595,
+   "fail_det": true,
+   "bias": -0.0421,
+   "p95": 0.3995,
+   "cover": 0.9865,
+   "pay": 0.9306,
+   "fail": false
+  },
+  {
+   "name": "kappa0.1",
+   "label": "속력 반응 10%",
+   "role": "rule_breach",
+   "cfg": {},
+   "sc": {
+    "speed_resp": 0.1
+   },
+   "n": 2000,
+   "det": 0.6,
+   "speed_flag": 0.598,
+   "fail_det": true,
+   "bias": -0.0989,
+   "p95": 0.4511,
+   "cover": 0.9935,
+   "pay": 0.9227,
+   "fail": false
+  },
+  {
+   "name": "kappa0.25",
+   "label": "속력 반응 25%",
+   "role": "rule_breach",
+   "cfg": {},
+   "sc": {
+    "speed_resp": 0.25
+   },
+   "n": 2000,
+   "det": 1.0,
+   "speed_flag": 1.0,
+   "fail_det": true,
+   "bias": -0.2215,
+   "p95": 0.6646,
+   "cover": 0.9905,
+   "pay": 0.9049,
+   "fail": false
+  },
+  {
+   "name": "kappa0.5",
+   "label": "속력 반응 50%",
+   "role": "rule_breach",
+   "cfg": {},
+   "sc": {
+    "speed_resp": 0.5
+   },
+   "n": 2000,
+   "det": 1.0,
+   "speed_flag": 1.0,
+   "fail_det": true,
+   "bias": -0.4385,
+   "p95": 1.1363,
+   "cover": 0.975,
+   "pay": 0.8756,
+   "fail": false
+  },
+  {
+   "name": "kappa1",
+   "label": "속력 반응 100%(출력 일정)",
+   "role": "rule_breach",
+   "cfg": {},
+   "sc": {
+    "speed_resp": 1.0
+   },
+   "n": 2000,
+   "det": 1.0,
+   "speed_flag": 1.0,
+   "fail_det": true,
+   "bias": -1.0772,
+   "p95": 2.6486,
+   "cover": 0.9485,
+   "pay": 0.7961,
+   "fail": false
+  },
+  {
+   "name": "vsd0.31",
+   "label": "독립 속력 오차 0.31 kn",
+   "role": "current",
+   "cfg": {
+    "ind_v_sd": 0.31
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.006,
+   "speed_flag": 0.001,
+   "fail_det": false,
+   "bias": 0.0037,
+   "p95": 0.416,
+   "cover": 0.971,
+   "pay": 0.9352,
+   "fail": false
+  },
+  {
+   "name": "vsd0.31_s0",
+   "label": "독립 속력 오차 0.31 kn, 효과 0",
+   "role": "current",
+   "cfg": {
+    "ind_v_sd": 0.31,
+    "s": 0.0
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.005,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "false_pay": 0.0295,
+   "fail": false
+  },
+  {
+   "name": "vsd0.4",
+   "label": "독립 속력 오차 0.4 kn",
+   "role": "current",
+   "cfg": {
+    "ind_v_sd": 0.4
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.0095,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": -0.0038,
+   "p95": 0.4219,
+   "cover": 0.9765,
+   "pay": 0.9317,
+   "fail": false
+  },
+  {
+   "name": "vsd0.4_s0",
+   "label": "독립 속력 오차 0.4 kn, 효과 0",
+   "role": "current",
+   "cfg": {
+    "ind_v_sd": 0.4,
+    "s": 0.0
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.009,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "false_pay": 0.027,
+   "fail": false
+  },
+  {
+   "name": "usd2",
+   "label": "재분석 풍속 오차 2.0 m/s",
+   "role": "current",
+   "cfg": {
+    "ind_u_sd": 2.0
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.01,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "bias": -0.0035,
+   "p95": 0.4203,
+   "cover": 0.9705,
+   "pay": 0.9356,
+   "fail": false
+  },
+  {
+   "name": "usd2_s0",
+   "label": "재분석 풍속 오차 2.0 m/s, 효과 0",
+   "role": "current",
+   "cfg": {
+    "ind_u_sd": 2.0,
+    "s": 0.0
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.005,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "false_pay": 0.0235,
+   "fail": false
+  },
+  {
+   "name": "storm_g",
+   "label": "강풍 접기, v0.9.5 규칙(확인된 그룹 제외)",
+   "role": "v095_rule",
+   "cfg": {
+    "storm_rule": "group"
+   },
+   "sc": {
+    "storm": true
+   },
+   "n": 2000,
+   "det": 0.0065,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": 0.0104,
+   "p95": 0.3784,
+   "cover": 0.9695,
+   "pay": 0.9324,
+   "fail": false,
+   "folds": 84054,
+   "fold_share": 0.04378,
+   "unconfirmed": 0.00608,
+   "period_hit": 0.02731
+  },
+  {
+   "name": "storm_g_hib10",
+   "label": "v0.9.5 규칙 + 재분석 강풍 10% 과소",
+   "role": "v095_rule",
+   "cfg": {
+    "storm_rule": "group",
+    "ind_u_hibias": 0.1
+   },
+   "sc": {
+    "storm": true
+   },
+   "n": 2000,
+   "det": 0.0075,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": 0.0086,
+   "p95": 0.391,
+   "cover": 0.971,
+   "pay": 0.9315,
+   "fail": false,
+   "folds": 85816,
+   "fold_share": 0.0447,
+   "unconfirmed": 0.01733,
+   "period_hit": 0.07269
+  },
+  {
+   "name": "storm_g_hib20",
+   "label": "v0.9.5 규칙 + 재분석 강풍 20% 과소",
+   "role": "v095_rule",
+   "cfg": {
+    "storm_rule": "group",
+    "ind_u_hibias": 0.2
+   },
+   "sc": {
+    "storm": true
+   },
+   "n": 2000,
+   "det": 0.0075,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "bias": 0.0099,
+   "p95": 0.382,
+   "cover": 0.9755,
+   "pay": 0.9313,
+   "fail": false,
+   "folds": 85678,
+   "fold_share": 0.04462,
+   "unconfirmed": 0.04596,
+   "period_hit": 0.16275
+  },
+  {
+   "name": "storm_b",
+   "label": "기각안: 재분석 13.9 m/s 블록 제외",
+   "role": "rejected",
+   "cfg": {
+    "storm_rule": "block"
+   },
+   "sc": {
+    "storm": true
+   },
+   "n": 2000,
+   "det": 0.0105,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "bias": -0.263,
+   "p95": 0.686,
+   "cover": 0.995,
+   "pay": 0.8623,
+   "fail": true,
+   "folds": 86524,
+   "fold_share": 0.04506,
+   "unconfirmed": 0.00446,
+   "period_hit": 0.021
+  },
+  {
+   "name": "storm_b11",
+   "label": "기각안: 재분석 11.0 m/s 블록 제외",
+   "role": "rejected",
+   "cfg": {
+    "storm_rule": "block",
+    "storm_ref_ms": 11.0
+   },
+   "sc": {
+    "storm": true
+   },
+   "n": 2000,
+   "det": 0.0095,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "bias": -0.3153,
+   "p95": 0.7835,
+   "cover": 0.997,
+   "pay": 0.7768,
+   "fail": true,
+   "folds": 86002,
+   "fold_share": 0.04479,
+   "unconfirmed": 0.0,
+   "period_hit": 0.0
+  },
+  {
+   "name": "storm",
+   "label": "강풍 접기, v0.9.6 ITT(접은 시간도 추정에 남김)",
+   "role": "current",
+   "cfg": {},
+   "sc": {
+    "storm": true
+   },
+   "n": 2000,
+   "det": 0.007,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": -0.0027,
+   "p95": 0.3851,
+   "cover": 0.9775,
+   "pay": 0.9295,
+   "fail": false,
+   "folds": 84671,
+   "fold_share": 0.0441,
+   "unconfirmed": 0.0,
+   "period_hit": 0.0
+  },
+  {
+   "name": "storm_s0",
+   "label": "v0.9.6 ITT, 효과 0",
+   "role": "current",
+   "cfg": {
+    "s": 0.0
+   },
+   "sc": {
+    "storm": true
+   },
+   "n": 2000,
+   "det": 0.005,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "false_pay": 0.0325,
+   "fail": false,
+   "folds": 87261,
+   "fold_share": 0.04545,
+   "unconfirmed": 0.0,
+   "period_hit": 0.0
+  },
+  {
+   "name": "storm_newbuild",
+   "label": "v0.9.6 ITT, 신조선 모드",
+   "role": "current",
+   "cfg": {
+    "newbuild": true
+   },
+   "sc": {
+    "storm": true
+   },
+   "n": 2000,
+   "det": 0.0075,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "bias": -0.0085,
+   "p95": 0.4053,
+   "cover": 0.9775,
+   "pay": 0.9242,
+   "fail": false,
+   "folds": 86902,
+   "fold_share": 0.04526,
+   "unconfirmed": 0.0,
+   "period_hit": 0.0
+  },
+  {
+   "name": "fold5_g",
+   "label": "v0.9.5 규칙, 골라 접기 5%(예보)",
+   "role": "v095_rule",
+   "cfg": {
+    "storm_rule": "group"
+   },
+   "sc": {
+    "storm": true,
+    "att_fold": 0.05
+   },
+   "n": 2000,
+   "det": 0.005,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "bias": 0.0017,
+   "p95": 0.3941,
+   "fail": false,
+   "folds": 85694,
+   "fold_share": 0.04463,
+   "unconfirmed": 0.00593,
+   "period_hit": 0.02831,
+   "gain": -0.155,
+   "gain_pos": 0.0275,
+   "gain_p95": -0.0198,
+   "fold_fuel": 0.4016,
+   "fold_groups": 0.05,
+   "dr": -0.3269
+  },
+  {
+   "name": "fold5o_g",
+   "label": "v0.9.5 규칙, 골라 접기 5%(OFF 잔차)",
+   "role": "v095_rule",
+   "cfg": {
+    "storm_rule": "group"
+   },
+   "sc": {
+    "storm": true,
+    "att_fold": 0.05,
+    "fold_oracle": true
+   },
+   "n": 2000,
+   "det": 0.0115,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "bias": -0.0855,
+   "p95": 0.4158,
+   "fail": false,
+   "folds": 84916,
+   "fold_share": 0.04423,
+   "unconfirmed": 0.00553,
+   "period_hit": 0.02525,
+   "gain": -0.1234,
+   "gain_pos": 0.067,
+   "gain_p95": 0.0158,
+   "fold_fuel": 0.3207,
+   "fold_groups": 0.05,
+   "dr": -0.2715
+  },
+  {
+   "name": "foldg_g",
+   "label": "v0.9.5 규칙, 이득 나는 그룹 모두 접기",
+   "role": "v095_rule",
+   "cfg": {
+    "storm_rule": "group"
+   },
+   "sc": {
+    "storm": true,
+    "att_fold": 1.0,
+    "fold_oracle": "greedy"
+   },
+   "n": 2000,
+   "det": 0.009,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": -0.1983,
+   "p95": 0.5574,
+   "fail": true,
+   "folds": 86076,
+   "fold_share": 0.04483,
+   "unconfirmed": 0.00543,
+   "period_hit": 0.02587,
+   "gain": 0.4831,
+   "gain_pos": 0.9985,
+   "gain_p95": 0.756,
+   "fold_fuel": 0.4923,
+   "fold_groups": 0.14909,
+   "dr": -1.2438
+  },
+  {
+   "name": "fold2_itt",
+   "label": "v0.9.6 ITT, 효과 큰 ON 블록 2% 접기",
+   "role": "current",
+   "cfg": {},
+   "sc": {
+    "storm": true,
+    "att_fold": 0.02
+   },
+   "n": 2000,
+   "det": 0.0075,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": -0.0021,
+   "p95": 0.3968,
+   "fail": false,
+   "folds": 86175,
+   "fold_share": 0.04488,
+   "unconfirmed": 0.0,
+   "period_hit": 0.0,
+   "gain": -0.1046,
+   "gain_pos": 0.0,
+   "gain_p95": -0.0793,
+   "fold_fuel": 0.4186,
+   "fold_groups": 0.06556,
+   "dr": -0.4183
+  },
+  {
+   "name": "fold5_itt",
+   "label": "v0.9.6 ITT, 효과 큰 ON 블록 5% 접기",
+   "role": "current",
+   "cfg": {},
+   "sc": {
+    "storm": true,
+    "att_fold": 0.05
+   },
+   "n": 2000,
+   "det": 0.0045,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": 0.0076,
+   "p95": 0.3978,
+   "fail": false,
+   "folds": 86234,
+   "fold_share": 0.04491,
+   "unconfirmed": 0.0,
+   "period_hit": 0.0,
+   "gain": -0.2432,
+   "gain_pos": 0.0,
+   "gain_p95": -0.1914,
+   "fold_fuel": 0.9903,
+   "fold_groups": 0.13869,
+   "dr": -0.9895
+  },
+  {
+   "name": "fold10_itt",
+   "label": "v0.9.6 ITT, 효과 큰 ON 블록 10% 접기",
+   "role": "current",
+   "cfg": {},
+   "sc": {
+    "storm": true,
+    "att_fold": 0.1
+   },
+   "n": 2000,
+   "det": 0.0065,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "bias": 0.0021,
+   "p95": 0.3999,
+   "fail": false,
+   "folds": 86503,
+   "fold_share": 0.04505,
+   "unconfirmed": 0.0,
+   "period_hit": 0.0,
+   "gain": -0.4306,
+   "gain_pos": 0.0,
+   "gain_p95": -0.3553,
+   "fold_fuel": 1.8019,
+   "fold_groups": 0.23361,
+   "dr": -1.8009
+  },
+  {
+   "name": "sdq1",
+   "label": "토크미터 잡음 1%",
+   "role": "current",
+   "cfg": {
+    "sd_q": 0.01
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.0085,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": -0.0197,
+   "p95": 0.3997,
+   "cover": 0.9825,
+   "pay": 0.9337,
+   "fail": false
+  },
+  {
+   "name": "sdq1_s0",
+   "label": "토크미터 잡음 1%, 효과 0",
+   "role": "current",
+   "cfg": {
+    "sd_q": 0.01,
+    "s": 0.0
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.004,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "false_pay": 0.0255,
+   "fail": false
+  },
+  {
+   "name": "sdm5",
+   "label": "유량계 잡음 5%",
+   "role": "current",
+   "cfg": {
+    "sd_m": 0.05
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.008,
+   "speed_flag": 0.001,
+   "fail_det": false,
+   "bias": -0.0093,
+   "p95": 0.3907,
+   "cover": 0.979,
+   "pay": 0.9361,
+   "fail": false
+  },
+  {
+   "name": "sdm5_s0",
+   "label": "유량계 잡음 5%, 효과 0",
+   "role": "current",
+   "cfg": {
+    "sd_m": 0.05,
+    "s": 0.0
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.01,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "false_pay": 0.0295,
+   "fail": false
+  },
+  {
+   "name": "foul10",
+   "label": "오염 연 10%",
+   "role": "current",
+   "cfg": {
+    "foul": 0.1
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.007,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "bias": 0.0009,
+   "p95": 0.4191,
+   "cover": 0.968,
+   "pay": 0.9367,
+   "fail": false
+  },
+  {
+   "name": "foul10_dock",
+   "label": "오염 연 10% + 설치 때 선체 청소",
+   "role": "current",
+   "cfg": {
+    "foul": 0.1,
+    "drydock": true
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.0045,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": -0.0031,
+   "p95": 0.4052,
+   "cover": 0.979,
+   "pay": 0.9319,
+   "fail": false
+  }
+ ],
+ "fails": [],
+ "shown_failing": [
+  "tau20",
+  "tau30",
+  "storm_b",
+  "storm_b11",
+  "foldg_g"
+ ],
+ "by": {
+  "base": {
+   "name": "base",
+   "label": "기준",
+   "role": "current",
+   "cfg": {},
+   "sc": {},
+   "n": 2000,
+   "det": 0.008,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": -0.0071,
+   "p95": 0.3756,
+   "cover": 0.982,
+   "pay": 0.9362,
+   "fail": false
+  },
+  "base_s0": {
+   "name": "base_s0",
+   "label": "기준, 효과 0",
+   "role": "current",
+   "cfg": {
+    "s": 0.0
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.0055,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "false_pay": 0.018,
+   "fail": false
+  },
+  "tau0d": {
+   "name": "tau0d",
+   "label": "전환 지연 없음(점검 경보율)",
+   "role": "current",
+   "cfg": {},
+   "sc": {
+    "carry_diag": true
+   },
+   "n": 2000,
+   "det": 0.008,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "bias": -0.0023,
+   "p95": 0.3983,
+   "cover": 0.9725,
+   "pay": 0.937,
+   "fail": false,
+   "carry_t": -0.036,
+   "carry_flag": 0.001
+  },
+  "tau2": {
+   "name": "tau2",
+   "label": "전환 지연 2분",
+   "role": "current",
+   "cfg": {},
+   "sc": {
+    "carry_tau": 2,
+    "carry_diag": true
+   },
+   "n": 2000,
+   "det": 0.007,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "bias": -0.0043,
+   "p95": 0.39,
+   "cover": 0.9755,
+   "pay": 0.9368,
+   "fail": false,
+   "carry_t": -0.046,
+   "carry_flag": 0.003
+  },
+  "tau5": {
+   "name": "tau5",
+   "label": "전환 지연 5분",
+   "role": "current",
+   "cfg": {},
+   "sc": {
+    "carry_tau": 5,
+    "carry_diag": true
+   },
+   "n": 2000,
+   "det": 0.0075,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": -0.0139,
+   "p95": 0.3947,
+   "cover": 0.9785,
+   "pay": 0.9353,
+   "fail": false,
+   "carry_t": -0.193,
+   "carry_flag": 0.0015
+  },
+  "tau10": {
+   "name": "tau10",
+   "label": "전환 지연 10분",
+   "role": "current",
+   "cfg": {},
+   "sc": {
+    "carry_tau": 10,
+    "carry_diag": true
+   },
+   "n": 2000,
+   "det": 0.0045,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": -0.0813,
+   "p95": 0.4393,
+   "cover": 0.9895,
+   "pay": 0.9242,
+   "fail": false,
+   "carry_t": -1.74,
+   "carry_flag": 0.0935
+  },
+  "tau20": {
+   "name": "tau20",
+   "label": "전환 지연 20분",
+   "role": "before_remedy",
+   "cfg": {},
+   "sc": {
+    "carry_tau": 20,
+    "carry_diag": true
+   },
+   "n": 2000,
+   "det": 0.0095,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "bias": -0.3214,
+   "p95": 0.6396,
+   "cover": 1.0,
+   "pay": 0.8837,
+   "fail": true,
+   "carry_t": -6.041,
+   "carry_flag": 0.9975
+  },
+  "tau30": {
+   "name": "tau30",
+   "label": "전환 지연 30분",
+   "role": "before_remedy",
+   "cfg": {},
+   "sc": {
+    "carry_tau": 30,
+    "carry_diag": true
+   },
+   "n": 2000,
+   "det": 0.0065,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": -0.6181,
+   "p95": 0.9592,
+   "cover": 1.0,
+   "pay": 0.8324,
+   "fail": true,
+   "carry_t": -8.408,
+   "carry_flag": 1.0
+  },
+  "tau10_x30": {
+   "name": "tau10_x30",
+   "label": "지연 10분 + 30분 제외",
+   "role": "current",
+   "cfg": {
+    "trans": 0.5
+   },
+   "sc": {
+    "carry_tau": 10,
+    "carry_diag": true
+   },
+   "n": 2000,
+   "det": 0.0055,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "bias": -0.0272,
+   "p95": 0.4063,
+   "cover": 0.9835,
+   "pay": 0.9324,
+   "fail": false,
+   "carry_t": -0.541,
+   "carry_flag": 0.007
+  },
+  "tau20_x60": {
+   "name": "tau20_x60",
+   "label": "지연 20분 + 60분 제외",
+   "role": "current",
+   "cfg": {
+    "trans": 1.0
+   },
+   "sc": {
+    "carry_tau": 20,
+    "carry_diag": true
+   },
+   "n": 2000,
+   "det": 0.0075,
+   "speed_flag": 0.001,
+   "fail_det": false,
+   "bias": -0.048,
+   "p95": 0.4171,
+   "cover": 0.9875,
+   "pay": 0.9259,
+   "fail": false,
+   "carry_t": -0.549,
+   "carry_flag": 0.004
+  },
+  "tau30_L6x90": {
+   "name": "tau30_L6x90",
+   "label": "지연 30분 + 6시간 블록·90분 제외",
+   "role": "current",
+   "cfg": {
+    "trans": 1.5,
+    "L": 6
+   },
+   "sc": {
+    "carry_tau": 30,
+    "carry_diag": true
+   },
+   "n": 2000,
+   "det": 0.0145,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "bias": -0.0354,
+   "p95": 0.6554,
+   "cover": 0.982,
+   "pay": 0.8872,
+   "fail": false,
+   "carry_t": -0.735,
+   "carry_flag": 0.0115
+  },
+  "x60": {
+   "name": "x60",
+   "label": "지연 없음 + 60분 제외(비용)",
+   "role": "current",
+   "cfg": {
+    "trans": 1.0
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.0065,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": -0.004,
+   "p95": 0.4052,
+   "cover": 0.9785,
+   "pay": 0.9327,
+   "fail": false
+  },
+  "x60_s0": {
+   "name": "x60_s0",
+   "label": "지연 없음 + 60분 제외, 효과 0",
+   "role": "current",
+   "cfg": {
+    "trans": 1.0,
+    "s": 0.0
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.0075,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "false_pay": 0.027,
+   "fail": false
+  },
+  "L6x90": {
+   "name": "L6x90",
+   "label": "지연 없음 + 6시간 블록·90분 제외(비용)",
+   "role": "current",
+   "cfg": {
+    "trans": 1.5,
+    "L": 6
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.0135,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": 0.0037,
+   "p95": 0.6554,
+   "cover": 0.9745,
+   "pay": 0.8927,
+   "fail": false
+  },
+  "L6x90_s0": {
+   "name": "L6x90_s0",
+   "label": "지연 없음 + 6시간 블록·90분 제외, 효과 0",
+   "role": "current",
+   "cfg": {
+    "trans": 1.5,
+    "L": 6,
+    "s": 0.0
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.0115,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "false_pay": 0.026,
+   "fail": false
+  },
+  "kappa0_05": {
+   "name": "kappa0.05",
+   "label": "속력 반응 5%",
+   "role": "rule_breach",
+   "cfg": {},
+   "sc": {
+    "speed_resp": 0.05
+   },
+   "n": 2000,
+   "det": 0.065,
+   "speed_flag": 0.0595,
+   "fail_det": true,
+   "bias": -0.0421,
+   "p95": 0.3995,
+   "cover": 0.9865,
+   "pay": 0.9306,
+   "fail": false
+  },
+  "kappa0_1": {
+   "name": "kappa0.1",
+   "label": "속력 반응 10%",
+   "role": "rule_breach",
+   "cfg": {},
+   "sc": {
+    "speed_resp": 0.1
+   },
+   "n": 2000,
+   "det": 0.6,
+   "speed_flag": 0.598,
+   "fail_det": true,
+   "bias": -0.0989,
+   "p95": 0.4511,
+   "cover": 0.9935,
+   "pay": 0.9227,
+   "fail": false
+  },
+  "kappa0_25": {
+   "name": "kappa0.25",
+   "label": "속력 반응 25%",
+   "role": "rule_breach",
+   "cfg": {},
+   "sc": {
+    "speed_resp": 0.25
+   },
+   "n": 2000,
+   "det": 1.0,
+   "speed_flag": 1.0,
+   "fail_det": true,
+   "bias": -0.2215,
+   "p95": 0.6646,
+   "cover": 0.9905,
+   "pay": 0.9049,
+   "fail": false
+  },
+  "kappa0_5": {
+   "name": "kappa0.5",
+   "label": "속력 반응 50%",
+   "role": "rule_breach",
+   "cfg": {},
+   "sc": {
+    "speed_resp": 0.5
+   },
+   "n": 2000,
+   "det": 1.0,
+   "speed_flag": 1.0,
+   "fail_det": true,
+   "bias": -0.4385,
+   "p95": 1.1363,
+   "cover": 0.975,
+   "pay": 0.8756,
+   "fail": false
+  },
+  "kappa1": {
+   "name": "kappa1",
+   "label": "속력 반응 100%(출력 일정)",
+   "role": "rule_breach",
+   "cfg": {},
+   "sc": {
+    "speed_resp": 1.0
+   },
+   "n": 2000,
+   "det": 1.0,
+   "speed_flag": 1.0,
+   "fail_det": true,
+   "bias": -1.0772,
+   "p95": 2.6486,
+   "cover": 0.9485,
+   "pay": 0.7961,
+   "fail": false
+  },
+  "vsd0_31": {
+   "name": "vsd0.31",
+   "label": "독립 속력 오차 0.31 kn",
+   "role": "current",
+   "cfg": {
+    "ind_v_sd": 0.31
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.006,
+   "speed_flag": 0.001,
+   "fail_det": false,
+   "bias": 0.0037,
+   "p95": 0.416,
+   "cover": 0.971,
+   "pay": 0.9352,
+   "fail": false
+  },
+  "vsd0_31_s0": {
+   "name": "vsd0.31_s0",
+   "label": "독립 속력 오차 0.31 kn, 효과 0",
+   "role": "current",
+   "cfg": {
+    "ind_v_sd": 0.31,
+    "s": 0.0
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.005,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "false_pay": 0.0295,
+   "fail": false
+  },
+  "vsd0_4": {
+   "name": "vsd0.4",
+   "label": "독립 속력 오차 0.4 kn",
+   "role": "current",
+   "cfg": {
+    "ind_v_sd": 0.4
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.0095,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": -0.0038,
+   "p95": 0.4219,
+   "cover": 0.9765,
+   "pay": 0.9317,
+   "fail": false
+  },
+  "vsd0_4_s0": {
+   "name": "vsd0.4_s0",
+   "label": "독립 속력 오차 0.4 kn, 효과 0",
+   "role": "current",
+   "cfg": {
+    "ind_v_sd": 0.4,
+    "s": 0.0
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.009,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "false_pay": 0.027,
+   "fail": false
+  },
+  "usd2": {
+   "name": "usd2",
+   "label": "재분석 풍속 오차 2.0 m/s",
+   "role": "current",
+   "cfg": {
+    "ind_u_sd": 2.0
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.01,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "bias": -0.0035,
+   "p95": 0.4203,
+   "cover": 0.9705,
+   "pay": 0.9356,
+   "fail": false
+  },
+  "usd2_s0": {
+   "name": "usd2_s0",
+   "label": "재분석 풍속 오차 2.0 m/s, 효과 0",
+   "role": "current",
+   "cfg": {
+    "ind_u_sd": 2.0,
+    "s": 0.0
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.005,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "false_pay": 0.0235,
+   "fail": false
+  },
+  "storm_g": {
+   "name": "storm_g",
+   "label": "강풍 접기, v0.9.5 규칙(확인된 그룹 제외)",
+   "role": "v095_rule",
+   "cfg": {
+    "storm_rule": "group"
+   },
+   "sc": {
+    "storm": true
+   },
+   "n": 2000,
+   "det": 0.0065,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": 0.0104,
+   "p95": 0.3784,
+   "cover": 0.9695,
+   "pay": 0.9324,
+   "fail": false,
+   "folds": 84054,
+   "fold_share": 0.04378,
+   "unconfirmed": 0.00608,
+   "period_hit": 0.02731
+  },
+  "storm_g_hib10": {
+   "name": "storm_g_hib10",
+   "label": "v0.9.5 규칙 + 재분석 강풍 10% 과소",
+   "role": "v095_rule",
+   "cfg": {
+    "storm_rule": "group",
+    "ind_u_hibias": 0.1
+   },
+   "sc": {
+    "storm": true
+   },
+   "n": 2000,
+   "det": 0.0075,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": 0.0086,
+   "p95": 0.391,
+   "cover": 0.971,
+   "pay": 0.9315,
+   "fail": false,
+   "folds": 85816,
+   "fold_share": 0.0447,
+   "unconfirmed": 0.01733,
+   "period_hit": 0.07269
+  },
+  "storm_g_hib20": {
+   "name": "storm_g_hib20",
+   "label": "v0.9.5 규칙 + 재분석 강풍 20% 과소",
+   "role": "v095_rule",
+   "cfg": {
+    "storm_rule": "group",
+    "ind_u_hibias": 0.2
+   },
+   "sc": {
+    "storm": true
+   },
+   "n": 2000,
+   "det": 0.0075,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "bias": 0.0099,
+   "p95": 0.382,
+   "cover": 0.9755,
+   "pay": 0.9313,
+   "fail": false,
+   "folds": 85678,
+   "fold_share": 0.04462,
+   "unconfirmed": 0.04596,
+   "period_hit": 0.16275
+  },
+  "storm_b": {
+   "name": "storm_b",
+   "label": "기각안: 재분석 13.9 m/s 블록 제외",
+   "role": "rejected",
+   "cfg": {
+    "storm_rule": "block"
+   },
+   "sc": {
+    "storm": true
+   },
+   "n": 2000,
+   "det": 0.0105,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "bias": -0.263,
+   "p95": 0.686,
+   "cover": 0.995,
+   "pay": 0.8623,
+   "fail": true,
+   "folds": 86524,
+   "fold_share": 0.04506,
+   "unconfirmed": 0.00446,
+   "period_hit": 0.021
+  },
+  "storm_b11": {
+   "name": "storm_b11",
+   "label": "기각안: 재분석 11.0 m/s 블록 제외",
+   "role": "rejected",
+   "cfg": {
+    "storm_rule": "block",
+    "storm_ref_ms": 11.0
+   },
+   "sc": {
+    "storm": true
+   },
+   "n": 2000,
+   "det": 0.0095,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "bias": -0.3153,
+   "p95": 0.7835,
+   "cover": 0.997,
+   "pay": 0.7768,
+   "fail": true,
+   "folds": 86002,
+   "fold_share": 0.04479,
+   "unconfirmed": 0.0,
+   "period_hit": 0.0
+  },
+  "storm": {
+   "name": "storm",
+   "label": "강풍 접기, v0.9.6 ITT(접은 시간도 추정에 남김)",
+   "role": "current",
+   "cfg": {},
+   "sc": {
+    "storm": true
+   },
+   "n": 2000,
+   "det": 0.007,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": -0.0027,
+   "p95": 0.3851,
+   "cover": 0.9775,
+   "pay": 0.9295,
+   "fail": false,
+   "folds": 84671,
+   "fold_share": 0.0441,
+   "unconfirmed": 0.0,
+   "period_hit": 0.0
+  },
+  "storm_s0": {
+   "name": "storm_s0",
+   "label": "v0.9.6 ITT, 효과 0",
+   "role": "current",
+   "cfg": {
+    "s": 0.0
+   },
+   "sc": {
+    "storm": true
+   },
+   "n": 2000,
+   "det": 0.005,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "false_pay": 0.0325,
+   "fail": false,
+   "folds": 87261,
+   "fold_share": 0.04545,
+   "unconfirmed": 0.0,
+   "period_hit": 0.0
+  },
+  "storm_newbuild": {
+   "name": "storm_newbuild",
+   "label": "v0.9.6 ITT, 신조선 모드",
+   "role": "current",
+   "cfg": {
+    "newbuild": true
+   },
+   "sc": {
+    "storm": true
+   },
+   "n": 2000,
+   "det": 0.0075,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "bias": -0.0085,
+   "p95": 0.4053,
+   "cover": 0.9775,
+   "pay": 0.9242,
+   "fail": false,
+   "folds": 86902,
+   "fold_share": 0.04526,
+   "unconfirmed": 0.0,
+   "period_hit": 0.0
+  },
+  "fold5_g": {
+   "name": "fold5_g",
+   "label": "v0.9.5 규칙, 골라 접기 5%(예보)",
+   "role": "v095_rule",
+   "cfg": {
+    "storm_rule": "group"
+   },
+   "sc": {
+    "storm": true,
+    "att_fold": 0.05
+   },
+   "n": 2000,
+   "det": 0.005,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "bias": 0.0017,
+   "p95": 0.3941,
+   "fail": false,
+   "folds": 85694,
+   "fold_share": 0.04463,
+   "unconfirmed": 0.00593,
+   "period_hit": 0.02831,
+   "gain": -0.155,
+   "gain_pos": 0.0275,
+   "gain_p95": -0.0198,
+   "fold_fuel": 0.4016,
+   "fold_groups": 0.05,
+   "dr": -0.3269
+  },
+  "fold5o_g": {
+   "name": "fold5o_g",
+   "label": "v0.9.5 규칙, 골라 접기 5%(OFF 잔차)",
+   "role": "v095_rule",
+   "cfg": {
+    "storm_rule": "group"
+   },
+   "sc": {
+    "storm": true,
+    "att_fold": 0.05,
+    "fold_oracle": true
+   },
+   "n": 2000,
+   "det": 0.0115,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "bias": -0.0855,
+   "p95": 0.4158,
+   "fail": false,
+   "folds": 84916,
+   "fold_share": 0.04423,
+   "unconfirmed": 0.00553,
+   "period_hit": 0.02525,
+   "gain": -0.1234,
+   "gain_pos": 0.067,
+   "gain_p95": 0.0158,
+   "fold_fuel": 0.3207,
+   "fold_groups": 0.05,
+   "dr": -0.2715
+  },
+  "foldg_g": {
+   "name": "foldg_g",
+   "label": "v0.9.5 규칙, 이득 나는 그룹 모두 접기",
+   "role": "v095_rule",
+   "cfg": {
+    "storm_rule": "group"
+   },
+   "sc": {
+    "storm": true,
+    "att_fold": 1.0,
+    "fold_oracle": "greedy"
+   },
+   "n": 2000,
+   "det": 0.009,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": -0.1983,
+   "p95": 0.5574,
+   "fail": true,
+   "folds": 86076,
+   "fold_share": 0.04483,
+   "unconfirmed": 0.00543,
+   "period_hit": 0.02587,
+   "gain": 0.4831,
+   "gain_pos": 0.9985,
+   "gain_p95": 0.756,
+   "fold_fuel": 0.4923,
+   "fold_groups": 0.14909,
+   "dr": -1.2438
+  },
+  "fold2_itt": {
+   "name": "fold2_itt",
+   "label": "v0.9.6 ITT, 효과 큰 ON 블록 2% 접기",
+   "role": "current",
+   "cfg": {},
+   "sc": {
+    "storm": true,
+    "att_fold": 0.02
+   },
+   "n": 2000,
+   "det": 0.0075,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": -0.0021,
+   "p95": 0.3968,
+   "fail": false,
+   "folds": 86175,
+   "fold_share": 0.04488,
+   "unconfirmed": 0.0,
+   "period_hit": 0.0,
+   "gain": -0.1046,
+   "gain_pos": 0.0,
+   "gain_p95": -0.0793,
+   "fold_fuel": 0.4186,
+   "fold_groups": 0.06556,
+   "dr": -0.4183
+  },
+  "fold5_itt": {
+   "name": "fold5_itt",
+   "label": "v0.9.6 ITT, 효과 큰 ON 블록 5% 접기",
+   "role": "current",
+   "cfg": {},
+   "sc": {
+    "storm": true,
+    "att_fold": 0.05
+   },
+   "n": 2000,
+   "det": 0.0045,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": 0.0076,
+   "p95": 0.3978,
+   "fail": false,
+   "folds": 86234,
+   "fold_share": 0.04491,
+   "unconfirmed": 0.0,
+   "period_hit": 0.0,
+   "gain": -0.2432,
+   "gain_pos": 0.0,
+   "gain_p95": -0.1914,
+   "fold_fuel": 0.9903,
+   "fold_groups": 0.13869,
+   "dr": -0.9895
+  },
+  "fold10_itt": {
+   "name": "fold10_itt",
+   "label": "v0.9.6 ITT, 효과 큰 ON 블록 10% 접기",
+   "role": "current",
+   "cfg": {},
+   "sc": {
+    "storm": true,
+    "att_fold": 0.1
+   },
+   "n": 2000,
+   "det": 0.0065,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "bias": 0.0021,
+   "p95": 0.3999,
+   "fail": false,
+   "folds": 86503,
+   "fold_share": 0.04505,
+   "unconfirmed": 0.0,
+   "period_hit": 0.0,
+   "gain": -0.4306,
+   "gain_pos": 0.0,
+   "gain_p95": -0.3553,
+   "fold_fuel": 1.8019,
+   "fold_groups": 0.23361,
+   "dr": -1.8009
+  },
+  "sdq1": {
+   "name": "sdq1",
+   "label": "토크미터 잡음 1%",
+   "role": "current",
+   "cfg": {
+    "sd_q": 0.01
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.0085,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": -0.0197,
+   "p95": 0.3997,
+   "cover": 0.9825,
+   "pay": 0.9337,
+   "fail": false
+  },
+  "sdq1_s0": {
+   "name": "sdq1_s0",
+   "label": "토크미터 잡음 1%, 효과 0",
+   "role": "current",
+   "cfg": {
+    "sd_q": 0.01,
+    "s": 0.0
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.004,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "false_pay": 0.0255,
+   "fail": false
+  },
+  "sdm5": {
+   "name": "sdm5",
+   "label": "유량계 잡음 5%",
+   "role": "current",
+   "cfg": {
+    "sd_m": 0.05
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.008,
+   "speed_flag": 0.001,
+   "fail_det": false,
+   "bias": -0.0093,
+   "p95": 0.3907,
+   "cover": 0.979,
+   "pay": 0.9361,
+   "fail": false
+  },
+  "sdm5_s0": {
+   "name": "sdm5_s0",
+   "label": "유량계 잡음 5%, 효과 0",
+   "role": "current",
+   "cfg": {
+    "sd_m": 0.05,
+    "s": 0.0
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.01,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "false_pay": 0.0295,
+   "fail": false
+  },
+  "foul10": {
+   "name": "foul10",
+   "label": "오염 연 10%",
+   "role": "current",
+   "cfg": {
+    "foul": 0.1
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.007,
+   "speed_flag": 0.0005,
+   "fail_det": false,
+   "bias": 0.0009,
+   "p95": 0.4191,
+   "cover": 0.968,
+   "pay": 0.9367,
+   "fail": false
+  },
+  "foul10_dock": {
+   "name": "foul10_dock",
+   "label": "오염 연 10% + 설치 때 선체 청소",
+   "role": "current",
+   "cfg": {
+    "foul": 0.1,
+    "drydock": true
+   },
+   "sc": {},
+   "n": 2000,
+   "det": 0.0045,
+   "speed_flag": 0.0,
+   "fail_det": false,
+   "bias": -0.0031,
+   "p95": 0.4052,
+   "cover": 0.979,
+   "pay": 0.9319,
+   "fail": false
+  }
+ }
+}
