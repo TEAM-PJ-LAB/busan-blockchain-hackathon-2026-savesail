@@ -34,6 +34,11 @@ OUT_PAYER, OUT_INV = 1, 2
 REQUIRED = ("speed_kn", "draft_m", "wind_ms", "wind_rel_deg", "hs_m", "shaft_kw", "fuel_kg")
 
 
+def hour_pos(h, L):
+    """Position of an hour in its L-hour block."""
+    return np.asarray(h) % L
+
+
 def read_csv(path):
     with open(path) as f:
         rows = list(csv.reader(f))
@@ -117,6 +122,8 @@ class Verifier:
         A[hour] = F
         wt[hour] = m.trans_weight(hour % L, c["trans"])  # C19 exclusion after each switch (may exceed one hour)
         self.placebo = (A, P, wt)
+        # lengthened exclusion used when the campaign carryover check fires (C19 v0.9.6): one more whole hour
+        self.placebo_x = (A, P, wt * (hour_pos(np.arange(t0), L) >= np.floor(c["trans"]) + 1))
         self.model_coef = [float(x) for x in self.beta]
 
     def pred(self, r, V, Uh, Hs):
@@ -142,6 +149,29 @@ class Verifier:
         train = off & (hour % c["L"] != 0) & (m.trans_weight(hour % c["L"], c["trans"]) >= 1)  # no transition minutes
         P = m.cross_fit_off(F, V, D, Uh, Hs, train, (g * K) // ng_all, c["model"], K)
         self.nb_P = {int(k): P[g == k] for k in np.unique(g)}
+
+    def camp_pos(self, hour):
+        """Position of each campaign hour in its block (blocks start at train_h)."""
+        return hour_pos(np.asarray(hour) - int(self.env["train_h"]), self.c["L"])
+
+    def carryover(self, recs):
+        """C19 v0.9.6 carryover check (Bojinov et al. 2023): inside OFF blocks, log(actual/predicted) of the first
+        measured hour minus that of the rest, per included group; t below -carry_z means the sail's effect outlasts the
+        exclusion. Same statistic as research/measure.py carry_t (lit_check.py: flags a 20-minute lag 99.75% of the time,
+        no lag 0%)."""
+        c = self.c
+        fp = int(np.argmax(m.trans_weight(np.arange(c["L"]), c["trans"]) > 0))
+        d = []
+        for r in recs:
+            off, first = r["off"], self.camp_pos(r["hour"]) == fp
+            a = [(x * r["w"] * off * k).sum() for k in (first, ~first) for x in (r["F"], r["P"])]
+            if min(a) > 0:
+                d.append(np.log(a[0] / a[1]) - np.log(a[2] / a[3]))
+        d = np.array(d)
+        t = float(d.mean() / (d.std(ddof=1) / np.sqrt(len(d)))) if len(d) > 2 else 0.0
+        hit = len(d) >= MIN_TEST_GROUPS and t < -c["carry_z"]
+        return dict(t=round(t, 4), groups=int(len(d)), flagged=bool(hit),
+                    exclusion_h=float(np.floor(c["trans"]) + 1) if hit else float(c["trans"]))
 
     def est_fuel(self, fuel, shaft):
         """Fuel the estimator uses (C22): torque-meter shaft power through the calibrated SFOC curve."""
@@ -262,14 +292,17 @@ class Verifier:
         allv = []
         for r in recs:
             V, Uh, Hs, Uref, thref = self.ind_cols(r["hour"])
-            P = self.pred(r, V, Uh, Hs)
-            r["P"] = P
-            on, off = ~r["off"], r["off"]
-            F = self.est_fuel(r["fuel"], r["shaft"])
-            S.append([(F * r["w"] * on).sum(), (P * r["w"] * on).sum(), (F * r["w"] * off).sum(),
-                      (P * r["w"] * off).sum()])
+            r["P"], r["F"] = self.pred(r, V, Uh, Hs), self.est_fuel(r["fuel"], r["shaft"])
             r.update(V=V, Uref=Uref, thref=thref, Href=Hs, uho=r["uo"] * np.cos(np.radians(r["tho"])))
             allv.append(r)
+        carry = self.carryover(recs)
+        if carry["flagged"]:  # C19 v0.9.6: lengthen the exclusion for the cumulative estimate; true-up re-rates the past
+            for r in recs + unpaired:
+                r["w"] = r["w"] * (self.camp_pos(r["hour"]) >= carry["exclusion_h"])
+        for r in recs:
+            on, off, F, P = ~r["off"], r["off"], r["F"], r["P"]
+            S.append([(F * r["w"] * on).sum(), (P * r["w"] * on).sum(), (F * r["w"] * off).sum(),
+                      (P * r["w"] * off).sum()])
         S = np.array(S).reshape(-1, 4)
         paired_g = [r["g"] for r, row in zip(recs, S) if row[1] > 0 and row[3] > 0]
         # each paired group's OFF-block log ratio, for the campaign noise level (C25)
@@ -282,7 +315,7 @@ class Verifier:
 
         # manipulation checks on the cumulative included data (C11, C13)
         flags = 0
-        tests = {}
+        tests = dict(carryover=carry)
         # groups whose draft changes (voyage change inside the group) are left out of the balance tests
         same = [r for r in allv if r["D"].max() / r["D"].min() < 1.05]
         if len(same) >= MIN_TEST_GROUPS:  # balance tests need enough groups for a stable HAC standard error
@@ -381,7 +414,7 @@ class Verifier:
             lb, ub, interval = self._newbuild_bound(r_hat, [r for r in recs if r["g"] in set(paired_g)])
         else:
             rng = np.random.default_rng(rng_seed)
-            A, Pt, wt = self.placebo
+            A, Pt, wt = self.placebo_x if carry["flagged"] else self.placebo
             eps = m.placebo_eps(rng, A, Pt, wt, L, G, c["B"], max(len(S), 1))
             q_c = m.off_pair_q(x_off) if c["stud"] else None
             lb, ub = m.interval_from_eps(S_est, eps, len(S), q_c) if len(S) else (0.0, 0.0)

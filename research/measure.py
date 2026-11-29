@@ -43,6 +43,7 @@ BASE = dict(
     ind_h_sd=0.3, ind_h_rho=0.98,
     # reanalysis wind underestimating strong winds offshore (Gandoin & Garza 2024): Uref -= k * max(U - 10, 0)
     ind_u_hibias=0.0,
+    carry_z=3.0,  # C19 v0.9.6 carryover check: OFF first measured hour vs the rest, alarm at t < -carry_z
     storm_rule="itt",  # C17 v0.9.6: safety folds stay in the estimate (intention to treat); "group" = v0.9.5 rule
 )
 # scenario keys (evaluate); defaults = honest campaign

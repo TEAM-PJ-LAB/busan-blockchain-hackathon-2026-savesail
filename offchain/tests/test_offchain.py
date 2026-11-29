@@ -291,6 +291,32 @@ def test_no_fold_report_has_no_fold_key(base, tmp_path):
     assert "safety_folds" not in json.loads(rep)
 
 
+def test_carryover_check_quiet_on_honest_data(base):
+    """C19 v0.9.6: the carryover check runs on every period and stays quiet when the effect stops at the switch."""
+    d, wd, status, env = base
+    _, rep = attest(d, env, status)
+    co = json.loads(rep)["tests"]["carryover"]
+    assert co["groups"] >= V.MIN_TEST_GROUPS and co["t"] > -3 and not co["flagged"] and co["exclusion_h"] == 0.25
+
+
+def test_carryover_alarm_lengthens_exclusion(base, tmp_path):
+    """The sail keeps saving 3% in the first hour of every OFF block: the check fires and the estimate drops that
+    hour from every block (ON and OFF), which brings the bound back near the honest value."""
+    d, wd, status, env = copy(base, tmp_path)
+    pl0, _ = attest(d, env, status)
+    t0 = int(env["train_h"])
+    for g in range(4 * GPP):
+        off = status[g] & 7
+        rewrite(f"{d}/ops_{g}.csv", lambda r: r[:9] + [f"{float(r[9]) * 0.97:.3f}", f"{float(r[10]) * 0.97:.3f}"]
+                if int(r[2]) == off and (int(r[0]) - t0) % 3 == 0 else r)
+        resign(d, wd, g)
+    plc, rep = attest(d, env, status)
+    co = json.loads(rep)["tests"]["carryover"]
+    assert co["flagged"] and co["t"] < -3 and co["exclusion_h"] == 1.0
+    assert plc["flags"] == pl0["flags"]  # not a party's violation
+    assert abs(plc["est_bps"] - pl0["est_bps"]) <= 40, (plc["est_bps"], pl0["est_bps"])
+
+
 def test_off_block_sail_on_is_violation(base, tmp_path):
     d, wd, status, env = copy(base, tmp_path)
     g = 3 * GPP + 11
