@@ -41,11 +41,19 @@ BASE = dict(
     # errors are autocorrelated (hourly rho) like real reanalysis errors
     ind_v_sd=0.2, ind_v_rho=0.995, ind_u_sd=1.5, ind_u_rho=0.95, ind_th_sd=15.0, ind_th_rho=0.95,
     ind_h_sd=0.3, ind_h_rho=0.98,
+    # reanalysis wind underestimating strong winds offshore (Gandoin & Garza 2024): Uref -= k * max(U - 10, 0)
+    ind_u_hibias=0.0,
+    storm_rule="itt",  # C17 v0.9.6: safety folds stay in the estimate (intention to treat); "group" = v0.9.5 rule
 )
 # scenario keys (evaluate); defaults = honest campaign
+# carry_tau: first-order lag (minutes) of the sail's effect after each switch (Hu & Wager 2022 carryover)
+# speed_resp: share of the sail's effect taken as speed instead of lower load (0 = speed held, 1 = constant power)
+# att_fold: share of groups where the payer fakes a fold-level wind in ON blocks the reanalysis would confirm (C17)
 SCEN = dict(att_offon=0.0, exclude_viol=True, att_withhold=0.0, att_who="payer", fc_noise=0.3,
-            att_speed=0.0, att_report=None, att_meter=0.0, att_shift=0.0, storm=False)
+            att_speed=0.0, att_report=None, att_meter=0.0, att_shift=0.0, storm=False, carry_tau=0.0, speed_resp=0.0,
+            att_fold=0.0, fold_oracle=False, carry_diag=False)
 HPY = 6000.0  # sailing hours per year
+FOLD_PHI = 0.785  # investor share (PRD C4), used by the greedy fold attacker to price its gain
 
 
 def ar1(rng, n, rho, sd, burn=600):
@@ -434,6 +442,108 @@ def newbuild_interval(r_hat, A, Pc, off_cell, g_idx, G, rescale=True, Q=None):
 
 
 # ---------------------------------------------------------------- stage 1: one campaign
+def carry_state(sail_on, L, trans, tau):
+    """Effective sail state when the effect follows each switch with a first-order lag of `tau` minutes (thrust
+    build-up, hull surge, engine governor; Hu & Wager 2022 carryover). Minute-level state, averaged over the minutes
+    of each hour that are measured: the first `trans` hours of each block are excluded (C19)."""
+    u = np.repeat(np.asarray(sail_on, float), 60)
+    a = np.exp(-1.0 / tau)
+    x = lfilter([1.0 - a], [1.0, -a], u, zi=[a * u[0]])[0].reshape(-1, 60)
+    e = x.mean(1)
+    skip = np.clip(int(round(60 * trans)) - 60 * np.tile(np.arange(L), len(e) // L), 0, 60)
+    for k in np.unique(skip[(skip > 0) & (skip < 60)]):
+        e[skip == k] = x[skip == k, k:].mean(1)
+    return e
+
+
+def trans_weight(pos, trans):
+    """Measured share of each hour (C19): the first `trans` hours of every block are excluded; `pos` is the hour's
+    position in its block. trans <= 1 leaves (1 - trans) of the first hour, longer exclusions reach later hours."""
+    return np.clip(pos + 1.0 - trans, 0.0, 1.0)
+
+
+def storm_masks(c, st, sc, rng, off_eff, raw, s_h):
+    """C17 masks over campaign hours: (excluded from the estimate, sail folded, settled at the upper bound, attacker's
+    folded blocks).
+
+    The captain folds an ON block when the ship anemometer reads >= storm_ms (SOLAS V/34-1: any time, any reason).
+    storm_rule "itt" (v0.9.6, intention to treat): the folded hours stay in the estimate as commanded-ON hours, so the
+    estimate is the saving the sail actually delivered under the operating policy. Nothing is left out by a choice of
+    the crew, so no selection is possible (Montgomery et al. 2018), and folding only removes real savings: the payer
+    saves phi < 1 of what it loses. att_fold folds the ON blocks with the highest forecast effect.
+    storm_rule "group" (v0.9.5, kept for comparison): a confirmed fold (ship >= storm_ms and reanalysis >= storm_ref_ms)
+    drops its whole group from the estimate and settles normally; att_fold fakes the ship reading where the reanalysis
+    would confirm (forecast, OFF-residual or greedy selection).
+    storm_rule "block" (tried and rejected): blocks with reanalysis >= storm_ref_ms left out whatever the crew does;
+    a fold outside them is a refusal (third mask)."""
+    ng, n, camp, grp, blk, G = st["ng"], st["n"], st["camp"], st["grp"], st["blk"], c["G"]
+    tw, obs = st["tw"], st["obs"][camp]
+    none = np.zeros(n, bool)
+    if not (sc["storm"] or sc["att_fold"]):
+        return none, none, none, none
+    cell = grp * G + blk
+    on = ~off_eff
+    cells = lambda x: (np.bincount(cell, x, ng * G) > 0)[cell]  # noqa: E731  hour mask -> its whole block
+    Uo, Uref = st["Uo"][camp], st["Uref"][camp]
+    pick_cell, fake = None, none
+    if sc["att_fold"] and sc["fold_oracle"]:  # the payer reproduces the verifier's estimate (public model and inputs)
+        Vq = st["Vind"][camp] if c["speed_src"] == "ind" else st["Vo"][camp]
+        Uq = (Uref * np.cos(np.radians(st["thref"][camp])), st["Href"][camp]) if c["wx_src"] == "ind" \
+            else (Uo * np.cos(np.radians(st["tho"][camp])), st["Hso"][camp])
+        Pq = predict(c["model"], st["kn"], st["beta"], Vq, st["Dobs"][camp], *Uq)
+        sq = st["mcr"] * st["m_q"][camp]
+        Fn = shaft_fuel(st["ell"][camp] * sq, st["mcr"], st["bq"])  # without sail
+        Fq = shaft_fuel(st["ell"][camp] * (1 - s_h * on) * sq, st["mcr"], st["bq"])  # honest campaign
+        w_on, w_off = on * tw * obs, off_eff * tw * obs
+        lost = np.bincount(cell, (Fn - Fq) * w_on, ng * G)  # savings a fold gives up
+    if c.get("storm_rule", "block") == "group":
+        strong = (Uo >= c["storm_ms"]) & (Uref >= c["storm_ref_ms"]) & on
+        if sc["att_fold"]:
+            honest = cells(strong) & on
+            elig = (Uref >= c["storm_ref_ms"]) & on & ~honest
+            eg = np.bincount(grp, elig, ng) > 0
+            if sc["fold_oracle"]:
+                Sq = np.column_stack([np.bincount(grp, Fq * w_on, ng), np.bincount(grp, Pq * w_on, ng),
+                                      np.bincount(grp, Fq * w_off, ng), np.bincount(grp, Pq * w_off, ng)])
+                with np.errstate(divide="ignore", invalid="ignore"):
+                    if sc["fold_oracle"] == "greedy":  # fold the cheapest eligible ON block where dropping its group pays
+                        tot = Sq.sum(0)
+                        gain = -FOLD_PHI * (ratio(tot[None, :] - Sq) - ratio(tot)) * tot[0]
+                        cost = np.where(np.bincount(cell, elig, ng * G) > 0, lost, np.inf).reshape(ng, G)
+                        pick_cell = np.argmin(cost, axis=1)
+                        score = gain - cost.min(1)
+                        eg &= score > 0
+                    else:  # drop the groups whose OFF block ran furthest above the model
+                        score = np.log(Sq[:, 2] / Sq[:, 3])
+            else:  # same forecast threat model as withholding (M6)
+                fc = raw * np.exp(rng.normal(0, sc["fc_noise"], n))
+                on_m = np.bincount(grp, fc * on, ng) / np.maximum(np.bincount(grp, on.astype(float), ng), 1)
+                off_m = np.bincount(grp, fc * off_eff, ng) / np.maximum(np.bincount(grp, off_eff.astype(float), ng), 1)
+                score = on_m - off_m
+            k = min(int(np.floor(sc["att_fold"] * ng + 1e-9)), int(eg.sum()))
+            pick = np.zeros(ng, bool)
+            pick[np.argsort(-np.where(eg & np.isfinite(score), score, -np.inf))[:k]] = True
+            fake = elig & pick[grp] & ((blk == pick_cell[grp]) if pick_cell is not None else True)
+            strong = strong | fake
+            fake = cells(fake) & on & ~honest
+        folded = cells(strong) & on
+        return (np.bincount(grp, folded, ng) > 0)[grp], folded, none, fake
+    capt = cells((Uo >= c["storm_ms"]) & on) & on  # the captain folds on the ship anemometer
+    if c.get("storm_rule", "itt") == "block":  # tried and rejected (lit_check): weather exclusion by block
+        storm = cells(Uref >= c["storm_ref_ms"])
+        return storm | capt, capt, capt & ~storm, none
+    # intention to treat: folds stay in the estimate as commanded-ON hours; nothing is left out
+    if sc["att_fold"]:  # the payer folds the ON blocks with the highest expected effect, to lower the estimate
+        cand = on & ~capt
+        fc = raw * np.exp(rng.normal(0, sc["fc_noise"], n))
+        sc_c = np.bincount(cell, fc * cand, ng * G) / np.maximum(np.bincount(cell, cand, ng * G), 1)
+        k = int(np.floor(sc["att_fold"] * ng * (G - 1) + 1e-9))
+        ok = np.zeros(ng * G, bool)
+        ok[np.argsort(-np.where(np.bincount(cell, cand, ng * G) > 0, sc_c, -np.inf))[:k]] = True
+        fake = ok[cell] & cand
+    return none, capt | fake, none, fake
+
+
 def prepare(c, seed):
     rng = np.random.default_rng(seed)
     vm, fref, load0 = SHIP[c["ship"]]
@@ -466,7 +576,7 @@ def prepare(c, seed):
     grp = np.repeat(np.arange(ng), G * L)
     blk = np.tile(np.repeat(np.arange(G), L), ng)
     is_off = blk == rng.integers(0, G, size=ng)[grp]
-    tw = np.where(np.tile(np.arange(L), ng * G) == 0, 1.0 - c["trans"], 1.0)  # transient exclusion (C19)
+    tw = trans_weight(np.tile(np.arange(L), ng * G), c["trans"])  # transient exclusion (C19)
     th_c = th[camp]
     raw = sail_polar(U[camp], th_c)
     s_h = np.minimum(c["s"] * raw / max(raw.mean(), 1e-9), 0.45) if c["hetero"] else np.full(n, c["s"])
@@ -486,6 +596,8 @@ def prepare(c, seed):
     # independent sources (C11 cross-checks, C17 storm check)
     Vind = V + ar1(rng, T, c["ind_v_rho"], c["ind_v_sd"]) + rng.normal(0, 0.05, T)
     Uref = np.clip(U + ar1(rng, T, c["ind_u_rho"], c["ind_u_sd"]), 0, None)
+    if c["ind_u_hibias"]:
+        Uref = np.clip(Uref - c["ind_u_hibias"] * np.maximum(U - 10.0, 0.0), 0, None)
     thref = th + ar1(rng, T, c["ind_th_rho"], c["ind_th_sd"])
     Href = np.clip(Hs + ar1(rng, T, c["ind_h_rho"], c["ind_h_sd"]), 0.05, None)
 
@@ -518,7 +630,7 @@ def prepare(c, seed):
             fi = fi[obs[fi]]
             knk, bk = fit(c["model"], Vm, Dobs, Uho, Hso_m, y, fi)
             pcf[ev] = predict(c["model"], knk, bk, Vm[ev], Dobs[ev], Uho[ev], Hso_m[ev])
-        twt = np.where(np.arange(t0) % L == 0, 1.0 - c["trans"], 1.0) * obs[:t0]
+        twt = trans_weight(np.arange(t0) % L, c["trans"]) * obs[:t0]
         eps = placebo_eps(rng, fuel_tr, pcf, twt, L, G, c["B"], ng)
     return dict(c=c, seed=seed, rng_seed=seed + 7_777_777, T=T, t0=t0, ng=ng, n=n, camp=camp, grp=grp, blk=blk,
                 is_off=is_off, tw=tw, raw=raw, s_h=s_h, V=V, D=D, U=U, nos=nos, ell=ell, mcr=mcr, vid=vid, fref=fref, load0=load0,
@@ -547,14 +659,8 @@ def evaluate(st, sc=None):
             withheld[np.argsort(-score)[:k]] = True
     off_eff = is_off & ~withheld[grp]
 
-    # safety overrides above the weather threshold (C17): every strong-wind ON block is folded
-    storm_grp = np.zeros(ng, bool)
-    folded = np.zeros(n, bool)
-    if sc["storm"]:
-        strong = (st["Uo"][camp] >= c["storm_ms"]) & (st["Uref"][camp] >= c["storm_ref_ms"]) & ~off_eff
-        cell = grp * G + blk
-        folded = (np.bincount(cell, strong, ng * G) > 0)[cell] & ~off_eff
-        storm_grp = np.bincount(grp, folded, ng) > 0
+    # safety overrides (C17): weather exclusion, the captain's folds and the selective-fold attack
+    excl, folded, unconf, fake_blk = storm_masks(c, st, sc, rng, off_eff, raw, s_h)
 
     viol_grp = rng.random(ng) < sc["att_offon"]  # sail kept ON during commanded OFF
     sail_on = (~off_eff & ~folded) | (off_eff & viol_grp[grp])
@@ -564,8 +670,13 @@ def evaluate(st, sc=None):
     if sc["att_speed"]:  # real speed change in OFF blocks (power ~ V^3)
         ell_n[off_eff] *= (1 + sc["att_speed"]) ** 3
         V[off_eff] *= 1 + sc["att_speed"]
+    e = carry_state(sail_on, c["L"], c["trans"], sc["carry_tau"]) if sc["carry_tau"] else sail_on.astype(float)
+    f = 1 - s_h * e  # required propulsion power with the sail / without it, at the same speed
+    if sc["speed_resp"]:  # part of the sail's thrust shows as speed (power ~ V^3); nos is the no-sail fuel at that speed
+        V = V * f ** (-sc["speed_resp"] / 3)
+        ell_n = ell_n * f ** (-sc["speed_resp"])
     nos = fuel_of(c, st, ell_n, camp)
-    ell_a = ell_n * (1 - s_h * sail_on)  # the sail lowers the propulsion power the engine has to deliver
+    ell_a = ell_n * f  # the sail lowers the propulsion power the engine has to deliver
     act = fuel_of(c, st, ell_a, camp)
     meas = act * st["m_fuel"][camp]
     shaft_m = ell_a * st["mcr"] * st["m_q"][camp]
@@ -598,7 +709,7 @@ def evaluate(st, sc=None):
     Uho = Uo * np.cos(np.radians(tho))
     Vind = V + (st["Vind"][camp] - st["V"][camp])  # independent speed follows the real speed
     nb = c.get("newbuild", False)  # no pre-installation data: baseline from the campaign's OFF hours (C28)
-    cacheable = not sc["att_report"] and not sc["att_speed"] and not nb
+    cacheable = not sc["att_report"] and not sc["att_speed"] and not sc["speed_resp"] and not nb
     if c["wx_src"] == "ind":
         Uh_m, Hs_m = st["Uref"][camp] * np.cos(np.radians(st["thref"][camp])), st["Href"][camp]
     else:
@@ -616,7 +727,7 @@ def evaluate(st, sc=None):
     obs = st["obs"][camp]
     # paired groups; refused groups re-enter below through their neighbours' OFF ratio (C24). Unpaired ON hours
     # with the campaign-wide OFF ratio would bring back slow residual drift (run_r4.py, rule include_on).
-    inc = ~withheld[grp] & ~storm_grp[grp] & obs
+    inc = ~withheld[grp] & ~excl & obs
     if sc["exclude_viol"]:
         inc &= ~viol_grp[grp]
     w_on, w_off = (inc & ~off_eff) * tw, (inc & off_eff) * tw
@@ -626,7 +737,7 @@ def evaluate(st, sc=None):
     fs = shaft_fuel(shaft_m, st["mcr"], bq)
     F = fs if c["fuel_src"] == "shaft" else meas
     if nb:
-        first = np.tile(np.arange(c["L"]), ng * G) == 0  # transition hour of each block (C19)
+        first = (np.tile(np.arange(c["L"]), ng * G) == 0) | (tw < 1)  # hours with transition minutes (C19)
         P = cross_fit_off(F, V_m, Do, Uh_m, Hs_m, inc & off_eff & ~first, ((np.arange(ng) * c["pcf_k"]) // ng)[grp],
                           c["model"], c["pcf_k"])
     S_all = np.column_stack([np.bincount(grp, F * w_on, ng), np.bincount(grp, P * w_on, ng),
@@ -634,7 +745,7 @@ def evaluate(st, sc=None):
     ok_g = (S_all[:, 1] > 0) & (S_all[:, 3] > 0)
     S = S_all[ok_g]
     if c["refusal"] == "neighbor" and withheld.any():  # refused groups keep their ON hours (C24)
-        w_ref = (withheld[grp] & ~storm_grp[grp] & obs) * tw  # all five blocks were ON
+        w_ref = (withheld[grp] & ~excl & obs) * tw  # all five blocks were ON
         R = np.column_stack([np.bincount(grp, F * w_ref, ng), np.bincount(grp, P * w_ref, ng), S_all[:, 2], S_all[:, 3]])
         S = np.vstack([S, neighbor_rows(R, ok_g, withheld & (R[:, 1] > 0))])
     r_hat = float(ratio(S.sum(0)))
@@ -656,11 +767,26 @@ def evaluate(st, sc=None):
     else:
         lb, ub = np.percentile(ratio(boot_weights(rng, len(S), c["B"], c["ci"], c["mbb"]) @ S), [2.5, 97.5])
 
-    # truth: fuel-weighted saving over commanded-ON hours the settlement multiplies
-    # (transient-weighted; safety-override groups excluded, their fuel settles at the normal bound)
-    on_all = (~off_eff & ~storm_grp[grp]) * tw * st["obs"][camp]  # hours with data: kg_on only counts these
+    # truth: fuel-weighted saving over commanded-ON hours the settlement multiplies (transient-weighted; folded hours
+    # count with their real, zero saving; v0.9.5 rule: safety-override groups excluded, their fuel settles normally)
+    on_all = (~off_eff & ~excl) * tw * st["obs"][camp]  # hours with data: kg_on only counts these
     truth = float(((nos - act) * on_all).sum() / (nos * on_all).sum())
     out = dict(r=r_hat, lb=float(lb), ub=float(ub), truth=truth, ng=int(ok_g.sum()))
+    if sc["carry_diag"]:  # C19 carryover check (Bojinov et al. 2023): first measured hour vs the rest, inside OFF blocks
+        pos = np.tile(np.arange(c["L"]), ng * G)
+        first = pos == int(np.argmax(trans_weight(np.arange(c["L"]), c["trans"]) > 0))  # first hour with measured minutes
+        with np.errstate(divide="ignore", invalid="ignore"):
+            d = np.log(np.bincount(grp, F * w_off * first, ng) / np.bincount(grp, P * w_off * first, ng)) \
+                - np.log(np.bincount(grp, F * w_off * ~first, ng) / np.bincount(grp, P * w_off * ~first, ng))
+        d = d[np.isfinite(d)]
+        out["carry_t"] = float(d.mean() / (d.std(ddof=1) / np.sqrt(len(d)))) if len(d) > 2 else 0.0
+    if sc["storm"] or sc["att_fold"]:  # settlement shares of commanded-ON fuel with data (C17)
+        on_w = ~off_eff * tw * st["obs"][camp]
+        tot = (nos * on_w).sum()
+        out["unconf_groups"] = np.flatnonzero(np.bincount(grp, unconf, ng)).tolist()
+        out["unconf_share"] = float((act * unconf * on_w).sum() / tot)  # folds outside excluded blocks (refusals)
+        out["fold_fuel"] = float(((nos - fuel_of(c, st, ell_n * (1 - s_h), camp)) * fake_blk * on_w).sum() / tot)
+        out["fold_groups"] = int(np.bincount(grp, fake_blk, ng).astype(bool).sum())
 
     if c["ba"]:  # before-after comparator: same ship with sail always ON after installation
         pre = np.arange(int(t0 * 0.75), t0)

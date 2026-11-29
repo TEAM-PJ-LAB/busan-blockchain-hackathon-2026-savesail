@@ -36,6 +36,8 @@ python3 research/run_all.py --quick 20 --twice  # 축소판을 두 번 돌려 �
 | `fuelcast_compare.py` | 같은 비교를 실선박 데이터(fuelcast_check.py의 9개 조건)에서 → `results/fuelcast_compare.json` |
 | `econ_compare.py` | 금융 구조 비교(README 10.4): 고정 리스, 제조사 예측 정산, 전후 비교 정산, 직접 구매(해진공 보증 대출)를 econ.py와 같은 경로 2만 개에서 투자자 수익률 중앙값을 맞춰 비교, 지급자 NPV 차이 분해, 선사 부도(2년 연속 적자면 포기) 시나리오 → `results/econ_compare.json`, `econ_compare.md` |
 | `interval_alt.py` | 투자자 몫을 올릴 수 있는지: 표준 추정에 신조선 모드의 설계 기반 신뢰구간을 붙여 채택 구간과 비교(12개 조건 × 2,000회) → `results/interval_alt.json` |
+| `lit_check.py` | 문헌 기반 견고성 점검([`docs/evidence.md`](../docs/evidence.md)): 전환 잔류(지연 τ, 제외 길이, 캠페인 중 점검), 속력 반응, 재분석 속력·풍속 오차와 강풍 과소, 계측 잡음, 오염, 안전 예외 규칙(v0.9.5·기각안·ITT)과 골라 접기 공격, 46개 조건 × 2,000회 → `results/lit_check.json`, `lit_check.md` |
+| `storm_patch.py` | C17 변경 뒤 저장된 격자 원자료에서 강풍 시나리오만 같은 시드로 다시 실행(연구 워크플로 `grids=STORM`, `patch_branch`) |
 | `results/newbuild/` | 신조선 모드(PRD C28, README 5.4절) 판정: `judgement.json`(격자 NA~ND), `m9_check.json`, `recheck_NR.json`(새 시드 재확인). `v1`·`v2`·`v3`은 기준을 넘지 못한 이전 방식의 판정(보관) |
 | `legacy/` | v1(6시간 블록·로그선형 모델·그룹 부트스트랩) 실험 E1~E7 재현용. 결과는 `results/v1/` |
 

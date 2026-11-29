@@ -158,13 +158,13 @@ DNV의 WAPS 성능 평가 권고안(RP)도 비슷한 운항·환경 조건에서
 
 | 항목 | 값 | 근거 |
 |---|---|---|
-| 블록 길이 | 항해 시간 3시간, 블록 첫 15분은 전환 구간으로 계산에서 제외 | 6시간보다 오차가 작다(R8, `research/results/judgement.md`). 전환 직후 잔여 효과가 하한을 깎지 않게 한다 |
+| 블록 길이 | 항해 시간 3시간, 블록 첫 15분은 전환 구간으로 계산에서 제외. 제외 길이는 배마다 시운전에서 잰 응답 시간 상수 τ로 `max(15분, 3τ)`, 3τ가 1시간을 넘으면 6시간 블록 | 6시간보다 오차가 작다(R8, `research/results/judgement.md`). 전환 직후 잔여 효과가 하한을 깎지 않게 한다. 캠페인 중에도 OFF 블록 첫 시간의 잔류를 점검한다([근거 문서 2.3절](docs/evidence.md#23-전환-뒤-제외-구간과-잔류-효과-점검)) |
 | 그룹 | 연속 5블록(15시간)마다 정확히 1블록 OFF | OFF 20%: 정밀도와 잃는 절감의 절충(v1 실험) |
 | 1년차 | 3,600 항해시간 전부 적용 → OFF 20% | 첫해에 성능을 정밀하게 확정 |
 | 2년차 이후 | 매년 900시간 확인 캠페인 | 성능 저하 감시와 누적 재정산 갱신 |
 | 최소 데이터 | 누적 1,800 항해시간 전에는 하한을 쓰지 않음 | 짧은 데이터의 잘못된 지급 방지 |
 | 적용 범위 | 대양 항해 구간(대수속력 10노트 이상), 입출항·정박 제외 | 운항 안전과 데이터 품질 |
-| 안전 예외 | 선장은 언제든 세일을 접을 수 있다. 강풍 기준(선박 17.2 m/s + 독립 기상 13.9 m/s)을 넘으면 접지 않은 것과 같게 정산 | 안전 판단에 돈이 걸리지 않게(PRD C17) |
+| 안전 예외 | 선장은 언제든 세일을 접을 수 있다. 접은 시간도 지시상 ON 시간으로 추정에 그대로 남긴다(ITT). 기상 확인도, 거부 상한 계산도 없다 | 지급자의 선택으로 빠지는 시간이 없어 고를 수 없고, 접으면 실제 절감만 사라져 지급자가 덜 내는 몫(φ)이 잃는 절감보다 작다. 그래서 접는 판단에 돈 문제가 끼지 않는다(PRD C17 v0.9.6, [근거 문서 6장](docs/evidence.md#6-강풍-안전-예외c17--v096에서-고침)) |
 
 세일을 꺼서 잃는 절감액은 경제성 모델에 모두 반영했다(5.2절).
 
@@ -211,7 +211,7 @@ sequenceDiagram
 | OFF 구간에서 감속 | 독립 속력이 모델에 들어가고, 속력·흘수·맞바람·파고 ON/OFF 균형 검정 | M8 |
 | 보고 속력·풍속·풍향·파고·흘수 조작 | 독립 값으로 추정, 보고값−독립값 균형 검정 | M8 |
 | 유량계 조작(덜 읽기, 합계 맞추며 옮기기) | 추정은 축동력 기준, 연료/축동력 균형 검정과 항차 연료 수급 서류(BDN) 대조, 계측기 서명 | M9 |
-| 강풍 핑계로 세일 접기 | 기상 기준 이상이면 접지 않은 것과 같게, 미만이면 거부와 같게 정산 | M6 |
+| 강풍 핑계로 세일 접기 | 접은 시간도 추정에 남김(ITT): 고를 수 있는 시간이 없고, 접으면 지급자가 손해 | M6, [`lit_check`](docs/evidence.md#6-강풍-안전-예외c17--v096에서-고침) |
 | 데이터 사후 변경 | 그룹마다 데이터 해시를 체인에 커밋, 2-of-3 검증 투표, 판정 설정 해시 고정 | 프로그램 테스트 |
 
 ### 4.6 재사용성
@@ -262,7 +262,7 @@ sequenceDiagram
 
 - 전 조건 최대 편향 0.025<!--n:judgement.json:summary.worst_bias:.3f-->%p, 기준 잡음·3,600시간 오차 95백분위 최대 0.49<!--n:judgement.json:summary.worst_p95_3600:.2f-->%p, 효과 5% 이상에서 투자자 몫 최소 90.8<!--n:judgement.json:summary.min_payout_3600:.1f-->%(3,600시간)·87.1<!--n:judgement.json:summary.min_payout_1800:.1f-->%(1,800시간).
 - 전후 비교 편향의 중앙값은 2.21<!--n:judgement.json:summary.ba_median_abs:.2f-->%p였고, 무작위 설계의 편향은 어느 조건에서도 그 0.024<!--n:judgement.json:summary.ba_worst_ratio:.3f-->배를 넘지 않았다.
-- 조작이 만든 편향(탐지되지 않은 몫)의 최댓값: 보고값 조작 0.041<!--n:judgement.json:summary.worst_attack.rep:.3f-->%p, 유량계 조작 0.033<!--n:judgement.json:summary.worst_attack.meter:.3f-->%p, 강풍 안전 예외 0.037<!--n:judgement.json:summary.worst_attack.storm:.3f-->%p.
+- 조작이 만든 편향(탐지되지 않은 몫)의 최댓값: 보고값 조작 0.041<!--n:judgement.json:summary.worst_attack.rep:.3f-->%p, 유량계 조작 0.033<!--n:judgement.json:summary.worst_attack.meter:.3f-->%p, 강풍 안전 예외 0.036<!--n:judgement.json:summary.worst_attack.storm:.3f-->%p(v0.9.6 ITT 규칙, 같은 시드로 다시 실행, 5.5절).
 - **재확인.** 격자에서 M4를 넘지 못한 C244(효과 1.6%, 모델 오차 5.3%, 자기상관 0.976)는 새 시드 10,000회에서 97.26<!--n:recheck_C244.json:M4.rate:.2f*100-->%로, 97.5%보다 낮다고 볼 근거가 없었다(유의수준 0.1%, [`recheck_C244.json`](research/results/recheck_C244.json)). PRD 10장 절차대로 우연으로 판정했다.
 - **한계(기준 미달 공개).** 유량계 조작 탐지 기준(M9-3, 99%)은 486개 조건 중 59<!--n:m9_check.json:failing:.0f-->개에서 미달이다. 기준과 요구 운영 범위는 바꾸지 않고 실패로 공개한다. 미달 조건은 모두 이론상 99%에 닿을 수 없는 조건이고(표 아래 ¹, 가능한 최대 탐지율의 계산은 [`m9_bound.json`](research/results/m9_bound.json)), 정산은 축동력 기준이라 이 조작이 지급액을 바꾸지 않는다. 축동력계(토크미터) 조작은 신뢰 가정이다(11장 20번). 실제 세일 선박 데이터로 다시 확인해야 한다.
 
@@ -370,7 +370,7 @@ sequenceDiagram
 | 오차 95백분위 최대(기준 잡음, 3,600시간) | M2 ≤ 0.60%p | 0.49<!--n:judgement.json:summary.worst_p95_3600:.2f-->%p | 0.49<!--n:newbuild/judgement.json:summary.worst_p95_3600:.2f-->%p |
 | 투자자 몫 최소(효과 ≥ 5%, 3,600시간) | M5 ≥ 90% | 90.8<!--n:judgement.json:summary.min_payout_3600:.1f-->% | 90.8<!--n:newbuild/judgement.json:summary.min_payout_3600:.1f-->% |
 | 투자자 몫 최소(효과 ≥ 5%, 1,800시간) | M5 ≥ 85% | 87.1<!--n:judgement.json:summary.min_payout_1800:.1f-->% | 85.7<!--n:newbuild/judgement.json:summary.min_payout_1800:.1f-->% |
-| 조작이 만든 편향 최대(보고값·유량계·강풍) | ≤ 0.10%p | 0.041<!--n:judgement.json:summary.worst_attack.rep:.3f-->·0.033<!--n:judgement.json:summary.worst_attack.meter:.3f-->·0.037<!--n:judgement.json:summary.worst_attack.storm:.3f-->%p | 0.053<!--n:newbuild/judgement.json:summary.worst_attack.rep:.3f-->·0.065<!--n:newbuild/judgement.json:summary.worst_attack.meter:.3f-->·0.048<!--n:newbuild/judgement.json:summary.worst_attack.storm:.3f-->%p |
+| 조작이 만든 편향 최대(보고값·유량계·강풍) | ≤ 0.10%p | 0.041<!--n:judgement.json:summary.worst_attack.rep:.3f-->·0.033<!--n:judgement.json:summary.worst_attack.meter:.3f-->·0.036<!--n:judgement.json:summary.worst_attack.storm:.3f-->%p | 0.053<!--n:newbuild/judgement.json:summary.worst_attack.rep:.3f-->·0.065<!--n:newbuild/judgement.json:summary.worst_attack.meter:.3f-->·0.049<!--n:newbuild/judgement.json:summary.worst_attack.storm:.3f-->%p |
 | 실선박 데이터(5.3절, 9개 조건) 효과 0 잘못 지급 최대 | M3 | 1.05<!--n:fuelcast.json:summary.max_lb_pos:.2f*100-->% | 2.25<!--n:fuelcast.json:summary.nb.max_lb_pos:.2f*100-->% |
 | 실선박 데이터 하한 ≤ 참값 최소 | M4 | 98.4<!--n:fuelcast.json:summary.min_cover:.1f*100-->% | 97.8<!--n:fuelcast.json:summary.nb.min_cover:.1f*100-->% |
 
@@ -390,6 +390,26 @@ sequenceDiagram
 - 실제 세일 선박 데이터로는 아직 검증하지 않았다.
 - 짧은 캠페인 대체 계산은 세일 추력 곡선의 모양이 맞다고 가정한다. 실제 배에서는 제조사 성능 곡선이 이 역할을 하고, 모의실험의 곡선은 그 모양과 같다.
 - 신조선 모드는 검증기(`offchain/verifier`, 판정 설정 `"mode": "newbuild"`)에도 넣었다. 설치 전 데이터 없이 정산하고, CSV에서 연구 코드 함수로 따로 계산한 추정치·하한·상한과 1e-12까지 같다(인수 테스트 4건). 데모 계약은 표준 방식으로 동작한다.
+
+### 5.5 문헌 기반 점검: 논문과 표준이 경고한 위험을 넣어도 기준을 지키는가
+
+설계 선택마다 근거 문헌을 대고, 문헌이 경고하는 위험을 시뮬레이터에 넣어 다시 돌렸다. 근거와 한계는 [`docs/evidence.md`](docs/evidence.md)에, 코드는 [`research/lit_check.py`](research/lit_check.py)에 있다. 조건마다 정직한 캠페인 2,000회, 판정은 5.1절과 같다.
+
+| 위험(근거) | 넣은 값 | 편향 | 하한 ≤ 참값 | 결과 |
+|---|---|---|---|---|
+| 전환 뒤 잔류(Hu & Wager 2022) | 지연 10분, 15분 제외 | −0.08%p<!--n:lit_check.json:by.tau10.bias:.2f--> | 99.0%<!--n:lit_check.json:by.tau10.cover:.1f*100--> | 합격 |
+| 〃 | 지연 20분, 15분 → 60분 제외 | −0.05%p<!--n:lit_check.json:by.tau20_x60.bias:.2f--> | 98.8%<!--n:lit_check.json:by.tau20_x60.cover:.1f*100--> | 제외를 늘려 합격 |
+| 해류 재분석 오차(Copernicus RMSD 0.16 m/s) | 독립 속력 오차 0.4 kn | −0.00%p<!--n:lit_check.json:by.vsd0_4.bias:.2f--> | 97.7%<!--n:lit_check.json:by.vsd0_4.cover:.1f*100--> | 합격 |
+| 재분석 풍속 오차(ERA5) | 2.0 m/s | −0.00%p<!--n:lit_check.json:by.usd2.bias:.2f--> | 97.0%<!--n:lit_check.json:by.usd2.cover:.1f*100--> | 합격 |
+| 유량계 잡음(IMO 연료 계측 불확도 연구) | 5% | −0.01%p<!--n:lit_check.json:by.sdm5.bias:.2f--> | 97.9%<!--n:lit_check.json:by.sdm5.cover:.1f*100--> | 합격 |
+| 선체 오염(Schultz 2007) | 연 10% + 설치 때 청소 | −0.00%p<!--n:lit_check.json:by.foul10_dock.bias:.2f--> | 97.9%<!--n:lit_check.json:by.foul10_dock.cover:.1f*100--> | 합격 |
+| 처치 뒤 변수 보정(Rosenbaum 1984) | 효과의 10%가 속력으로 | −0.10%p<!--n:lit_check.json:by.kappa0_1.bias:.2f--> | 99.4%<!--n:lit_check.json:by.kappa0_1.cover:.1f*100--> | 속력 유지 규칙 위반, 균형 검정 경보 59.8%<!--n:lit_check.json:by.kappa0_1.speed_flag:.1f*100--> |
+| 처치 뒤 선택(Montgomery et al. 2018) | v0.9.5 안전 예외 + 공개 모델로 그룹 골라 접기 | 지급자 이득 ON 연료의 +0.48%<!--n:lit_check.json:by.foldg_g.gain:.2f--> | – | **취약 → ITT로 고침** |
+| 〃 | v0.9.6 ITT + 효과 큰 ON 블록 10% 골라 접기 | 지급자 이득 −0.43%<!--n:lit_check.json:by.fold10_itt.gain:.2f--> | – | 이득 없음 |
+
+- **고친 것.** 안전 예외(C17)를 "기상 확인된 접기는 그룹을 추정에서 빼고 정상 정산"에서 "접은 시간도 추정에 남김(ITT)"으로 바꿨다. 옛 규칙에서는 공개 모델로 그룹마다 추정에 미칠 영향을 계산한 지급자가 재분석이 강풍을 확인하는 ON 블록에서 풍속계를 꾸며 접으면, 거의 모든 시행에서 이득을 봤다(이득 > 0 비율 99.9%<!--n:lit_check.json:by.foldg_g.gain_pos:.1f*100-->). 또 재분석(ERA5)은 해상 강풍을 과소 추정해서, 정직한 접기의 확인 실패가 30그룹 기간 하나를 위반 정산으로 만드는 일이 강풍 과소 20%에서 기간의 16.3%<!--n:lit_check.json:by.storm_g_hib20.period_hit:.1f*100-->에 생겼다. ITT에서는 정직한 강풍 캠페인 편향 −0.00%p<!--n:lit_check.json:by.storm.bias:.2f-->, 투자자 몫 93.0%<!--n:lit_check.json:by.storm.pay:.1f*100-->(옛 규칙 93.2%<!--n:lit_check.json:by.storm_g.pay:.1f*100-->)다. 격자 A~D·NA~ND의 강풍 시나리오(M6-3)는 같은 시드로 다시 돌렸다(`research/storm_patch.py`).
+- **늘린 것.** 전환 제외 길이를 배의 응답 시간에 맞추는 규칙과 캠페인 중 잔류 점검(PRD C19).
+- **근거를 붙인 것.** 속력 유지 운항 규칙(C11): 세일 효과가 속력으로 가면 편향은 언제나 지급자 쪽이고 정직한 운항과 조작을 구별할 수 없어 규칙과 검정이 함께 필요하다.
 
 ---
 
@@ -665,6 +685,9 @@ FEET는 2026년 10월 이스턴퍼시픽쉬핑 선박 2척(석션세일 22m 3기
 | 20 | 토크미터(축동력계) 조작 | 추정의 기준 계측기. EEXI 출력 제한(ShaPoLi)용 봉인·검증 장비이고 큰 조작은 유량계와의 균형 검정에 걸리지만, 검정 문턱 아래의 작은 조작은 추정에 들어간다. 토크미터와 유량계를 함께 조작하는 경우도 같다 | **신뢰 가정**(봉인 점검·검교정 기록 공시) |
 | 21 | 유량계 조작 탐지율의 통계적 한계 | 유량계 잡음이 크고 데이터가 짧으면 1% 조작을 99% 잡는 것은 어떤 검정으로도 불가능하다(`research/results/m9_bound.json`). 추정은 축동력 기준이라 이 조작이 지급액을 바꾸지 않는다 | 공시 |
 | 22 | 신조선(설치 전 데이터 없음) | 세일을 달고 건조된 배는 세일 없이 달린 기록이 없어 표준 방식의 학습 전제(3,600시간)를 채울 수 없다 | 신조선 모드(5.4절): 모의실험 486개 조건·실선박 9개 조건 통과, 검증기 구현·인수 테스트 4건 통과 |
+| 23 | 전환 뒤 잔류 효과가 15분보다 김 | 배마다 시운전 계단 시험으로 응답 시간 상수 τ를 재 제외를 `max(15분, 3τ)`로, 캠페인 중 OFF 첫 시간 잔류 점검(경보면 제외를 늘려 재정산). 지연 20분을 15분 제외로 두면 편향 −0.32%p<!--n:lit_check.json:by.tau20.bias:.2f-->이지만 점검이 99.8%<!--n:lit_check.json:by.tau20.carry_flag:.1f*100--> 경보 | 모의실험 완료(5.5절), 시운전 측정 필요 |
+| 24 | 세일 효과가 속력으로 나타나는 운항(출력·회전수 일정) | 속력은 처치 뒤 변수라 기준 모델 보정이 편향을 만든다(지급자 유리). 계획 속력 유지를 운항 규칙으로 두고 속력 균형 검정으로 잡는다. 효과의 25%가 속력으로 가면 경보 100.0%<!--n:lit_check.json:by.kappa0_25.speed_flag:.1f*100--> | 모의실험 완료(5.5절), 자동 속력 유지 장비 확인 필요 |
+| 25 | 강풍 접기의 절감 손실 | ITT에서는 접은 시간의 절감이 0으로 정산되어 투자자가 접기 위험을 진다(시뮬레이션 기후에서 ON 블록의 4.4%<!--n:lit_check.json:by.storm.fold_share:.1f*100-->) | 항로별 접기 빈도를 예상 절감과 φ 산정에 반영 |
 
 ---
 
@@ -676,7 +699,7 @@ FEET는 2026년 10월 이스턴퍼시픽쉬핑 선박 2척(석션세일 22m 3기
 |---|---|---|
 | 금융 구조·검증 방법 설계 | 완료 | 3·4장, [PRD](docs/PRD.md) |
 | 솔라나 프로그램 | 명령 20/20(P0 15 + 토큰화 P1 5), 테스트 통과 | 6.1절 |
-| 오프체인(합성 데이터·검증기·실행기) | 완료, 인수 테스트 21건 통과(신조선 모드 4건 포함) | `offchain/`, `scripts/run` |
+| 오프체인(합성 데이터·검증기·실행기) | 완료, 인수 테스트 23건 통과(신조선 모드 4건, 안전 예외 ITT 3건 포함) | `offchain/`, `scripts/run` |
 | 웹 | 5화면, Lighthouse 데스크톱 성능·접근성·권장 사항 기준 통과 | `app/` |
 | 측정 모의실험 | 격자 A~D 486개 조건 + 방법 비교 R8 | 5.1절 |
 | 경제성 모의실험 | 정산 3 × 기간 3 × 연료가 5, 경로 20,000개씩 | 5.2절 |
@@ -685,6 +708,7 @@ FEET는 2026년 10월 이스턴퍼시픽쉬핑 선박 2척(석션세일 22m 3기
 | 경쟁 방식 비교 | 측정 10가지 방식 × 186개 조건 × 2,000회(안전 조건 SaveSail 186/186<!--n:compare.json:summary.SS.safe:.0f-->), 실선박 7가지 방식, 금융 6가지 구조 × 연료가 5경로 | 10장 |
 | devnet 3회 연속 실행 | 3/3 성공(P1 포함 현재 바이너리), 회당 525건·1,494~1,524초(기준 1,800초), 서명 확인 525/525, 화면 값 체인 대조 333/333 | [`docs/deployments.md`](docs/deployments.md) |
 | devnet 토큰화(P1) | Token ACL MintConfig·ABL 허용 목록 생성, 목록 지갑 해제·수령 성공, 목록 밖 지갑 실패 4건 체인 기록, 점검 11/11 | [`docs/deployments.md`](docs/deployments.md) P1절 |
+| 문헌 근거 점검 | 설계 선택마다 논문·표준 48건과 대조([`docs/evidence.md`](docs/evidence.md)), 문헌이 경고한 위험 46개 조건 × 2,000회 시험, 안전 예외 규칙 수정(ITT) | 5.5절 |
 | 외부 확인 | 0 / 4 | 9.4절 |
 
 ### 12.2 일정
@@ -765,6 +789,13 @@ FEET는 2026년 10월 이스턴퍼시픽쉬핑 선박 2척(석션세일 22m 3기
 46. Hellenic Shipping News, "Quantifying energy savings from wind-assisted propulsion systems (WAPS): A case study on the Pacific Sentinel" (2025-12) — https://www.hellenicshippingnews.com/quantifying-energy-savings-from-wind-assisted-propulsion-systems-waps-a-case-study-on-the-pacific-sentinel/ · Maritime Executive, "EPS Tanker Studied to Determine Results of Wind-Assisted Propulsion" (2025-12-08) — https://maritime-executive.com/article/eps-tanker-studied-to-determine-results-of-wind-assisted-propulsion · SAFETY4SEA, "GCMD: Wind-assisted propulsion yields 7.2% average energy savings" — https://safety4sea.com/gcmd-wind-assisted-propulsion-yields-7-2-average-energy-savings/
 47. Malinin et al., "Shifts 2.0: Extending The Dataset of Real Distributional Shifts" (2022), 화물선 동력 데이터 — https://arxiv.org/abs/2206.15407 · Zenodo — https://zenodo.org/records/7057666
 48. Parkes, Camilleri, Hudson, Sobey, "Ship Power Prediction Dataset" (Silverstream 공기윤활장치 장착 대형선, system on/off) — https://service.tib.eu/ldmservice/dataset/ship-power-prediction-dataset · 사용 논문 — https://arxiv.org/pdf/2106.03428
+49. SaveSail 근거 문서 — 측정·데이터 처리 설계 선택별 문헌 48건과 시험 결과 — [docs/evidence.md](docs/evidence.md)
+50. Hu, Wager, "Switchback Experiments under Geometric Mixing" (2022, 2025 개정) — https://arxiv.org/abs/2209.00197
+51. Bojinov, Simchi-Levi, Zhao, "Design and Analysis of Switchback Experiments", *Management Science* 69(7) (2023) — https://arxiv.org/abs/2009.00148
+52. Montgomery, Nyhan, Torres, "How Conditioning on Posttreatment Variables Can Ruin Your Experiment and What to Do about It", *AJPS* 62(3) (2018) — https://doi.org/10.1111/ajps.12357
+53. Hollis, Campbell, "What is meant by intention to treat analysis?", *BMJ* 319 (1999) — https://doi.org/10.1136/bmj.319.7211.670
+54. Gandoin, Garza, "Underestimation of strong wind speeds offshore in ERA5", *Wind Energy Science* 9 (2024) — https://doi.org/10.5194/wes-9-1727-2024
+55. Copernicus Marine, MULTIOBS_GLO_PHY_015_003 품질 문서(표층 해류 RMSD 0.16 m/s) — https://catalogue.marine.copernicus.eu/documents/SQO/CMEMS-MOB-SQO-015-003.pdf
 
 ---
 
