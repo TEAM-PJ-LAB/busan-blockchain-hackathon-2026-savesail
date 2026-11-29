@@ -38,6 +38,7 @@ python3 research/run_all.py --quick 20 --twice  # 축소판을 두 번 돌려 �
 | `interval_alt.py` | 투자자 몫을 올릴 수 있는지: 표준 추정에 신조선 모드의 설계 기반 신뢰구간을 붙여 채택 구간과 비교(12개 조건 × 2,000회) → `results/interval_alt.json` |
 | `lit_check.py` | 문헌 기반 견고성 점검([`docs/evidence.md`](../docs/evidence.md)): 전환 잔류(지연 τ, 제외 길이, 캠페인 중 점검), 속력 반응, 재분석 속력·풍속 오차와 강풍 과소, 계측 잡음, 오염, 안전 예외 규칙(v0.9.5·기각안·ITT)과 골라 접기 공격, 46개 조건 × 2,000회 → `results/lit_check.json`, `lit_check.md` |
 | `storm_patch.py` | C17 변경 뒤 저장된 격자 원자료에서 강풍 시나리오만 같은 시드로 다시 실행(연구 워크플로 `grids=STORM`, `patch_branch`) |
+| `fold_econ.py` | ITT(C17 v0.9.6)의 강풍 접기 손실(같은 시드 정직한 캠페인 400회)과 그 손실을 넣은 금융 모형: 같은 φ와 IRR 12%로 다시 푼 φ, 5개 연료가 경로 → `results/fold_econ.json`, `fold_econ.md` |
 | `results/newbuild/` | 신조선 모드(PRD C28, README 5.4절) 판정: `judgement.json`(격자 NA~ND), `m9_check.json`, `recheck_NR.json`(새 시드 재확인). `v1`·`v2`·`v3`은 기준을 넘지 못한 이전 방식의 판정(보관) |
 | `legacy/` | v1(6시간 블록·로그선형 모델·그룹 부트스트랩) 실험 E1~E7 재현용. 결과는 `results/v1/` |
 

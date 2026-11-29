@@ -13,6 +13,7 @@ BASE = dict(
     C=4_000_000.0, S0=1500.0, perf_sd=0.30, yr_sd=0.10, T=10, post=5, phi=0.75, opex=0.02,
     disc=0.08, senior_rate=0.05, dscr=1.5, p_cons=500.0, price="flat750", settle="trueup",
     camp1_h=3600, campN_h=900, reserve_years=1.0, n=20_000, seed=11,
+    fold_loss=0.0,  # share of the saving lost to safety folds, which settle at zero under C17 v0.9.6 (fold_econ.py)
 )
 
 # payout ratio h(H) = E[max(LB,0)/true] and its sd vs cumulative randomized hours H, measured with the
@@ -92,7 +93,7 @@ def simulate(cfg, phi=None, detail=False):
     on = np.full(Y, 1.0)
     on[:T] = 0.95
     on[0] = 0.80
-    act = c["S0"] * perf[:, None] * yr * on  # actual saved tonnes
+    act = c["S0"] * (1 - c["fold_loss"]) * perf[:, None] * yr * on  # actual saved tonnes
     val = act * P  # actual saved value (USD)
 
     # verified value per contract year
@@ -122,7 +123,7 @@ def simulate(cfg, phi=None, detail=False):
 
     # senior sizing: P2 of conservative-price verified cash flow covers debt service x DSCR
     mh, _ = h_of(np.where(np.arange(T) == 0, c["camp1_h"], c["campN_h"])) if c["settle"] != "ideal" else (np.ones(T), 0)
-    cons = phi * c["S0"] * perf[:, None] * on[:T] * mh * c["p_cons"] - c["opex"] * c["C"]
+    cons = phi * c["S0"] * (1 - c["fold_loss"]) * perf[:, None] * on[:T] * mh * c["p_cons"] - c["opex"] * c["C"]
     ds = max(np.percentile(cons, 2, axis=0).min() / c["dscr"], 0.0)
     senior = min(ds * annuity_factor(c["senior_rate"], T), c["C"])
     junior0 = c["C"] - senior

@@ -1,8 +1,8 @@
 # 예상 질문 답변집 (PRD S7)
 
-> 60문항(금융 19, 기술 24, 사업·부산 17). 답변은 45초 안에 말할 수 있는 길이로 썼다. 괄호 안은 근거: `README n` = README 14장 출처 번호, `econ` = `research/results/econ.json`, `judge` = `research/results/judgement.json`, `compare` = `research/results/compare.json`·`econ_compare.json`, `PRD` = `docs/PRD.md`. 실험 수치는 모의실험 결과이며 실제와 다를 수 있다. 법률·금융 전문가 검토 전이다.
+> 61문항(금융 20, 기술 24, 사업·부산 17). 답변은 45초 안에 말할 수 있는 길이로 썼다. 괄호 안은 근거: `README n` = README 14장 출처 번호, `econ` = `research/results/econ.json`, `judge` = `research/results/judgement.json`, `compare` = `research/results/compare.json`·`econ_compare.json`, `PRD` = `docs/PRD.md`. 실험 수치는 모의실험 결과이며 실제와 다를 수 있다. 법률·금융 전문가 검토 전이다.
 
-## 금융 (19)
+## 금융 (20)
 
 **F1. 이건 결국 리스 아닌가요?**
 리스는 장치 성능과 상관없이 정해진 리스료를 냅니다. SaveSail은 고정 지급이 없고, 검증된 절감 연료 × 연료 가격 × φ만 냅니다. 절감이 0이면 지급도 0이라 성능 위험이 지급자에서 투자자로 옮겨 갑니다. (README 3장, 10장)
@@ -60,6 +60,9 @@ IFRS 16은 성과·사용량에 연동된 변동 리스료를 리스부채 최�
 
 **F19. 고정 리스나 직접 구매보다 지급자에게 정말 나은가요?**
 위험에서는 그렇고, 평균에서는 늘 그렇지는 않습니다. 같은 세일, 같은 투자자 수익률로 맞추면 지급자 손실 확률은 SaveSail 0%, 고정 리스 3.09%<!--n:econ_compare.json:prices.flat750.LEASE.loss:.2f-->, 직접 구매 0.46%<!--n:econ_compare.json:prices.flat750.OWN.loss:.2f-->입니다(연료가 750달러 유지). 연료가가 그대로면 지급자 NPV 평균은 리스 437만<!--n:econ_compare.json:prices.flat750.LEASE.npv_mean:.0f-->, SaveSail 359만<!--n:econ_compare.json:prices.flat750.SS.npv_mean:.0f--> 달러로 리스가 높습니다. 차이는 세일을 끄는 시간과 성능 위험을 투자자가 떠안는 값입니다. 연료가가 2년차부터 460달러면 SaveSail 222만<!--n:econ_compare.json:prices.drop460.SS.npv_mean:.0f-->, 리스 105만<!--n:econ_compare.json:prices.drop460.LEASE.npv_mean:.0f--> 달러로 뒤집힙니다. (README 10.4·10.5, compare)
+
+**F20. 강풍으로 세일을 접으면 투자자 수익은 어떻게 되나요?**
+접은 시간의 절감은 0으로 정산되므로 투자자가 그 위험을 집니다. 지급자가 접어서 이득을 볼 길을 막으려고 고른 규칙입니다(T12). 바람이 센 시뮬레이션 기후에서는 절감의 9.9%<!--n:fold_econ.json:sim_loss:.1f*100-->가 사라지고, 같은 후순위 IRR 12%를 맞추려면 φ를 0.785에서 0.870<!--n:fold_econ.json:by.resolved_99_flat750.phi:.3f-->으로 올립니다. 그래도 지급자 손실 확률은 0%입니다. 계약마다 항로의 접기 빈도로 φ를 정합니다. (README 위험 25, `research/fold_econ.py`)
 
 ## 기술 (24)
 
