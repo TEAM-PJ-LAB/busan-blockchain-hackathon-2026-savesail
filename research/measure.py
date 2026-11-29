@@ -45,14 +45,41 @@ BASE = dict(
     ind_u_hibias=0.0,
     carry_z=3.0,  # C19 v0.9.6 carryover check: OFF first measured hour vs the rest, alarm at t < -carry_z
     storm_rule="itt",  # C17 v0.9.6: safety folds stay in the estimate (intention to treat); "group" = v0.9.5 rule
+    # sail installation (C30 v0.9.7). park_cd: true drag coefficient of the stopped sail (0 = no stopped-sail drag, the
+    # model before v0.9.7); sail_kw / standby_kw: true electric power of the sail running / stopped; aux_sfoc: true
+    # generator fuel per electric kWh. Area 480 m2 = five 24 m x 4 m rotors (the layout of Pan Ocean's VLOC).
+    sail_area=480.0, eta_d=0.70, park_cd=0.0, sail_kw=125.0, standby_kw=2.0, aux_sfoc=0.215,
 )
+# demo installation and committed bounds for net settlement (C30 v0.9.7): five 24 m x 4 m rotors, 25 kW each when
+# running (Interreg North Sea WASP: 15-35 kW average per Norsepower rotor). The true values of each simulated ship are
+# drawn inside the committed ranges; the verifier deducts at the payer-favourable end.
+NET_DEMO = dict(sail_kw=125.0, standby_kw=2.0, sail_area=480.0)
+# the demo's rotors tilt (Sea Zhoushan has tilting foundations) and lie flat in OFF blocks; "upright" is the general case
+NET_ENV = dict(cd=(0.40, 0.70), eta=(0.65, 0.75), aux=(0.195, 0.235), meter_sd=0.005, off_state="tilted")
+NET_ENV_UPRIGHT = dict(NET_ENV, off_state="upright")
+NET_TRUE = dict(park_cd=(0.40, 0.70), eta_d=(0.65, 0.75), aux_sfoc=(0.200, 0.225))
+
+
+def net_truth(seed, ranges=None):
+    """True stopped-sail drag coefficient, propulsive efficiency and generator fuel per kWh of one simulated ship."""
+    rng = np.random.default_rng([seed, 99])
+    return {k: float(rng.uniform(*v)) for k, v in (ranges or NET_TRUE).items()}
+
+
+KN = 0.514444  # m/s per knot
+RHO_AIR = 1.225  # kg/m3, standard sea-level air
+SFOC_REF = 0.170  # kg/kWh at the SFOC minimum (fuel-equivalent units -> kW: divide by this)
 # scenario keys (evaluate); defaults = honest campaign
 # carry_tau: first-order lag (minutes) of the sail's effect after each switch (Hu & Wager 2022 carryover)
 # speed_resp: share of the sail's effect taken as speed instead of lower load (0 = speed held, 1 = constant power)
 # att_fold: share of groups where the payer fakes a fold-level wind in ON blocks the reanalysis would confirm (C17)
 SCEN = dict(att_offon=0.0, exclude_viol=True, att_withhold=0.0, att_who="payer", fc_noise=0.3,
             att_speed=0.0, att_report=None, att_meter=0.0, att_shift=0.0, storm=False, carry_tau=0.0, speed_resp=0.0,
-            att_fold=0.0, fold_oracle=False, carry_diag=False)
+            att_fold=0.0, fold_oracle=False, carry_diag=False, net=None, off_tilt=False)
+# net (C30 v0.9.7): dict of the verifier's committed bounds -> evaluate also returns the net-settlement terms in kg:
+#   cd=(lo, hi), eta=(lo, hi) stopped-sail drag coefficient and propulsive efficiency, aux=(lo, hi) generator kg per
+#   kWh, meter_sd = sail-feeder meter gain error (per campaign), off_state = "upright" | "tilted" (with off_tilt: the
+#   crew lowers the sails flat in OFF blocks; a tilted envelope with off_tilt False is a crew that did not)
 HPY = 6000.0  # sailing hours per year
 FOLD_PHI = 0.785  # investor share (PRD C4), used by the greedy fold attacker to price its gain
 
@@ -96,6 +123,63 @@ def shaft_fuel(shaft, mcr, ab, shop=SHOP):
     """Shaft power converted to fuel on the meter's scale with the calibrated curve (estimator fuel, C22)."""
     ld = shaft / mcr
     return shaft * np.polyval(shop, ld) * np.exp(ab[0] + ab[1] * ld)
+
+
+def parked_drag_kw(U, th_deg, V_kn, area, cd, eta_d, rho=RHO_AIR):
+    """Shaft-power equivalent (kW, signed) of the air drag of a stopped sail (C30 v0.9.7).
+
+    A stopped rotor is a bluff cylinder: its force lies along the apparent wind, F = 0.5 rho cd A Va^2. The part that
+    resists the ship is F cos(beta) = 0.5 rho cd A Va (U cos th + V), negative when the apparent wind comes from abaft
+    the beam. The engine delivers F V / eta_d more shaft power (eta_d: propulsive efficiency; Norsepower quotes rotor
+    thrust as propulsion power at 0.7). U: true wind m/s, th: true wind angle from the bow (0 = head wind), V: knots.
+    `cd` and `eta_d` may be (for-positive, for-negative) pairs: the verifier's conservative bound uses the high drag
+    coefficient and low efficiency where the stopped sail costs fuel and the opposite where it helps."""
+    v = np.asarray(V_kn, float) * KN
+    t = np.radians(th_deg)
+    head = np.asarray(U, float) * np.cos(t) + v
+    va = np.hypot(head, np.asarray(U, float) * np.sin(t))
+    q = 0.5 * rho * area * va * head * v / 1000.0
+    if isinstance(cd, tuple):
+        return np.where(q > 0, q * cd[0] / eta_d[0], q * cd[1] / eta_d[1])
+    return q * cd / eta_d
+
+
+def net_bound_kw(U, th_deg, V_kn, area, cd, eta, side="lb"):
+    """Stopped-sail drag the verifier deducts, from the committed (lo, hi) ranges cd and eta. side "lb" (the bound that
+    is paid): largest drag where it costs fuel, smallest help where it helps (payer-favourable); "mid": range centres
+    (point estimate); "ub": the opposite ends."""
+    if side == "mid":
+        return parked_drag_kw(U, th_deg, V_kn, area, (cd[0] + cd[1]) / 2, (eta[0] + eta[1]) / 2)
+    if side == "ub":
+        return parked_drag_kw(U, th_deg, V_kn, area, (cd[0], cd[1]), (eta[1], eta[0]))
+    return parked_drag_kw(U, th_deg, V_kn, area, (cd[1], cd[0]), (eta[0], eta[1]))
+
+
+def aux_rate(aux, side="lb"):
+    """Committed generator fuel per electric kWh (lo, hi): the paid bound deducts the high end, the point estimate the
+    centre, the upper bound the low end."""
+    return {"lb": aux[1], "mid": (aux[0] + aux[1]) / 2, "ub": aux[0]}[side]
+
+
+def drag_fuel(shaft, mcr, ab, dP, shop=SHOP):
+    """Fuel of dP extra shaft power at the hour's load on the calibrated SFOC curve (same units as shaft)."""
+    return shaft_fuel(shaft + dP, mcr, ab, shop) - shaft_fuel(shaft, mcr, ab, shop)
+
+
+def settle_weight(off, tw, L):
+    """Settlement weight of each campaign hour (C31 v0.9.7): full except the transition minutes right after an
+    OFF -> ON switch (the block before the campaign counts as OFF). `tw` is the estimator's transition weight."""
+    ob = np.asarray(off).reshape(-1, L)[:, 0]
+    prev = np.concatenate([[True], ob[:-1]])
+    return np.where(np.repeat(prev & ~ob, L), tw, 1.0)
+
+
+def net_rate(x, delta):
+    """Saving rate whose settlement value W x r/(1-r) is the gross value minus delta x W (C30 v0.9.7). The on-chain
+    program values a period as ON-fuel x r/(1-r); signing this rate deducts the sail's own fuel without a program change."""
+    g = x / (1.0 - x) - delta
+    g = max(g, -0.99)
+    return g / (1.0 + g)
 
 
 def fuel_of(c, st, ell, hrs):
@@ -634,7 +718,7 @@ def prepare(c, seed):
         twt = trans_weight(np.arange(t0) % L, c["trans"]) * obs[:t0]
         eps = placebo_eps(rng, fuel_tr, pcf, twt, L, G, c["B"], ng)
     return dict(c=c, seed=seed, rng_seed=seed + 7_777_777, T=T, t0=t0, ng=ng, n=n, camp=camp, grp=grp, blk=blk,
-                is_off=is_off, tw=tw, raw=raw, s_h=s_h, V=V, D=D, U=U, nos=nos, ell=ell, mcr=mcr, vid=vid, fref=fref, load0=load0,
+                is_off=is_off, tw=tw, raw=raw, s_h=s_h, V=V, D=D, U=U, th=th, nos=nos, ell=ell, mcr=mcr, vid=vid, fref=fref, load0=load0,
                 m_fuel=m_fuel, eta=eta, m_q=m_q, Vo=Vo, Uo=Uo, tho=tho, Hso=Hso, Dobs=Dobs, obs=obs, m_ba=m_ba, bdn=bdn,
                 Vind=Vind, Uref=Uref, thref=thref, Href=Href, kn=kn, beta=beta, pred_tr=pred_tr, meas_tr=meas_tr, fuel_tr=fuel_tr, shaft_tr=shaft_tr, eps=eps, bq=bq)
 
@@ -673,6 +757,15 @@ def evaluate(st, sc=None):
         V[off_eff] *= 1 + sc["att_speed"]
     e = carry_state(sail_on, c["L"], c["trans"], sc["carry_tau"]) if sc["carry_tau"] else sail_on.astype(float)
     f = 1 - s_h * e  # required propulsion power with the sail / without it, at the same speed
+    idle = raw <= 0  # wind within 20 degrees of the bow: the sail has no thrust and its controller stops it
+    run_ = e * ~idle  # share of each hour the sail is spinning
+    if c["park_cd"]:  # C30 v0.9.7: a stopped sail adds air drag (OFF blocks, folds, idle) as a share of the required power
+        d_h = parked_drag_kw(st["U"][camp], st["th"][camp], V, c["sail_area"], c["park_cd"], c["eta_d"]) \
+            / (ell_n * st["mcr"] / SFOC_REF)
+        stopped = 1 - run_
+        if sc["off_tilt"]:  # tilting sails lowered flat in commanded OFF blocks: no upright stopped-sail drag there
+            stopped = stopped * ~off_eff
+        f = f + d_h * stopped
     if sc["speed_resp"]:  # part of the sail's thrust shows as speed (power ~ V^3); nos is the no-sail fuel at that speed
         V = V * f ** (-sc["speed_resp"] / 3)
         ell_n = ell_n * f ** (-sc["speed_resp"])
@@ -773,6 +866,33 @@ def evaluate(st, sc=None):
     on_all = (~off_eff & ~excl) * tw * st["obs"][camp]  # hours with data: kg_on only counts these
     truth = float(((nos - act) * on_all).sum() / (nos * on_all).sum())
     out = dict(r=r_hat, lb=float(lb), ub=float(ub), truth=truth, ng=int(ok_g.sum()))
+    if sc["net"]:  # C30 v0.9.7 net settlement terms (kg): what the verifier deducts and what the payer really gains
+        nb_ = sc["net"]
+        rn = np.random.default_rng(st["rng_seed"] + 4_040)
+        kw_true = c["sail_kw"] * run_ + c["standby_kw"] * (1 - run_)
+        kw_meter = kw_true * (1 + rn.normal(0, nb_["meter_sd"])) * np.exp(rn.normal(0, 0.003, n))
+        seen = obs.astype(float)  # the verifier deducts on hours with data
+        # OFF blocks of tilting sails lowered flat ~ the ship without the sail: no drag to deduct (C30)
+        # the verifier reads the controller's LOW state; "log_forged" is a log that says LOW while the sails stand
+        tilted = nb_.get("off_state", "upright") == "tilted" and (sc["off_tilt"] or nb_.get("log_forged", False))
+        drag, aux_ = {}, {}
+        for side in ("lb", "mid"):
+            if tilted:
+                drag[side] = 0.0
+            else:
+                dP = net_bound_kw(st["Uref"][camp], st["thref"][camp], Vind, c["sail_area"], nb_["cd"], nb_["eta"], side)
+                drag[side] = float((drag_fuel(shaft_m, st["mcr"], bq, dP * SFOC_REF) * seen).sum())
+            aux_[side] = float((kw_meter * aux_rate(nb_["aux"], side) * seen).sum())
+        drag_kg, aux_kg = drag["lb"], aux_["lb"]
+        W = float((meas * ~off_eff * settle_weight(off_eff, tw, c["L"]) * obs).sum())  # kg_on the program multiplies
+        out["net"] = dict(
+            W=W, aux_kg=aux_kg, drag_kg=drag_kg, aux_mid_kg=aux_["mid"], drag_mid_kg=drag["mid"],
+            # the payer's real gain over the campaign against the same ship without the sail: every hour's no-sail fuel
+            # minus actual fuel (negative in stopped hours with drag), minus the generator fuel the sail used
+            truth_kg=float((nos - act).sum() - (kw_true * c["aux_sfoc"]).sum()),
+            truth_gross_kg=float(((nos - act) * ~off_eff).sum()), aux_true_kg=float((kw_true * c["aux_sfoc"]).sum()),
+            drag_true_kg=float(((act - nos) * (1 - run_)).sum()),  # stopped hours' extra fuel (signed)
+            nos_kg=float(nos.sum()))
     if sc["carry_diag"]:  # C19 carryover check (Bojinov et al. 2023): first measured hour vs the rest, inside OFF blocks
         pos = np.tile(np.arange(c["L"]), ng * G)
         first = pos == int(np.argmax(trans_weight(np.arange(c["L"]), c["trans"]) > 0))  # first hour with measured minutes

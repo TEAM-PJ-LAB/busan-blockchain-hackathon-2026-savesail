@@ -406,7 +406,11 @@ async function settlePeriod(p: number, gpp: number, env: { path: string; hash: s
   const report = JSON.parse(readFileSync(join(outDir, `attest/report_${p}.json`), "utf8"));
   const rec = { period: p, payload: pl, outcome: ps.outcome, due: ps.due.toString(), entitlement: dl.entitlement.toString(),
     dist: ps.dist.map((x: BN) => x.toString()), lb: report.lb, est: report.est, ub: report.ub, flags: report.flags,
-    excluded: Object.keys(report.groups.excluded).length };
+    excluded: Object.keys(report.groups.excluded).length,
+    // C30-C33 (v0.9.7): net settlement terms; the payload's rates are net, report.lb/est/ub stay the gross estimate
+    net: report.net ? { lb: report.net.lb, est: report.net.est, ub: report.net.ub, on_fuel_kg: report.net.on_fuel_kg,
+      sail_kwh: report.net.sail_kwh, aux_kg: report.net.aux_kg, drag_kg: report.net.drag_kg, deemed_kg: report.net.deemed_kg,
+      delta: report.net.delta } : null };
   appendFileSync(join(outDir, "periods.jsonl"), JSON.stringify(rec) + "\n");
   record.periods.push(rec);
   console.log(`period ${p}: outcome ${ps.outcome} due ${ps.due.toString()} lb/est/ub ${pl.lb_bps}/${pl.est_bps}/${pl.ub_bps} flags ${pl.flags}`);

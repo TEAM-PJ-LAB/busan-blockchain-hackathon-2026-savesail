@@ -6,6 +6,9 @@ export type Tx = { step: string; sig: string; slot: number; cu?: number };
 export type Period = {
   period: number; outcome: number; due: string; entitlement: string; dist: string[]; lb: number; est: number; ub: number;
   flags: number; excluded: number;
+  /** v0.9.7 net settlement (absent in older records): rates the payload carries and the deducted sail fuel, kg */
+  net?: { lb: number; est: number; ub: number; on_fuel_kg: number; sail_kwh: number; aux_kg: number; drag_kg: number;
+    deemed_kg: number; delta: number } | null;
   payload: { kg_on: number; kg_miss_payer: number; kg_miss_inv: number; lb_bps: number; est_bps: number; ub_bps: number;
     compliance_bps: number; flags: number; report_hash: string; override_groups: number };
 };

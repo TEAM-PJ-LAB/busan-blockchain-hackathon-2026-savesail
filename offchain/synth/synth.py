@@ -25,12 +25,13 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "research"))
 import measure as m  # noqa: E402
 
 DRAFT_REF_M = 18.0      # laden draft of the demo VLOC
-SFOC_REF = 0.170        # kg/kWh at the SFOC minimum
-SAIL_POWER_KW = 120.0   # sail drive power when running
+SFOC_REF = m.SFOC_REF   # kg/kWh at the SFOC minimum
+SAIL_POWER_KW = 120.0   # sail drive power when running (default of the cfg key sail_kw)
 NO_OFF = 7
 OPS_HEADER = "hour,group,block,w,speed_kn,draft_m,wind_ms,wind_rel_deg,hs_m,shaft_kw,fuel_kg"
 CTRL_HEADER = "hour,group,block,cmd,state,power_kw,override"
 IND_HEADER = "hour,speed_ind_kn,wind_ms_ref,wind_rel_deg_ref,hs_m_ref"
+POWER_HEADER = "hour,sail_kw"  # sealed sail-feeder meter (C30 v0.9.7), signed per group with the meter key
 
 
 def sha(b: bytes) -> bytes:
@@ -64,6 +65,8 @@ class World:
         n = st["n"]
         self.sail_on = np.zeros(n, bool)
         self.act, self.meas = np.zeros(n), np.zeros(n)
+        self.power = {}
+        self.gain = 1 + np.random.default_rng([seed, 37]).normal(0, 0.005)  # feeder meter calibration error
 
     # ------------------------------------------------------------ fixed inputs
     def training_lines(self):
@@ -102,8 +105,19 @@ class World:
         sail = ~off | (off & viol)
         self.sail_on[idx] = sail
         hrs = t0 + idx
-        ell = st["ell"][hrs] * (1 - st["s_h"][idx] * sail)  # engine load with the sail as commanded/violated
+        run = sail & (st["raw"][idx] > 0)  # the controller stops the sail when the wind is within 20 degrees of the bow
+        f = 1 - st["s_h"][idx] * sail
+        if c["park_cd"]:  # C30 v0.9.7: a stopped sail's air drag, same rule as measure.evaluate
+            d_h = m.parked_drag_kw(st["U"][hrs], st["th"][hrs], st["V"][hrs], c["sail_area"], c["park_cd"], c["eta_d"]) \
+                / (st["ell"][hrs] * st["mcr"] / SFOC_REF)
+            stopped = ~run & ~off if c.get("off_tilt") else ~run  # tilting sails lie flat in OFF blocks
+            f = f + d_h * stopped
+        ell = st["ell"][hrs] * f  # engine load with the sail as commanded/violated
         act = m.fuel_of(c, st, ell, hrs)
+        rng = np.random.default_rng([self.seed, g, 31])
+        kw_true = np.where(run, c["sail_kw"], c["standby_kw"])
+        kw_meter = kw_true * self.gain * np.exp(rng.normal(0, 0.003, gh))
+        kw_ctrl = kw_true * np.exp(rng.normal(0, 0.01, gh))  # the sail maker's controller reading
         shaft = ell * st["mcr"] * st["m_q"][hrs]
         meas = act * st["m_fuel"][hrs]
         w = st["tw"][idx]
@@ -115,10 +129,13 @@ class World:
                                 st["tho"][h], st["Hso"][h], shaft[j] / SFOC_REF, meas[j]))
         for j, h in enumerate(hrs):
             cmd = "OFF" if off[j] else "ON"
-            state = "ON" if sail[j] else "OFF"
-            ctrl.append(f"{int(h)},{g},{int(blk[j])},{cmd},{state},{SAIL_POWER_KW if sail[j] else 0.0:.1f},0")
+            state = "ON" if sail[j] else ("LOW" if off[j] and c.get("off_tilt") else "OFF")  # LOW: lowered flat
+            ctrl.append(f"{int(h)},{g},{int(blk[j])},{cmd},{state},{kw_ctrl[j]:.1f},0")
         fuel_digest = sha("\n".join(ln.split(",")[-1] for ln in ops).encode())
         meter = dict(group=g, meter_digest=fuel_digest.hex(), meter_sig=self.key.sign(fuel_digest).hex())
+        lines = [f"{int(h)},{kw_meter[j]:.2f}" for j, h in enumerate(hrs) if st["obs"][h]]
+        dig = sha(g.to_bytes(4, "little") + "\n".join(lines).encode())
+        self.power[g] = ([POWER_HEADER] + lines, dict(group=g, digest=dig.hex(), sig=self.key.sign(dig).hex()))
         self.done_hours = max(self.done_hours, (g + 1) * gh)
         self.act[idx], self.meas[idx] = act, meas
         return ops, ctrl, meter
@@ -143,6 +160,13 @@ def write(path, lines):
         f.write("\n".join(lines) + "\n")
 
 
+def write_power(out_dir, wd, g):
+    """Sealed sail-feeder meter file of group g and its signature (C30 v0.9.7)."""
+    lines, meta = wd.power[g]
+    write(os.path.join(out_dir, f"power_{g}.csv"), lines)
+    json.dump(meta, open(os.path.join(out_dir, f"power_{g}.json"), "w"))
+
+
 def serve(cfg_path, out_dir):
     cfg = json.load(open(cfg_path))
     seed = cfg.pop("seed")
@@ -163,6 +187,7 @@ def serve(cfg_path, out_dir):
         write(os.path.join(out_dir, f"ops_{g}.csv"), [OPS_HEADER] + ops)
         write(os.path.join(out_dir, f"ctrl_{g}.csv"), [CTRL_HEADER] + ctrl)
         json.dump(meter, open(os.path.join(out_dir, f"meter_{g}.json"), "w"))
+        write_power(out_dir, wd, g)
         write(os.path.join(out_dir, "voyages.csv"), wd.voyage_lines())
         print(json.dumps(dict(group=g, root_ops=merkle_root(ops).hex(), root_ctrl=merkle_root(ctrl).hex(),
                               rows=len(ops))), flush=True)

@@ -11,7 +11,7 @@ export default function Overview() {
       <p className="lead">
         풍력 보조 추진 장치(세일)는 연료를 줄이지만, 설치 전후 연비를 비교하면 날씨·선체 오염 같은 다른 요인이 섞여 효과를 믿기 어렵다.
         SaveSail은 세일을 켜고 끄는 일정을 세 참여자의 해시 체인으로 미리 체인에 고정하고, 무작위로 끈 구간과 비교해 절감률을 잰 뒤
-        신뢰구간 하한만큼만 투자자에게 정산한다. 이 화면은 그 과정을 {run.cluster === "devnet" ? "devnet" : "로컬 체인(같은 프로그램 바이너리)"}에서 처음부터 끝까지 실행한 기록이다.
+        신뢰구간 하한만큼만 투자자에게 정산한다. {run.periods.some((p) => p.net) ? "정산은 세일이 쓴 전기와 세워 둔 세일의 공기 저항까지 뺀 순 절감으로 해서, 지급자는 세일이 없을 때보다 손해 보지 않는다. " : ""}이 화면은 그 과정을 {run.cluster === "devnet" ? "devnet" : "로컬 체인(같은 프로그램 바이너리)"}에서 처음부터 끝까지 실행한 기록이다.
       </p>
       <div className="grid" role="list">
         <div className="card" role="listitem"><div className="k">설치비(선순위/후순위)</div><div className="v">{usd(d.install_cost)} dUSD</div><small>{usd(d.caps[0])} / {usd(d.caps[1])}</small></div>
@@ -24,7 +24,7 @@ export default function Overview() {
       <div className="scroll">
         <table>
           <caption className="skip">분기별 판정과 정산</caption>
-          <thead><tr><th>분기</th><th>판정</th><th className="n">하한</th><th className="n">점추정</th><th className="n">상한</th><th className="n">정산액(dUSD)</th><th>정산 거래</th></tr></thead>
+          <thead><tr><th>분기</th><th>판정</th><th className="n">{run.periods.some((p) => p.net) ? "순 하한" : "하한"}</th><th className="n">점추정</th><th className="n">상한</th><th className="n">정산액(dUSD)</th><th>정산 거래</th></tr></thead>
           <tbody>
             {run.periods.map((p) => (
               <tr key={p.period}>

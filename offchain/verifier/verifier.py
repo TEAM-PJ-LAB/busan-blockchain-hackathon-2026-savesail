@@ -11,6 +11,12 @@ CLI: python3 verifier.py DATA_DIR CHAIN.json ENVELOPE.json OUT_DIR
 Envelope "mode": "standard" (default) trains the baseline on pre-installation data (training.csv, PRD C16);
 "newbuild" (C28) needs no training data: the SFOC curve is calibrated on the campaign hours, the baseline is
 cross-fitted on the campaign's own OFF hours and the bound is the design-based interval (measure.newbuild_interval).
+
+Envelope "sail" (C30-C32, v0.9.7) turns on net settlement: the sealed sail-feeder meter (power_<g>.csv, signed in
+power_<g>.json with the meter key) gives the sail's electric power, the verifier deducts the generator fuel for it and
+the stopped-sail air drag (measure.net_bound_kw, committed ranges, independent wind) and adds the deemed saving of
+undeclared stops, then signs the rate whose settlement value is gross minus that (measure.net_rate). Without "sail"
+the payload is the gross estimate (v0.9.6).
 """
 import csv
 import hashlib
@@ -32,6 +38,7 @@ FORMAT_VERSION = 1
 MIN_TEST_GROUPS = 30
 OUT_PAYER, OUT_INV = 1, 2
 REQUIRED = ("speed_kn", "draft_m", "wind_ms", "wind_rel_deg", "hs_m", "shaft_kw", "fuel_kg")
+STOPPED = ("OFF", "LOW")  # controller states of a stopped sail: OFF stands upright, LOW lowered flat (tilting sails)
 
 
 def hour_pos(h, L):
@@ -72,6 +79,7 @@ class Verifier:
         hour, vind, uref, thref, href = cols(h, rows, ["hour", "speed_ind_kn", "wind_ms_ref", "wind_rel_deg_ref", "hs_m_ref"])
         self.ind = {int(t): (a, b, cc, d) for t, a, b, cc, d in zip(hour, vind, uref, thref, href)}
         self.key = Ed25519PublicKey.from_public_bytes(bytes.fromhex(envelope["meter_public_key"]))
+        self.sail = envelope.get("sail")
         self.nb = envelope.get("mode", "standard") == "newbuild"
         if self.nb:
             self._engine()
@@ -173,6 +181,26 @@ class Verifier:
         return dict(t=round(t, 4), groups=int(len(d)), flagged=bool(hit),
                     exclusion_h=float(np.floor(c["trans"]) + 1) if hit else float(c["trans"]))
 
+    def power(self, g):
+        """Sealed sail-feeder meter readings of group g (C30): {hour: kW} or None when missing or not validly signed."""
+        path = os.path.join(self.dir, f"power_{g}.csv")
+        if not os.path.exists(path) or not os.path.exists(os.path.join(self.dir, f"power_{g}.json")):
+            return None
+        lines = lines_of(path)
+        meta = json.load(open(os.path.join(self.dir, f"power_{g}.json")))
+        digest = hashlib.sha256(g.to_bytes(4, "little") + "\n".join(lines).encode()).digest()
+        try:
+            self.key.verify(bytes.fromhex(meta["sig"]), digest)
+        except (InvalidSignature, KeyError, ValueError):
+            return None
+        if digest.hex() != meta.get("digest"):
+            return None
+        out = {}
+        for ln in lines:
+            h, kw = ln.split(",")
+            out[int(h)] = float(kw)
+        return out
+
     def est_fuel(self, fuel, shaft):
         """Fuel the estimator uses (C22): torque-meter shaft power through the calibrated SFOC curve."""
         return m.shaft_fuel(shaft, self.mcr, self.ab, self.shop) if self.c["fuel_src"] == "shaft" else fuel
@@ -200,6 +228,12 @@ class Verifier:
         payer_miss = inv_miss = override_below = 0  # override_below stays 0 since v0.9.6 (C17: folds are not refusals)
         folds = []
         kg_on = kg_miss_payer = kg_miss_inv = 0.0
+        # net settlement terms over every group whose ON fuel enters kg_on (C30-C32): cumulative, like the rate
+        W_all = kwh_all = 0.0
+        drag_rows, stop_rows, stops = [], [], []
+        pw_hours = pw_mismatch = 0
+        conflicts = []
+        prev_off = True  # the block before the campaign is the ship without the sail: treat as a switch
         off_blocks = off_ok = 0
         observed = expected = 0
         for g in groups:
@@ -228,7 +262,21 @@ class Verifier:
             cmd = {int(r[0]): r[3] for r in crows}
             state = {int(r[0]): r[4] for r in crows}
             override = {int(r[0]): r[6] == "1" for r in crows}
+            code = {int(r[0]): r[6] for r in crows}
+            ctrl_kw = {int(r[0]): float(r[5]) for r in crows}
             gh = L * G
+            # settlement weights (C31 v0.9.7): every ON hour counts in full except the transition minutes right after an
+            # OFF -> ON switch (the estimator's weights `w` stay as they are)
+            blk_cmd = {}
+            for t, v in sorted(cmd.items()):
+                blk_cmd.setdefault((t - int(env["train_h"])) // L % G, v)
+            first_off = {b: (blk_cmd.get(b - 1, "OFF") == "OFF") if b else prev_off for b in range(G)}
+            prev_off = blk_cmd.get(G - 1, "ON") == "OFF"
+            w_kg = np.where(np.array([first_off[int(b)] and cmd.get(int(t)) == "ON" for t, b in zip(hour, blk)], bool)
+                            if len(hour) else np.zeros(0, bool), w, 1.0)
+            kw = self.power(g) if self.sail else None
+            if self.sail and per == p and kw is None and not missing:
+                meter_ok = False  # sail-feeder meter missing or not validly signed: meter bit, adverse to the payer
             if per == p:
                 expected += gh
                 observed += len(rows)
@@ -239,11 +287,30 @@ class Verifier:
             viol = False
             if off != NO_OFF:
                 off_hours = [t for t, v in cmd.items() if v == "OFF"]
-                ok_blk = all(state[t] == "OFF" for t in off_hours)
+                ok_blk = all(state[t] in STOPPED for t in off_hours)
                 viol = not ok_blk
                 if per == p:
                     off_blocks += 1
                     off_ok += ok_blk
+            if self.sail and kw is not None:
+                sb = float(self.sail["standby_max_kw"])
+                hot = [t for t, v in cmd.items() if v == "OFF" and kw.get(t, 0.0) > sb and state[t] in STOPPED]
+                if hot:  # the feeder meter sees the sail running while its own log says stopped (C32)
+                    conflicts.append(dict(group=g, hours=len(hot)))
+                if per == p:
+                    ta, tr_ = self.sail["power_tol"]
+                    for t in cmd:
+                        if t in kw:
+                            pw_hours += 1
+                            pw_mismatch += abs(ctrl_kw[t] - kw[t]) > max(ta, tr_ * kw[t])
+            # stops inside commanded-ON blocks (C17 + C33): declared safety folds (1) and controller faults (2) stay
+            # intention to treat; a stop without either and below the storm reference is settled as if the sail ran
+            for t in sorted(cmd):
+                if cmd[t] == "ON" and state[t] in STOPPED and code.get(t, "0") != "1":
+                    _, _, _, Ur, _ = self.ind_cols(np.array([t]))
+                    kind = "fault" if code.get(t) == "2" else (
+                        "weather" if float(Ur[0]) >= env["storm_wind_ref_ms"] else "undeclared")
+                    stops.append((g, per, t, kind))
             folded = [t for t, v in override.items() if v and cmd[t] == "ON"]
             if folded and per == p:  # C17 v0.9.6: safety folds stay in the estimate (intention to treat); reported only
                 V_, _, _, Ur, _ = self.ind_cols(np.array(folded))
@@ -252,26 +319,39 @@ class Verifier:
                                   ref_wind_ms=round(float(Ur.max()), 2),
                                   weather_criterion=bool(ship and max(ship) >= env["storm_wind_ms"]
                                                          and float(Ur.max()) >= env["storm_wind_ref_ms"])))
-            on_fuel_w = float((fuel * w * ~is_off).sum())
+            on_fuel_w = float((fuel * w_kg * ~is_off).sum())
             # groups without a valid OFF block keep their commanded-ON hours for the estimate (C24)
             unp = dict(g=g, per=per, hour=hour, w=w, on=~is_off, D=draft / DRAFT_REF_M, shaft=shaft, fuel=fuel)
             if missing & 1:
                 if per == p:
                     payer_miss += 1
-                    kg_miss_payer += float((fuel * w).sum())
+                    kg_miss_payer += float((fuel * w_kg).sum())
                 excluded[g] = "payer_missing"
                 unpaired.append(dict(unp, kind="payer"))
                 continue
             if missing & 2:
                 if per == p:
                     inv_miss += 1
-                    kg_miss_inv += float((fuel * w).sum())
+                    kg_miss_inv += float((fuel * w_kg).sum())
                 excluded[g] = "investor_missing"
                 unpaired.append(dict(unp, kind="investor"))
                 continue
+            # tilting sails count as lowered only when every OFF hour of the group is logged LOW (C30)
+            off_hours_g = [t for t, v in cmd.items() if v == "OFF"]
+            low = bool(off_hours_g) and all(state[t] == "LOW" for t in off_hours_g)
+            net_in = dict(g=g, hour=hour, fuel=fuel, shaft=shaft, w_kg=w_kg, on=np.ones(len(hour), bool) if missing & 4
+                          else ~is_off, kw=kw, low=low)
+            if self.sail:
+                drag_rows.append(net_in)
+                W_all += float((fuel * w_kg * net_in["on"]).sum())
+                if kw is not None:
+                    kwh_all += sum(kw.get(int(t), 0.0) for t in hour)
+                hix = {int(t): i for i, t in enumerate(hour)}
+                stop_rows += [(fuel[hix[t]] * w_kg[hix[t]]) for (gg, _, t, kind) in stops if gg == g and kind == "undeclared"
+                              and t in hix]
             if missing & 4:
                 if per == p:
-                    kg_on += float((fuel * w).sum())
+                    kg_on += float((fuel * w_kg).sum())
                 excluded[g] = "verifier_missing"
                 unpaired.append(dict(unp, kind="verifier"))
                 continue
@@ -280,6 +360,10 @@ class Verifier:
             if viol:
                 excluded[g] = "off_violation"
                 unpaired.append(dict(unp, kind="payer"))
+                continue
+            if conflicts and conflicts[-1]["group"] == g:  # C32: the OFF block's evidence conflicts; nobody's violation
+                excluded[g] = "power_conflict"
+                unpaired.append(dict(unp, kind="verifier"))
                 continue
             recs.append(dict(g=g, hour=hour, blk=blk, w=w, off=is_off, D=draft / DRAFT_REF_M, vlog=vlog, uo=uo, tho=tho,
                              hso=hso, shaft=shaft, fuel=fuel))
@@ -365,6 +449,14 @@ class Verifier:
             tests["mass_balance"] = mass
         if not meter_ok:
             flags |= 2
+        if self.sail:  # C32: the two power records disagree, or the feeder meter saw a stopped sail running
+            share = pw_mismatch / pw_hours if pw_hours else 0.0
+            now_conf = [x for x in conflicts if x["group"] // gpp == p]
+            hit = share > float(self.sail["power_conflict_share"]) or bool(now_conf)
+            tests["power"] = dict(hours=pw_hours, mismatched=pw_mismatch, share=round(share, 4),
+                                  conflict_groups=[x["group"] for x in now_conf], flagged=hit)
+            if hit:
+                flags |= 4  # out of envelope: the bound is not updated this period (C15), nobody's violation
         if n_hours < env["min_campaign_h"]:
             flags |= 4
         miss_rate = 1 - observed / max(expected, 1)
@@ -426,8 +518,30 @@ class Verifier:
             mix = lambda x: (pv * x + ra) / (pv + pa)  # noqa: E731
             r_hat, lb, ub = mix(r_hat), mix(lb), mix(ub)
 
+        net = None
+        if self.sail:  # C30-C33 net settlement: deduct the sail's own fuel, add undeclared stops at the bound
+            sl = self.sail
+            tilted = sl.get("off_state", "upright") == "tilted"
+            drag = dict(lb=0.0, mid=0.0, ub=0.0)
+            for r in drag_rows:
+                if tilted and r["low"]:  # OFF blocks lowered flat ~ the ship without the sail: nothing to deduct
+                    continue
+                V_, _, _, Ur, thr = self.ind_cols(r["hour"])
+                for side in drag:
+                    dP = m.net_bound_kw(Ur, thr, V_, float(sl["area_m2"]), tuple(sl["cd"]), tuple(sl["eta_d"]), side)
+                    # marginal fuel on the meter's scale from the calibrated shop curve at each hour's load
+                    drag[side] += float(m.drag_fuel(r["shaft"], self.mcr, self.ab, dP, self.shop).sum())
+            aux = {side: kwh_all * m.aux_rate(tuple(sl["aux_kg_per_kwh"]), side) for side in drag}
+            deemed_kg = float(sum(stop_rows)) * max(lb, 0.0)
+            dl = {side: (aux[side] + drag[side] - deemed_kg) / W_all if W_all > 0 else 0.0 for side in drag}
+            net = dict(on_fuel_kg=W_all, sail_kwh=kwh_all, aux_kg=aux["lb"], drag_kg=drag["lb"], aux_mid_kg=aux["mid"],
+                       drag_mid_kg=drag["mid"], deemed_kg=deemed_kg, delta=dl["lb"], delta_mid=dl["mid"], delta_ub=dl["ub"],
+                       lb=m.net_rate(lb, dl["lb"]), est=m.net_rate(r_hat, dl["mid"]), ub=m.net_rate(ub, dl["ub"]))
+            lb_n, est_n, ub_n = net["lb"], net["est"], net["ub"]
+        else:
+            lb_n, est_n, ub_n = lb, r_hat, ub
         bps = lambda x: int(np.floor(x * 10_000))
-        lb_b, est_b, ub_b = bps(lb), int(round(r_hat * 10_000)), int(np.ceil(ub * 10_000))
+        lb_b, est_b, ub_b = bps(lb_n), int(round(est_n * 10_000)), int(np.ceil(ub_n * 10_000))
         est_b = min(max(est_b, lb_b), ub_b)
         ub_b = min(ub_b, 4999)
         lb_b = max(min(lb_b, est_b), -9999)
@@ -449,6 +563,11 @@ class Verifier:
             missing_rate=miss_rate, flags=flags, payload=payload)
         if folds:  # only present when the crew folded in this period, so reports without folds keep their bytes
             report["safety_folds"] = folds
+        if net is not None:
+            report["net"] = net
+            sp = [x for x in stops if x[1] == p]
+            if sp:  # C33: stops inside commanded-ON blocks this period, by kind (declared folds are in safety_folds)
+                report["stops"] = {k: sum(1 for x in sp if x[3] == k) for k in ("fault", "weather", "undeclared")}
         rep_bytes = json.dumps(report, sort_keys=True, separators=(",", ":"), default=float).encode()
         payload["report_hash"] = hashlib.sha256(rep_bytes).hexdigest()
         return payload, rep_bytes

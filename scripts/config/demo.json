@@ -11,17 +11,19 @@
       "s": 0.07,
       "hetero": true,
       "camp_h": 3600,
-      "train_h": 3600
+      "train_h": 3600,
+      "park_cd": 0.55,
+      "off_tilt": true
     },
     "install_cost": "4000000000000",
     "caps": [
-      "786232000000",
-      "3213768000000"
+      "776796000000",
+      "3223204000000"
     ],
     "senior_periods": 40,
-    "senior_per_period": "25097637100",
+    "senior_per_period": "24796426638",
     "opex_per_period": "20000000000",
-    "reserve_target": "50195274200",
+    "reserve_target": "49592853276",
     "retail_limit": "69930000000",
     "pro_limit": "4000000000000",
     "reveal_timeout_slots": 25,
@@ -38,7 +40,7 @@
       165,
       175
     ],
-    "phi_bps": 7850
+    "phi_bps": 8410
   },
   "quick": {
     "deal_id": 7,
@@ -51,17 +53,19 @@
       "s": 0.07,
       "hetero": true,
       "camp_h": 300,
-      "train_h": 3600
+      "train_h": 3600,
+      "park_cd": 0.55,
+      "off_tilt": true
     },
     "install_cost": "4000000000000",
     "caps": [
-      "786232000000",
-      "3213768000000"
+      "776796000000",
+      "3223204000000"
     ],
     "senior_periods": 4,
-    "senior_per_period": "25097637100",
+    "senior_per_period": "24796426638",
     "opex_per_period": "20000000000",
-    "reserve_target": "50195274200",
+    "reserve_target": "49592853276",
     "retail_limit": "69930000000",
     "pro_limit": "4000000000000",
     "reveal_timeout_slots": 25,
@@ -73,6 +77,6 @@
     "off_violations": [
       12
     ],
-    "phi_bps": 7850
+    "phi_bps": 8410
   }
 }

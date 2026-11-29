@@ -39,5 +39,28 @@
  "meter_public_key": null,
  "controller_public_key": null,
  "engine_curve_sha256": null,
- "mcr_kw": null
+ "mcr_kw": null,
+ "sail": {
+  "note": "C30-C33 v0.9.7 net settlement. Five 24 m x 4 m tilting rotors (480 m2, the layout of Pan Ocean's VLOC Sea Zhoushan); the demo lowers them flat in OFF blocks. cd: stopped-sail drag coefficient range (upper = 0.7, Roshko 1961 high-Reynolds circular cylinder), eta_d: propulsive efficiency range, aux_kg_per_kwh: generator fuel per electric kWh range from the generator shop test (the paid bound deducts the upper end), standby_max_kw: OFF-block feeder power above which the sail counts as running, power_tol: [kW, share] controller/meter agreement, power_conflict_share: mismatched-hour share that flags the period, off_state: upright (stopped sail stands, drag deducted) or tilted (lowered flat in OFF blocks and logged LOW, nothing to deduct for those groups)",
+  "area_m2": 480.0,
+  "cd": [
+   0.4,
+   0.7
+  ],
+  "eta_d": [
+   0.65,
+   0.75
+  ],
+  "aux_kg_per_kwh": [
+   0.195,
+   0.235
+  ],
+  "standby_max_kw": 10.0,
+  "power_tol": [
+   5.0,
+   0.1
+  ],
+  "power_conflict_share": 0.05,
+  "off_state": "tilted"
+ }
 }

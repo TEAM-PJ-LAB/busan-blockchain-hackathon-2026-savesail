@@ -29,19 +29,24 @@ function Chart({ rows }: { rows: { p: number; lb: number; est: number; ub: numbe
 export default function Verify() {
   const run = loadRun();
   const d = run.deal;
-  const rows = run.periods.map((p) => ({ p: p.period, lb: p.payload.lb_bps / 1e4, est: p.payload.est_bps / 1e4, ub: p.payload.ub_bps / 1e4 }));
+  const rows = run.periods.map((p) => ({ p: p.period, lb: p.lb, est: p.est, ub: p.ub }));
+  const net = run.periods.some((p) => p.net);
   return (
     <>
       <h1>검증: 무작위 OFF 구간과 비교한 누적 절감률</h1>
       <p className="lead">절감률 = 1 − (ON 실제/ON 예측) ÷ (OFF 실제/OFF 예측). 예측은 설치 전 1년 데이터로 맞춘 기준 모델이고, 신뢰구간은 설치 전 데이터에 같은 무작위 일정을 가상으로 적용해 얻은 반사실 오차 분포로 만든다(교차 적합 위약 보정).
         분기마다 지금까지 쌓인 데이터 전체로 다시 계산한다.</p>
+      {net && <p>정산은 <b>순 절감</b>으로 한다. 위 절감률(총 절감)에서 세일이 쓴 전기의 발전기 연료와, 세일을 세워 둔 시간이 있으면 그 공기 저항을 계약에 고정한 범위의 지급자에게 유리한 끝으로 뺀 값이 아래 &lsquo;정산 하한&rsquo;이다.
+        지급자가 세일이 없을 때보다 손해 보지 않게 하기 위해서다.</p>}
       <Chart rows={rows} />
       <div className="scroll"><table>
-        <thead><tr><th>분기</th><th className="n">하한</th><th className="n">점추정</th><th className="n">상한</th><th className="n">준수율</th><th>검사</th><th>판정</th><th>승인 2/3</th><th>보고서 해시</th></tr></thead>
+        <thead><tr><th>분기</th><th className="n">하한</th><th className="n">점추정</th><th className="n">상한</th>{net && <><th className="n">누적 세일 연료 공제(t)</th><th className="n">정산 하한(순)</th></>}<th className="n">준수율</th><th>검사</th><th>판정</th><th>승인 2/3</th><th>보고서 해시</th></tr></thead>
         <tbody>{run.periods.map((p) => (
           <tr key={p.period}>
-            <td>{p.period + 1}</td><td className="n">{pct(p.payload.lb_bps / 1e4)}</td><td className="n">{pct(p.payload.est_bps / 1e4)}</td>
-            <td className="n">{pct(p.payload.ub_bps / 1e4)}</td><td className="n">{(p.payload.compliance_bps / 100).toFixed(1)}%</td>
+            <td>{p.period + 1}</td><td className="n">{pct(p.lb)}</td><td className="n">{pct(p.est)}</td><td className="n">{pct(p.ub)}</td>
+            {net && <><td className="n">{p.net ? ((p.net.aux_kg + p.net.drag_kg - p.net.deemed_kg) / 1000).toFixed(1) : "—"}</td>
+              <td className="n">{pct(p.payload.lb_bps / 1e4)}</td></>}
+            <td className="n">{(p.payload.compliance_bps / 100).toFixed(1)}%</td>
             <td>{p.payload.flags ? FLAG.filter((_, i) => p.payload.flags >> i & 1).join(", ") : <span className="tag ok">이상 없음</span>}</td>
             <td>{OUTCOME[p.outcome]}</td>
             <td><TxLink run={run} sig={findTx(run, `approve_${p.period}_verifier0`)?.sig} label="1" /> · <TxLink run={run} sig={findTx(run, `approve_${p.period}_verifier1`)?.sig} label="2" /></td>
@@ -50,6 +55,7 @@ export default function Verify() {
       </table></div>
       <h2>판정 규칙</h2>
       <ul>
+        {net && <li>정산 하한(순)은 체인에 서명되는 값이다. 체인 프로그램은 &lsquo;ON 연료 × 비율/(1 − 비율)&rsquo;로 절감액을 계산하므로, 검증기는 그 값이 총 절감 하한에서 세일 연료를 뺀 양이 되는 비율을 서명한다.</li>}
         <li>누적 1,800 항해시간 전에는 하한을 쓰지 않는다(이 데모의 1분기는 {(d.groups_per_period * 15).toLocaleString()}시간이라 지급 0). 다음 분기에 앞선 연료까지 다시 평가해 따라잡는다.</li>
         <li>OFF 블록에서 세일을 켜면 준수율이 떨어지고, {d.comp_min_bps / 100}% 미만이면 그 분기는 상한과 기준 절감률({d.ref_rate_bps / 100}%) 중 큰 값으로 지급자에게 불리하게 정산한다.</li>
         <li>투자자 대표가 허용 상한({d.miss_max_bps / 100}%)을 넘겨 공개를 거부하면 그 분기 정상 연료는 0으로 정산한다.</li>
