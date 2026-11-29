@@ -289,7 +289,7 @@ def summary(pool, rows):
             over_amt=round(float(np.mean(p["over_amt"])), 4), abs_gap=round(float(np.mean(p["gap"])), 4),
             worst_bias=round(max(abs(d["bias"]) for d in per), 4), mean_abs_err=round(float(np.mean(p["abs_err"])), 4),
             fp_fail=sum(d.get("fp_fail", False) for d in per), ov_fail=sum(d.get("ov_fail", False) for d in per),
-            safe=p["safe"], of=p["nc"], off_share=0.2 if mt in ("SS", "NB", "OCc", "OCp", "OCm") else 0.0)
+            safe=p["safe"], of=p["nc"], off_share=0.2 if mt in ("SS", "NB", "OCc", "OCp", "OCm", "FT", "FTL") else 0.0)
     return summ
 
 

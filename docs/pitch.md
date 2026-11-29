@@ -32,7 +32,7 @@
 ## 3. 지금의 측정 방식은 틀린 금액을 정산한다
 
 - 같은 캠페인 186개 조건을 방식마다 2,000번씩 정산한 비교표(README 10.2). 열: 효과 0인데 지급하는 비율, 정산 기준을 지킨 조건 수(편향 ≤ 0.10%p, 잘못 지급·과다 지급 ≤ 2.5%)
-- 설치 전후 비교 56.6%<!--n:compare.json:summary.BA.false_pay:.1f*100--> · 0/186, ON/OFF 승무원 선택 16.6%<!--n:compare.json:summary.OCc.false_pay:.1f*100--> · 2/186, FEET식 전환 비교 63.6%<!--n:compare.json:summary.FT.false_pay:.1f*100--> · 0/186(GCMD 방법 공개 설명 재구성 [README 44]), 제조사 예측 100%(세일이 고장 나도) · 0/186
+- 설치 전후 비교 56.6%<!--n:compare.json:summary.BA.false_pay:.1f*100--> · 0/186, ON/OFF 승무원 선택 16.6%<!--n:compare.json:summary.OCc.false_pay:.1f*100--> · 2/186, FEET식 전환 비교 54.6%<!--n:compare.json:summary.FT.false_pay:.1f*100--> · 0/186(GCMD 방법 공개 설명 재구성 [README 44]), 제조사 예측 100%(세일이 고장 나도) · 0/186
 - 강조: SaveSail 2.4%<!--n:compare.json:summary.SS.false_pay:.1f*100--> · 186/186<!--n:compare.json:summary.SS.safe:.0f-->
 - 발표 노트: 전후 비교 가짜 효과 중앙값 2.21%p<!--n:judgement.json:summary.ba_median_abs:.2f-->, 세일 효과 6~10%의 22~37%
 - 메시지: 성과 연동 금융은 측정을 믿을 수 있어야 성립한다

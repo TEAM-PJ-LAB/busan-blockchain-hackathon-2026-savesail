@@ -22,7 +22,10 @@ SaveSail keeps econ.py's conservative OFF time (year 1 20%, later 5%); the row S
 (year 1: 3,600 campaign hours x 20% of 6,000 sailing hours = 12%; later 900 x 20% / 6,000 = 3%) with phi re-solved
 to the same investor IRR. "decomposition" (fuel price flat) splits SaveSail's gap to the lease: OFF time, then the
 rest with no OFF time and no lower-bound haircut (the price of moving performance risk to investors).
-Not modelled: payer default (it would load the lease and own structures, whose payer can run cash-negative years).
+Payer default (section "default"): the payer walks away after two cash-negative contract years in a row (cash =
+saving - payment, minus O&M where the payer carries it). Payments stop, the sail is repossessed (no saving after),
+and the investor or lender recovers R x the straight-line book value left (R = 0, 30%, 60%: an assumption, no
+source). Investor IRR then uses the cash actually received.
 
 Usage: python3 econ_compare.py   -> results/econ_compare.json, .md (needs results/compare.json for BA)
 """
@@ -95,6 +98,41 @@ def investor_irr(pay, c):
     return E.irr(cf)
 
 
+RECOVERY = (0.0, 0.3, 0.6)
+DEFAULT_PRICES = ("flat750", "drop600", "drop460")
+
+
+def default_stats(val, pay, c, opex_payer, upfront=0.0, principal=None):
+    """Two cash-negative years in a row -> the payer stops paying; see the module docstring."""
+    n, T, Y = c["n"], c["T"], c["T"] + c["post"]
+    om = c["opex"] * c["C"]
+    cash = val[:, :T] - pay - (om if opex_payer else 0.0)
+    neg = cash < 0
+    two = neg[:, 1:] & neg[:, :-1]
+    hit = two.any(1)
+    d = np.where(hit, two.argmax(1) + 1, T)  # last year the payer pays
+    alive = np.arange(T)[None, :] <= d[:, None]
+    disc = (1 + c["disc"]) ** -np.arange(1, Y + 1)
+    pc = np.zeros((n, Y))
+    pc[:, :T] = np.where(alive, cash, 0.0)
+    post = val[:, T:] - om
+    pc[:, T:] = np.where(hit[:, None], 0.0, post)
+    npv = (pc * disc).sum(1) - upfront
+    res = dict(default=float(hit.mean() * 100), payer_npv_mean=float(npv.mean() / 1e4),
+               payer_npv_p10=float(np.percentile(npv, 10) / 1e4), payer_loss=float((npv < 0).mean() * 100))
+    base = c["C"] if principal is None else principal
+    for R in RECOVERY:
+        rec = np.zeros((n, T))
+        rows = np.flatnonzero(hit & (d + 1 < T))
+        rec[rows, d[rows] + 1] = R * c["C"] * (T - d[rows] - 1) / T
+        recv = np.where(alive, pay - (0.0 if opex_payer else om), 0.0) + rec
+        ir = E.irr(np.column_stack([np.full(n, -base), recv]))
+        res[f"inv_loss_R{int(R * 100)}"] = float((ir < 0).mean() * 100)
+        res[f"inv_irr_p10_R{int(R * 100)}"] = float(np.percentile(ir, 10) * 100)
+        res[f"inv_irr_med_R{int(R * 100)}"] = float(np.median(ir) * 100)
+    return res
+
+
 def solve_phi(f, target, lo=0.2, hi=2.0):
     for _ in range(40):
         mid = (lo + hi) / 2
@@ -150,10 +188,12 @@ def main():
         rows["LEASE"] = dict(payment=lease / 1e4, **payer_stats(val, pay_l, c, False),
                              inv_irr_med=float(np.median(irr_l) * 100), inv_irr_p10=float(np.percentile(irr_l, 10) * 100),
                              inv_loss=0.0)
+        pays = {}
         for k, base in (("MP", exp_val), ("BA", val[:, :T] * e_ba)):
             phi = solve_phi(lambda f: investor_irr(f * base, c), target) if price == "flat750" else out[f"phi_{k}"]
             out.setdefault(f"phi_{k}", phi)
             pay = phi * base
+            pays[k] = pay
             ir = investor_irr(pay, c)
             rows[k] = dict(phi=phi, **payer_stats(val, pay, c, False), inv_irr_med=float(np.median(ir) * 100),
                            inv_irr_p10=float(np.percentile(ir, 10) * 100), inv_loss=float((ir < 0).mean() * 100))
@@ -169,6 +209,11 @@ def main():
         pay_o[:, :7] = sched
         rows["OWN"] = dict(**payer_stats(val, pay_o, c, True, upfront=0.2 * c["C"]))
         out["prices"][price] = rows
+        if price in DEFAULT_PRICES:
+            out.setdefault("default", {})[price] = dict(
+                SS=default_stats(val_ss, pay_ss, c, False), LEASE=default_stats(val, pay_l, c, False),
+                MP=default_stats(val, pays["MP"], c, False), BA=default_stats(val, pays["BA"], c, False),
+                OWN=default_stats(val, pay_o, c, True, upfront=0.2 * c["C"], principal=0.8 * c["C"]))
     json.dump(out, open(os.path.join(RESULTS, "econ_compare.json"), "w"), indent=1)
     lab = dict(SS="SaveSail", SS_d="SaveSail(설계 OFF 비율, φ 재산정)", LEASE="고정 리스", MP="제조사 예측 정산", BA="전후 비교 정산", OWN="직접 구매(해진공 보증 대출)")
     md = ["# 금융 구조 비교 (econ_compare.py)", "", f"투자자 목표 IRR(중앙값) {out['target_irr'] * 100:.2f}%, 고정 리스료 연 {out['lease'] / 1e4:.1f}만 달러", ""]
@@ -180,6 +225,13 @@ def main():
                       f"{r['neg_year']:.1f}% | {r.get('inv_irr_med', float('nan')):.1f}% | {r.get('inv_irr_p10', float('nan')):.1f}% | "
                       f"{r.get('inv_loss', float('nan')):.2f}% |")
         md.append("")
+    md += ["## 선사 부도(2년 연속 적자면 계약 포기, 회수율 R은 가정)", "",
+           "| 연료가 | 구조 | 부도 확률 | 지급자 NPV 평균 | 지급자 손실 | 투자자 손실 R=0 | R=30% | R=60% | 투자자 IRR 하위 10% (R=30%) |",
+           "|---|---|---|---|---|---|---|---|---|"]
+    for price, rows in out["default"].items():
+        for k, r in rows.items():
+            md.append(f"| {price} | {lab[k]} | {r['default']:.2f}% | {r['payer_npv_mean']:.0f} | {r['payer_loss']:.2f}% | "
+                      f"{r['inv_loss_R0']:.2f}% | {r['inv_loss_R30']:.2f}% | {r['inv_loss_R60']:.2f}% | {r['inv_irr_p10_R30']:.1f}% |")
     open(os.path.join(RESULTS, "econ_compare.md"), "w").write("\n".join(md))
     print("\n".join(md))
 
