@@ -6,7 +6,8 @@ Settled on each of the 9 campaigns (3 starts x effect 0/3/7%), 2,000 schedules e
   OCp  chosen by the payer from the performance monitor: first block start whose last hour ran below the model
   OCm  chosen by the maker / investor side: first block start whose last hour ran above the model
   FT   FEET-type on/off transition analysis on the crew's schedule (compare.py): adjacent ON/OFF block pairs whose
-       wind (+-1 m/s), wind angle (+-15 deg) and speed (+-0.2 kn) match, shaft power, no model, point estimate
+       wind (+-1 m/s), wind angle (+-15 deg) and speed (+-0.2 kn) match, shaft power, no model, mean pair saving
+  FTL  FT settled at the lower end of its 95% interval (mean - 1.96 x standard error of the pair savings)
   BA   before/after on the same campaign (sail ON in every hour), point estimate; one value per campaign
   MPr  maker's prediction with the claim off by the per-ship performance uncertainty (lognormal sd 0.30, compare.py).
        A claim equal to the real effect is not shown: the effect is written into this data as a power fraction, so a
@@ -75,9 +76,11 @@ def run_ship(a, reps, seed):
             fb, bo = bm(Yc * (1 - s_h * ~off)), np.bincount(cellb, off, nbk) > 0
             pr = (bo[ii] != bo[ii + 1]) & cond_ok
             if not pr.any():
-                return 0.0
+                return 0.0, 0.0
             on_i, off_i = np.where(bo[ii], ii + 1, ii)[pr], np.where(bo[ii], ii, ii + 1)[pr]
-            return float(1 - fb[on_i].sum() / fb[off_i].sum())
+            sv = 1 - fb[on_i] / fb[off_i]
+            se = sv.std(ddof=1) / np.sqrt(sv.size) if sv.size > 1 else np.inf
+            return float(sv.mean()), float(sv.mean() - 1.96 * se)
 
         def settle(off, s_h):
             F = Yc * (1 - s_h * ~off)
@@ -99,7 +102,7 @@ def run_ship(a, reps, seed):
 
         for s in EFFECTS:
             s_h = np.minimum(s * raw / max(raw.mean(), 1e-9), 0.45)
-            acc = {k: dict(e=[], x=[], t=[]) for k in ("SS", "OCc", "OCp", "OCm", "FT", "MPr")}
+            acc = {k: dict(e=[], x=[], t=[]) for k in ("SS", "OCc", "OCp", "OCm", "FT", "FTL", "MPr")}
             for _ in range(reps):
                 for k, off in (("SS", blk == rng.integers(0, G, size=ng)[grp]), ("OCc", pick("conv")),
                                ("OCp", pick("payer")), ("OCm", pick("maker"))):
@@ -108,10 +111,11 @@ def run_ship(a, reps, seed):
                     acc[k]["x"].append(x)
                     acc[k]["t"].append(t)
                     if k == "OCc":
-                        ft = transitions(off, s_h)
-                        acc["FT"]["e"].append(ft - t)
-                        acc["FT"]["x"].append(max(ft, 0.0))
-                        acc["FT"]["t"].append(t)
+                        ft, ftl = transitions(off, s_h)
+                        for kk, xx in (("FT", ft), ("FTL", ftl)):
+                            acc[kk]["e"].append(ft - t)
+                            acc[kk]["x"].append(max(xx, 0.0))
+                            acc[kk]["t"].append(t)
                 kappa = float(np.exp(rng.normal(-PERF_SD ** 2 / 2, PERF_SD)))
                 t_all = float((Yc * s_h).sum() / Yc.sum())
                 claim = (kappa * s_h) if s > 0 else np.minimum(0.06 * raw / max(raw.mean(), 1e-9), 0.45)
@@ -150,7 +154,7 @@ def main():
         if len(a) >= MIN_HOURS:
             rows += [dict(r, ship=name) for r in run_ship(a, reps, SEED + 1)]
     summ = {}
-    for k in ("SS", "OCc", "OCp", "OCm", "FT", "MPr"):
+    for k in ("SS", "OCc", "OCp", "OCm", "FT", "FTL", "MPr"):
         z, p = [r[k] for r in rows if r["s"] == 0], [r[k] for r in rows if r["s"] > 0]
         summ[k] = dict(max_abs_bias=max(abs(r[k]["bias"]) for r in rows), max_false_pay=max(d["false_pay"] for d in z),
                        max_overpay=max(d["overpay"] for d in p), min_pay=min(d["pay_mean"] for d in p),

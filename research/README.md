@@ -32,9 +32,9 @@ python3 research/run_all.py --quick 20 --twice  # 축소판을 두 번 돌려 �
 | `run_r4.py` | 선택적 공개 거부의 이득(10년 정산액 대비, 거부 처리 규칙 5가지 비교)과 상한 안 거부의 편향(M6 ①②) → `results/r4.json`, `r4.md` (R4, PRD C24) |
 | `run_all.py` | 위 단계를 한 번에 실행하고 시간·sha256 기록(R7) |
 | `fuelcast_check.py` | 공개 실선박 운항 데이터(FuelCast, CC BY-NC-ND 4.0)에 무작위 ON/OFF와 알려진 세일 효과를 넣어 같은 추정기·하한·판정 규칙을 적용 → `results/fuelcast.json`(README 5.3절). 원자료는 저장소에 없고 `python3 research/fuelcast_check.py <파일 폴더>`로 실행하며 `pandas`·`pyarrow`가 필요하다. `run_all.py`에는 들어 있지 않다 |
-| `compare.py` | 경쟁 방식 비교(README 10.2, PRD R11): 격자 A·B·D 186개 조건을 run_grid.py와 같은 시드로 만들고 SaveSail(표준·신조선), 전후 비교(점추정·정답으로 맞춘 안전 여유), 승무원·지급자·제조사가 고르는 ON/OFF, FEET식 전환 비교, 제조사 예측(약속대로·성능 불확실성 반영)으로 같은 캠페인을 정산 → `results/raw/cmp/`, `results/compare.json`, `compare.md`. GitHub Actions `research` 워크플로에서 격자 이름 `CMP`로 실행 |
+| `compare.py` | 경쟁 방식 비교(README 10.2, PRD R11): 격자 A·B·D 186개 조건을 run_grid.py와 같은 시드로 만들고 SaveSail(표준·신조선), 전후 비교(점추정·정답으로 맞춘 안전 여유), 승무원·지급자·제조사가 고르는 ON/OFF, FEET식 전환 비교(평균·신뢰구간 하한), 제조사 예측(약속대로·성능 불확실성 반영)으로 같은 캠페인을 정산 → `results/raw/cmp/`, `results/compare.json`, `compare.md`. GitHub Actions `research` 워크플로에서 격자 이름 `CMP`로 실행 |
 | `fuelcast_compare.py` | 같은 비교를 실선박 데이터(fuelcast_check.py의 9개 조건)에서 → `results/fuelcast_compare.json` |
-| `econ_compare.py` | 금융 구조 비교(README 10.4): 고정 리스, 제조사 예측 정산, 전후 비교 정산, 직접 구매(해진공 보증 대출)를 econ.py와 같은 경로 2만 개에서 투자자 수익률 중앙값을 맞춰 비교, 지급자 NPV 차이 분해 → `results/econ_compare.json`, `econ_compare.md` |
+| `econ_compare.py` | 금융 구조 비교(README 10.4): 고정 리스, 제조사 예측 정산, 전후 비교 정산, 직접 구매(해진공 보증 대출)를 econ.py와 같은 경로 2만 개에서 투자자 수익률 중앙값을 맞춰 비교, 지급자 NPV 차이 분해, 선사 부도(2년 연속 적자면 포기) 시나리오 → `results/econ_compare.json`, `econ_compare.md` |
 | `interval_alt.py` | 투자자 몫을 올릴 수 있는지: 표준 추정에 신조선 모드의 설계 기반 신뢰구간을 붙여 채택 구간과 비교(12개 조건 × 2,000회) → `results/interval_alt.json` |
 | `results/newbuild/` | 신조선 모드(PRD C28, README 5.4절) 판정: `judgement.json`(격자 NA~ND), `m9_check.json`, `recheck_NR.json`(새 시드 재확인). `v1`·`v2`·`v3`은 기준을 넘지 못한 이전 방식의 판정(보관) |
 | `legacy/` | v1(6시간 블록·로그선형 모델·그룹 부트스트랩) 실험 E1~E7 재현용. 결과는 `results/v1/` |
