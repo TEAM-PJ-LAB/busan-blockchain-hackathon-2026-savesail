@@ -1,0 +1,3931 @@
+{
+ "cluster": "devnet",
+ "program": "94CLe2FNJ9ZHUq4i8pRARSRkkEvEMkL4fBrCcJg2hcHn",
+ "started": "2026-11-29T15:06:55.400Z",
+ "steps": [
+  {
+   "step": "invest_A_junior",
+   "rejected": "TierNotAllowed"
+  },
+  {
+   "step": "invest_A_over_limit",
+   "rejected": "LimitExceeded"
+  }
+ ],
+ "periods": [
+  {
+   "period": 0,
+   "payload": {
+    "period": 0,
+    "data_root_ops": "0557fd61be9768800e0bdbe1cfc76ca9d9b6aaf6fb56629ec2754ddb350662fb",
+    "data_root_ctrl": "05df0f965e6f5f6715349e63c70214c0bb6845da45ebc329a7e000107808e622",
+    "kg_on": 1135979,
+    "kg_miss_payer": 0,
+    "kg_miss_inv": 0,
+    "override_groups": 0,
+    "price_micro_per_t": 750000000,
+    "lb_bps": 689,
+    "est_bps": 767,
+    "ub_bps": 844,
+    "compliance_bps": 10000,
+    "flags": 4,
+    "envelope_hash": "c7d879d9355469e22b1544fc0a5e3d751ced2add89d842437fe4965943491897",
+    "report_hash": "9597bec6d5aab7e5a70fe492d38cb9e57a07ef4fcb617184ea753dac6e1b3623"
+   },
+   "outcome": 3,
+   "due": "0",
+   "entitlement": "0",
+   "dist": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "lb": 0.08488522504828955,
+   "est": 0.09106274679669968,
+   "ub": 0.0972321994265063,
+   "flags": 4,
+   "excluded": 0,
+   "net": {
+    "lb": 0.06893688013312001,
+    "est": 0.07669090113745415,
+    "ub": 0.08439375265252226,
+    "on_fuel_kg": 1135978.6829999997,
+    "sail_kwh": 90482.22000000002,
+    "aux_kg": 21263.321700000004,
+    "drag_kg": 0,
+    "deemed_kg": 0,
+    "delta": 0.018718064007896537
+   }
+  },
+  {
+   "period": 1,
+   "payload": {
+    "period": 1,
+    "data_root_ops": "52a86ea5cf5e2290b9f9a6ff399bd8952cb08e6492550ec56bf712e2b347d23e",
+    "data_root_ctrl": "f74b920c83d5e937f8bdd4b885435947a0a5632aac7d8dd07e56570004a4c3b2",
+    "kg_on": 975776,
+    "kg_miss_payer": 0,
+    "kg_miss_inv": 0,
+    "override_groups": 0,
+    "price_micro_per_t": 750000000,
+    "lb_bps": 522,
+    "est_bps": 582,
+    "ub_bps": 642,
+    "compliance_bps": 10000,
+    "flags": 0,
+    "envelope_hash": "c7d879d9355469e22b1544fc0a5e3d751ced2add89d842437fe4965943491897",
+    "report_hash": "7d7ca8e28c62a62165dc08fda970cf02981bf97a0da2eac39c68bc5169353a86"
+   },
+   "outcome": 0,
+   "due": "73359200398",
+   "entitlement": "73359200398",
+   "dist": [
+    "40000000000",
+    "33359200398",
+    "0",
+    "0",
+    "0"
+   ],
+   "lb": 0.07004738347905004,
+   "est": 0.07428719005153772,
+   "ub": 0.07857786735136174,
+   "flags": 0,
+   "excluded": 0,
+   "net": {
+    "lb": 0.05229774933508116,
+    "est": 0.05822327129368149,
+    "ub": 0.06416732700206981,
+    "on_fuel_kg": 2111754.736,
+    "sail_kwh": 180980.71000000014,
+    "aux_kg": 42530.46685000003,
+    "drag_kg": 0,
+    "deemed_kg": 0,
+    "delta": 0.020139870471207993
+   }
+  },
+  {
+   "period": 2,
+   "payload": {
+    "period": 2,
+    "data_root_ops": "14bd8af6a18d724b881ab4cf198f8a4ebed4da8924ee035bf4019ec373c37255",
+    "data_root_ctrl": "3174ae2758333da7dbfa9caac322e8bcf09701510859e0f90073f8e87e807b96",
+    "kg_on": 1228333,
+    "kg_miss_payer": 0,
+    "kg_miss_inv": 0,
+    "override_groups": 0,
+    "price_micro_per_t": 750000000,
+    "lb_bps": 860,
+    "est_bps": 912,
+    "ub_bps": 965,
+    "compliance_bps": 9000,
+    "flags": 0,
+    "envelope_hash": "c7d879d9355469e22b1544fc0a5e3d751ced2add89d842437fe4965943491897",
+    "report_hash": "6cc48875286dd638af9b3558d74066d2f5ed98c9af7418ccec3e16e8be72c98d"
+   },
+   "outcome": 1,
+   "due": "82750863681",
+   "entitlement": "156110064079",
+   "dist": [
+    "20000000000",
+    "41030079516",
+    "0",
+    "21720784165",
+    "0"
+   ],
+   "lb": 0.10206570190419552,
+   "est": 0.10567697240237212,
+   "ub": 0.10940067790911247,
+   "flags": 0,
+   "excluded": 6,
+   "net": {
+    "lb": 0.0860389687391455,
+    "est": 0.09120072179783838,
+    "ub": 0.0964421278841987,
+    "on_fuel_kg": 3340087.5807499993,
+    "sail_kwh": 273680.8200000002,
+    "aux_kg": 64314.99270000004,
+    "drag_kg": 912.4904673725766,
+    "deemed_kg": 0,
+    "delta": 0.019528674500423168
+   }
+  },
+  {
+   "period": 3,
+   "payload": {
+    "period": 3,
+    "data_root_ops": "58006dd8aa47ec2c69367e0112ac4250fc048dca6e82264f6cac2b4de952009c",
+    "data_root_ctrl": "6f212da070e3c82c9c562e9ada1b4a1da095b655ee33fd4add9ea7936b06badd",
+    "kg_on": 1106024,
+    "kg_miss_payer": 0,
+    "kg_miss_inv": 17283,
+    "override_groups": 0,
+    "price_micro_per_t": 750000000,
+    "lb_bps": 765,
+    "est_bps": 812,
+    "ub_bps": 857,
+    "compliance_bps": 10000,
+    "flags": 0,
+    "envelope_hash": "c7d879d9355469e22b1544fc0a5e3d751ced2add89d842437fe4965943491897",
+    "report_hash": "ddf9ad29bb25d99b48b41cca79e2ecc4624576759e61c77dcfb96eaf8efdeee4"
+   },
+   "outcome": 2,
+   "due": "0",
+   "entitlement": "156110064079",
+   "dist": [
+    "0",
+    "22020784165",
+    "22020784165",
+    "0",
+    "0"
+   ],
+   "lb": 0.09278908776156916,
+   "est": 0.09586816931595239,
+   "ub": 0.09883193480084969,
+   "flags": 0,
+   "excluded": 7,
+   "net": {
+    "lb": 0.07655914869682479,
+    "est": 0.08117852209430283,
+    "ub": 0.08564858028966968,
+    "on_fuel_kg": 4446111.948750002,
+    "sail_kwh": 362649.2100000001,
+    "aux_kg": 85222.56435000002,
+    "drag_kg": 912.4904673725766,
+    "deemed_kg": 0,
+    "delta": 0.019373118763145167
+   }
+  }
+ ],
+ "finished": "2026-11-29T15:31:36.945Z",
+ "scenario": {
+  "withhold": {
+   "197": 1
+  },
+  "off_violations": [
+   125,
+   135,
+   145,
+   155,
+   165,
+   175
+  ],
+  "groups_per_period": 60
+ },
+ "seconds": 1482,
+ "accounts": {
+  "deal": "GZZDCiecHGAwg7iNoQcak15jkNonELYYnVgVL2CUfXXV",
+  "campaign": "48GFiHqJ8hCiauQBD26ddTxXUEphmFwBmkhszRozvP3n",
+  "mint": "5wzmdnDWUcftpCrPWEj77tiAsty5rC8EysV7P9aEQucd",
+  "vaults": {
+   "0": "BrqvNGgDpVbA8aiC2fvDhGxGe7T6sonGu5ceeCVTrq5s",
+   "1": "CBNu7NSvEVLvLXVzrKTd6JaAqCis57niaCXuGKsPU2Pi",
+   "2": "HUhL8FvcrwdKhqYmMeRsJbLSD9aHrQaqZrguCXM8Dq7k",
+   "3": "4gDjyEK1TtLodKjSKxnJ7tBRrP8tMvs3PC7yAg7SfoWv",
+   "4": "DCQQpXMpzAZ9rDiC36pSB4CZik1mXbLRfVfTN2xzeehV",
+   "5": "78JNodCdZER9jTVUFAnDSsUTMMJGr4RJ5aC2euVxAVmD"
+  },
+  "periods": [
+   "8XQEXiSU1kiyYqdB3MM38qyc3iayNXEv9BHYD9o5S5hv",
+   "E84FYwh31LpHEYUq1k16yJCidCe87DdyxJSFWw29ckWS",
+   "ND9ryMpYh8j2Vy8USGjR2BQB9ND1EeaopogYWb28WuG",
+   "FGfk2Bi6BkPg4ZHPE2Jg6vmy8qdK8gE3kSkacsDs7UKf"
+  ],
+  "roles": {
+   "admin": "CEkzD9GudhZgLzp2Mcbhn9Y5NKEhmE1QRfKT6w612fKq",
+   "payer": "Bt1pPxj2ZJniWeskoxdyruDdTZWEc5jjVXof9xzGnwRo",
+   "investor_rep": "3Vr1jLtjjaWGdD8GJJNnoubwMcDe9auMn2RKLCrmdzUg",
+   "verifier0": "CC74vCoZ21W9daZmcMygMVTWmAY4SYm76jNNHrpZHdF2",
+   "verifier1": "HFwtNyFm4eadtM4KFaunQJVbdhY2Uwku9939gSo8Yvht",
+   "verifier2": "2aErfyTTBd6o65bMc9C7jsopFHi33GcVjZXRtDUr5pYg",
+   "manufacturer": "B3H6hx8LyV69nhPCECuoqWSuHaUt8MHme2rgxkJXi7Qm",
+   "opex": "3hHYtpmqmAHPdyro8CGyQMsdTCCKQhWVqCyjNhM6sgJA",
+   "investorA": "AovnFM1zjANpJq2Hzn9ncJmC5XwoSC866yU4BERjd2iR",
+   "investorB": "DA8E3XUsoiZkr28eJQJoDh3XAaYmThDkg19r2nVLMSX5",
+   "investorC": "6Hkfd3kZEc7G5pyPfknv8BFzf7vWLJGosmdM4Zcb2DhA"
+  }
+ },
+ "deal": {
+  "phi_bps": 8410,
+  "ref_rate_bps": 600,
+  "entitlement": "156110064079",
+  "paid_cum": "156110064079",
+  "last_lb_bps": 522,
+  "acc": [
+   "124112462060",
+   "0"
+  ],
+  "reserve": "0",
+  "opex_arrears": "20000000000",
+  "senior_arrears": "2775642473",
+  "install_cost": "4000000000000",
+  "caps": [
+   "776796000000",
+   "3223204000000"
+  ],
+  "raised": [
+   "776796000000",
+   "3223204000000"
+  ],
+  "comp_min_bps": 9500,
+  "miss_max_bps": 50,
+  "opex_per_period": "20000000000",
+  "reserve_target": "49592853276",
+  "n_periods": 40,
+  "senior_per_period": "24796426638",
+  "n_groups": 240,
+  "groups_per_period": 60,
+  "bond_amount": "1000000000",
+  "slash_per_miss": "300000000",
+  "retail_limit": "69930000000"
+ },
+ "token_accounts": {
+  "senior_vault": "HUhL8FvcrwdKhqYmMeRsJbLSD9aHrQaqZrguCXM8Dq7k",
+  "junior_vault": "4gDjyEK1TtLodKjSKxnJ7tBRrP8tMvs3PC7yAg7SfoWv",
+  "reserve_vault": "DCQQpXMpzAZ9rDiC36pSB4CZik1mXbLRfVfTN2xzeehV",
+  "collection_vault": "CBNu7NSvEVLvLXVzrKTd6JaAqCis57niaCXuGKsPU2Pi",
+  "bond_vault": "78JNodCdZER9jTVUFAnDSsUTMMJGr4RJ5aC2euVxAVmD",
+  "raise_vault": "BrqvNGgDpVbA8aiC2fvDhGxGe7T6sonGu5ceeCVTrq5s",
+  "investorA": "3GgEw6SaZqdabVqKmAcUmgQn6tmoW7A1Tfi9HtCToEw1",
+  "investorB": "F7YYqffupznHjquUS8okSw7UYEtTqDPUV5Ck7mmt4LEc",
+  "investorC": "37qdZUnBbrfoSHGUHw7FPNKb4x8T5hTj7aXJQ5rFnRtA",
+  "payer": "AJARhPpkLwsY8fdEv9VoGjYtbkXYJFU1hJ6MZHmwg1AG",
+  "opex": "BAQ8ixmYuX1Hog23gRX7TfrFhwEExV6SkQ4sSjkUyR4n",
+  "manufacturer": "8fozQiUCFLqAtLrsBQhk9FfsWfoeujS12XzEKPFPxBR8"
+ },
+ "positions": [
+  {
+   "investor": "investorA",
+   "tranche": 0,
+   "address": "8Fh9pUw7fCmDLqFQdevKXuFwhcxbv2H9UCnZJKHCmNmw",
+   "units": "69930000000",
+   "claimed": "8679184471"
+  },
+  {
+   "investor": "investorB",
+   "tranche": 0,
+   "address": "2SuipkCESx2KU73JUBT77pdKXewKp7VqA3M1frpoAqem",
+   "units": "69930000000",
+   "claimed": "8679184471"
+  },
+  {
+   "investor": "investorC",
+   "tranche": 0,
+   "address": "8aa5HweHREoqpRzWqSBocnajBdrePcuuuKXY2tht2Yo3",
+   "units": "636936000000",
+   "claimed": "79051695134"
+  },
+  {
+   "investor": "investorC",
+   "tranche": 1,
+   "address": "GybX63xMQ57Y8x3K3kGZjWxCb3sprzF7UiUXCx65sGEp",
+   "units": "3223204000000",
+   "claimed": "0"
+  }
+ ],
+ "balances": {
+  "senior_vault": "3",
+  "junior_vault": "0",
+  "reserve_vault": "0",
+  "collection_vault": "0",
+  "bond_vault": "0",
+  "raise_vault": "0",
+  "investorA": "138749184471",
+  "investorB": "138749184471",
+  "investorC": "218911695134",
+  "payer": "2843889935921",
+  "opex": "60000000000",
+  "manufacturer": "4000000000000"
+ },
+ "schedule": [
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 7,
+   "missing": 2
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 4,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 3,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 1,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  },
+  {
+   "off": 0,
+   "missing": 0
+  },
+  {
+   "off": 2,
+   "missing": 0
+  }
+ ],
+ "txs": [
+  {
+   "step": "create_mint",
+   "sig": "5gaYmX7t9He9kn5q6FXkn5f3Mw9aSsYV3SQT6XMiaMQzHxdnKdnV86oN669hC1SiqgA7EWmMukuF8yEH4Yyv6n2Z",
+   "slot": 527626672
+  },
+  {
+   "step": "token_account_payer",
+   "sig": "31uSSa95NKNCB2wJ5MjdToBwpY7Gmvw5QsVGGXihuUKWywSTTTc4ySoMhnfCMbVXxhEtKFizJKqGgCmujXt6HkbM",
+   "slot": 527626679
+  },
+  {
+   "step": "token_account_investor_rep",
+   "sig": "44tqdndNtbpbnDsPLhphDZeeeRSLa4GX7LRmwuz5eLVvLg5z9AbxwMPF1EC1Pta3eqZtviW3BLsB2APjsa7aUNpf",
+   "slot": 527626684
+  },
+  {
+   "step": "token_account_verifier0",
+   "sig": "4Vjw1L9ENyLB5sLYr4MCTtGmBcif9y3HD6rrfbfvHBFvBBnYawgUTvJ8JuayvkcbASGRNrXt2FsQVZ8TLD4WZQaf",
+   "slot": 527626690
+  },
+  {
+   "step": "token_account_verifier1",
+   "sig": "5P1gmg128nsh8qRrejTdYUdMn7udC4tQMr31ELx6PfE8xyXvg9ppv63P8XvBq5wGYNaCTtMVPn7cnQYEp3ZQSFWn",
+   "slot": 527626695
+  },
+  {
+   "step": "token_account_verifier2",
+   "sig": "66uRyzukGF2pv1BCygE6hsyG8SfaMHPYHg19oHj5bUtnxJmF2DJ3LViq3NxJXpMRF4s87o184pyVyzrwH3AKhREq",
+   "slot": 527626739
+  },
+  {
+   "step": "token_account_manufacturer",
+   "sig": "1XLXV5HHAY2kCrAf1VsFnpDxaHC6pUKnbmxZBaYfAWxSnu9KXhTDu3a394B99pWVCYxkufzQnPumEZkgdrhCR2H",
+   "slot": 527626744
+  },
+  {
+   "step": "token_account_opex",
+   "sig": "4vspJEwmw3qhQ4avCsy6onJ5vXEZmxAEK4QxZD2Q8tq9Gan7mXMdVdd3Q5d1MhnBHQibfh7SuEAhcFQSg71cQ8wB",
+   "slot": 527626750
+  },
+  {
+   "step": "token_account_investorA",
+   "sig": "kzfctHZ8PXkP7Y6xEbPu4J8RnZGQXaZfVtT7pcN61Jm5ewzohffZhYemAK39kZzyqew4o4A2fF6NtXgRz9XB2FB",
+   "slot": 527626755
+  },
+  {
+   "step": "token_account_investorB",
+   "sig": "CHgUrAzi6QaoBivz89VvfjTkT1iUdw9XdQu1VYnaikqmCfPGady5AmLBr7yfDJhEqUGg1cAyQPgLGeJ1mLhihja",
+   "slot": 527626760
+  },
+  {
+   "step": "token_account_investorC",
+   "sig": "ADuRRpSZwJXFueLnFNY7xtmtLqrd8dhe7rRYvf68cUsMoiVpRoZGjAc6Sbr8Y5xxtfFMBzMW4wxureMNT5XthPM",
+   "slot": 527626764
+  },
+  {
+   "step": "initialize_deal",
+   "sig": "5fuUn6Qr9cYJaXTowFEVRY7DS3dcNGgG1teTuDmsmgdWPFpbb6APnjkXFE6R6gczPW9DZ3aqXQP3FQvzK3H2Ty7f",
+   "slot": 527626769
+  },
+  {
+   "step": "init_vaults",
+   "sig": "4WgzaKccTqA6ou2TUtwMD6DaiVe8KXGYQXnLWWQ7kHgNaD7Pt3LUVjB34eqgfs8ttMvLzfPB4ppiRufj2x5AxdPD",
+   "slot": 527626813
+  },
+  {
+   "step": "set_kyc_investorA",
+   "sig": "5HT85WPXhh6BHHN66X2yvumDGc4uTkk6CYZdefBRy3Tra4Acb8QygyHrDenjax4DqcvTtKK6ECgikMXDGRNzSduU",
+   "slot": 527626819
+  },
+  {
+   "step": "set_kyc_investorB",
+   "sig": "3tLN34vD4KAYhHrWk44mmuE51LL8vDGc6tqaGovQMXE6ZLGbqkW5fzi9wJA2fwTHXx6M7SZFGZRJ15Erzt4qfJ7z",
+   "slot": 527626824
+  },
+  {
+   "step": "set_kyc_investorC",
+   "sig": "5wwsVvG17TtvAE9uEyuzoDqQKmVz6BRbCCU5tCtPhQ5USEiqZYEiYxstF1a43jsaZD81npYhRzP92g7ng1ijmR5Y",
+   "slot": 527626828
+  },
+  {
+   "step": "invest_A_senior",
+   "sig": "4FZ5tyDSxssyBYpieZqi7p56skinfw6T8Bynr7NtKAtaHMcM84872gXpnckL4FrTEE49uURYhNTLFXAQZcnnP4eS",
+   "slot": 527626834
+  },
+  {
+   "step": "invest_B_senior",
+   "sig": "2nEBMg4rBwtn2RQVMp2Cvned4gZVutcCpw86qtXobGLq3cr8rxxD8yZ9W6XtmexZvYW7K7Rx7YQo7j68hH4ZHvAb",
+   "slot": 527626882
+  },
+  {
+   "step": "invest_C_senior",
+   "sig": "3fHZysSeQZ9sn6TjJwj1puuuAru63v7yoEw2cro9TMddekmrHA1PgjKgscUfMtTmSDC4wthFmJ9EXMSrc4kbsrYD",
+   "slot": 527626887
+  },
+  {
+   "step": "invest_C_junior",
+   "sig": "5UWYzFw2x1r9krBoBC3DDhxoL2xd9uYkzqQbNKhUuW1URy8BvxhXjnfJ6knbhvPFWYJdsRLMRff4fWfUU6BQKE9V",
+   "slot": 527626893
+  },
+  {
+   "step": "close_fundraising",
+   "sig": "21dJX1iaZt8gJf52RW1vCq4bjYH6P6pB2PukWb2cvZVTPFFHmojbD4GiywHkhaNsSKeguTuz4aHVUnPZCguUxyEq",
+   "slot": 527626898
+  },
+  {
+   "step": "register_anchor_0",
+   "sig": "kBxu3KuxDn11ttV53q9pD4T7ggBtxHVP3FhhGF9Eu87HCekh4V3y9ut7esKVRfiicWzsz3MgJxA9926pjyYxvzd",
+   "slot": 527626903
+  },
+  {
+   "step": "register_anchor_1",
+   "sig": "3Q7yGQW9FL9bBLNTb1Btfw5YKNXiTRxvGcfLxE12RvCcJDhyrxZY513kPbM83f3KnTEwVUEH32B16RdcBwfaTcy5",
+   "slot": 527626908
+  },
+  {
+   "step": "register_anchor_2",
+   "sig": "4fjXw4SES4J1gcPEoQL5xGfapZQFb47KhzkeVkEdLQ14kci7cmX71tvWrBb8HJo8b2fcCUJtefrxxn6v2rfAwaNa",
+   "slot": 527626952
+  },
+  {
+   "step": "reveal_0",
+   "sig": "qt1zA5ev3PJQ8xDkr3FfhN4rCsz7Ds7euTuk1ytgjgJrpxyXTiHbBp9UNfAKXELDPPo2U6Xs1qW1jmWEF9un5d2",
+   "slot": 527626957
+  },
+  {
+   "step": "commit_0",
+   "sig": "3vnfsk5kmMZ95JeDKRnyTTJ2nejRogmS7bXwxAZmnyho6RC4zp7Bx7UuU1yfexhTEmZJNbhFxRTnGxXo6iZpC5A4",
+   "slot": 527626963
+  },
+  {
+   "step": "reveal_1",
+   "sig": "WWe8oTQy9rVfXSe8bdCPBP5HwTRzyX7bmkTfLX7wi37g9YMmbVshUBxW6NXPePxyUQ7cuQ4L6tJNRzxyfRvtwjY",
+   "slot": 527626963
+  },
+  {
+   "step": "commit_1",
+   "sig": "kXkGYzTDz4YQeJp29sTHb6butwQYN4AMMTEK2YdfeNyMCUmsYfhhba9ErXbgumzn6qxECHdRi66kRx4D17EiLe2",
+   "slot": 527626969
+  },
+  {
+   "step": "reveal_2",
+   "sig": "3TuAbmTeZbGHZ5MwAF78ZfazSxi9sxFWvkMNmJxYsj12nMu2hY2wgxVJ9qjpHNJk8pqY174on84HJcz1dJdGzxS3",
+   "slot": 527626969
+  },
+  {
+   "step": "commit_2",
+   "sig": "GEVvpwBs76d6vnJZeb6VeFXtPu7uzDSqT7um3EHbqzeRbqmsZLWYse1atZpViC9iUqsK8MM61t6K5VVjeNKyFuB",
+   "slot": 527627016
+  },
+  {
+   "step": "reveal_3",
+   "sig": "4waYthNsY6nW99vcPNnMxEpRox15ireFFoD8oWo6FTNp6bqWKPWy3v8dYckGfapgjWAGg9GCvQyuCxchwEJS8tUv",
+   "slot": 527627016
+  },
+  {
+   "step": "commit_3",
+   "sig": "2cXtKFpPuhgthS4BXNCAymyf1iupBHsuuGnPXKYAAtusKGrALjoGmuz9dSRaBfwoykJMD1qVJs1csF6Ccs6hD9eA",
+   "slot": 527627021
+  },
+  {
+   "step": "reveal_4",
+   "sig": "3tEmAR1AERGQgWC6DuftJa8W9oCyMF89FmrMPoNVf1TNsW23Wcb8mP8t9PUFxu3hhqaoWjG3RYQzSrKSJ8pYhNFY",
+   "slot": 527627021
+  },
+  {
+   "step": "commit_4",
+   "sig": "4GC9EPWsXG5ZkQPxhgtT1BzJRhu7rNM1RKAN84KadmLBTqUjt1T99SDQUxP4Gu2rQRvt8AXg4wqdAMqqRVYzsW1t",
+   "slot": 527627068
+  },
+  {
+   "step": "reveal_5",
+   "sig": "5giX3nSH5MVENi2XGoMHd9SZ48NfxDhgKhSxmwypZBeJLQdvvJoufyJjGWo92mxsqUFrL8gnqoEZ5oUZwoCdgtKQ",
+   "slot": 527627068
+  },
+  {
+   "step": "reveal_6",
+   "sig": "5eopp5SDxpd9PQnavjjKw37njswCbNWE3QXFrdh2ZKivRTPLJgwq5vFPE2jYJGzSjNwxF2NkrTfd7u8ytWf7kerV",
+   "slot": 527627072
+  },
+  {
+   "step": "commit_5",
+   "sig": "2PfBbKijccVWERQ7DSkiiR6ztVib8Ym94912veMm9LGLVpzykdfYwd6yz1E9eCkFkXhwDcLDpnyemAJJmZaAdKxw",
+   "slot": 527627072
+  },
+  {
+   "step": "commit_6",
+   "sig": "QD3732V2fmb3EMqYQunWbKyS9zxyE5hxCQuaiVPaL9PDBeijvLHCi7gnV8bNFz2GmptkSZQTPsUjg2jK8pJGExx",
+   "slot": 527627120
+  },
+  {
+   "step": "reveal_7",
+   "sig": "2Ro4SU55LmhY4AqsoPQMwAd7cNY2ee93Czsezmx7e4wofdQMtRBRQr6KLGxmznPFVGt2n7N1QuxESKuKEfUi6Zrz",
+   "slot": 527627121
+  },
+  {
+   "step": "commit_7",
+   "sig": "4ELyV94WeJb7N85fezz3WpKUKGxVaa6eN16fdbMUPNHTCpcimZjAe9HPwFwHZ9mPgZw9tgscQQzbntwBbUNcmEhr",
+   "slot": 527627127
+  },
+  {
+   "step": "reveal_8",
+   "sig": "31bXrPeryhmQyANYoVfSGpv1g4JwB3EbZiJn2S4m5pNkQGMpBa6fQ45tVRkUBi3VdRnJoEB4bacofH8BvKoXE49Y",
+   "slot": 527627127
+  },
+  {
+   "step": "commit_8",
+   "sig": "2gKxW7pJcPG6PMi3QVrCEppahR169tEDXgYJWsjQXCnTAFWR8Tp7FMNQzDZVvixY3QhJdCLmJrugePTo4xiGyAhc",
+   "slot": 527627132
+  },
+  {
+   "step": "reveal_9",
+   "sig": "5b4SfXnRBNxBXFW5ZLZCerhUGxzdJtewCo5cG6exsGy4LjTZ7yD7HasRMwy1KqXvfWxAQYEcAvvJiFpC5VHFAUz5",
+   "slot": 527627132
+  },
+  {
+   "step": "commit_9",
+   "sig": "3Qxze9a1qeS5Pmnwt5yHsW6Se9AkQNKiJEeMUTd1jjGrk7fbTmePocfH1UbRR3qxr1iP2ZUgLLyNppSZkmv5eSXM",
+   "slot": 527627179
+  },
+  {
+   "step": "reveal_10",
+   "sig": "4wKqZ7AMu8KrcwaHpZChCuaUNxJqmm1dPxRyYSRe4XUyHY4rRGaM86zCuuGH4un2sS12WZd4d8hFCAZ4WpFkAkXT",
+   "slot": 527627179
+  },
+  {
+   "step": "reveal_11",
+   "sig": "2yp7Zqhiv4H74R3awGSqPiXcCREuFmMKDwBTbcHffq4jLvsNrKtSzun9FXw2MPHGfHH1CgeoH4wNT9XboJpjeGuc",
+   "slot": 527627184
+  },
+  {
+   "step": "commit_10",
+   "sig": "5c9cfcthDpDUx4EFd8UUoPQLDMWRnUFHnKHDQo5SeUZ294Bb8w4ZxTC1UvPTemXzH47YkMX8MinF2cMhzh5BZsnk",
+   "slot": 527627184
+  },
+  {
+   "step": "commit_11",
+   "sig": "2uvtu5JrZAYcEHqSTeP4CeW1vT2QaQemmisgr3RXs9xhaQSa5zxkwnmTwaJJ9vEcDmgQpKbndruR9JmyWzHmsgF9",
+   "slot": 527627233
+  },
+  {
+   "step": "reveal_12",
+   "sig": "5BtJFpc17veeeiZaz2cGoJYuB8Hmqx61svZt8nHQn7pLTnsWxVDNJVZ73AKLPQn3usfd7poh7nZL9QGxQ3NgiHu7",
+   "slot": 527627233
+  },
+  {
+   "step": "reveal_13",
+   "sig": "3zd7J96utFXZHkkrbhJkx4JT16jrLj5YMSp7Ppy1YQmn8VEGmPFa5QAKReRYXEQXK94uBZ1qEr8jdw7EFMkJxY1V",
+   "slot": 527627238
+  },
+  {
+   "step": "commit_12",
+   "sig": "3J6UMr2NAh99BkFhXrmQCsEVdnDR9eHee4m6gz8PMWakRsKGhfMuyD3NRJE5LgY4t9uaNEAMxnkffncnFQz3hVZY",
+   "slot": 527627238
+  },
+  {
+   "step": "commit_13",
+   "sig": "bMYV9T36hw47nVFV6qoAazEj3BxA7sFjrP3VbJdGtNVa1fTuCNCp7rkaukFkvA6DWHuEJV4eBYsfEfJEcFFLaee",
+   "slot": 527627286
+  },
+  {
+   "step": "reveal_14",
+   "sig": "2soamQh2P9tLfgqz33TogMPffCCncVS6xSqTrEz9RfkgrzcNjQnrk7DfSw1bMmMJQ4DfzhccC8BXPgrELwUxCrAN",
+   "slot": 527627286
+  },
+  {
+   "step": "commit_14",
+   "sig": "ebMoehSuh7khmkVPSc4wikoWjBjRumDm6nErwft95GmsWMY2SHRbzddBjFYWZVKzMWGzccNZ9SoFjpq7jcV2V97",
+   "slot": 527627291
+  },
+  {
+   "step": "reveal_15",
+   "sig": "2Kcw6gu8B26XpMFY9dzQQ2JK3PcHavepASexaeQwektVLBSpyNjzGKtiUvB4yRNjPUgpPLo74ZWukHgrzJHtmsF9",
+   "slot": 527627291
+  },
+  {
+   "step": "commit_15",
+   "sig": "5n1yqxypjv1NtQQgApisdZabQsenccFJvfuxhhiFN94K4wC2JZa7AHe4e7FcJ9j1dFE9QUjkPAw2VWmUdBD5VuYD",
+   "slot": 527627296
+  },
+  {
+   "step": "reveal_16",
+   "sig": "4EWb2Wy9BMaUgfxbdBioiuVmGPEfUQ6fpYXELf5GCziUZxFqmht6MX3JJ4MNwYZwvvjJJc9miCAt8LeFvJxjrYFS",
+   "slot": 527627296
+  },
+  {
+   "step": "commit_16",
+   "sig": "5xDqZdPGEbvSq9twJhcPnc4D4Z2Y8UXV879R4y9aT7xny6KE1e3q9RXiuk5jVY2NvgFB2ryzr42KbFwWvzWYUAfW",
+   "slot": 527627342
+  },
+  {
+   "step": "reveal_17",
+   "sig": "2z7NvUQyB11AQSP2LTJ2quLxQ5hMZMkemkewqVQ45oXBAaR9p3xBJLhqSjpv68yNFXvn4Xif2gNGMtwXjckC4QcS",
+   "slot": 527627343
+  },
+  {
+   "step": "reveal_18",
+   "sig": "3RRWBzMWzgckTRsGcRYCDAYkkg9nRhvppoXW8CzwrFUCTzMdTTztQ7awmJG3KaUQ9faN2anDiV4mwvniQtLd6zJ9",
+   "slot": 527627348
+  },
+  {
+   "step": "commit_17",
+   "sig": "4UqWQj9Eu5p8xkuXM7Rnb29v1yrFYGaaiztKQMdC7ZVaJCCtuHkqoVb57n95Zc7ST55ykjVJtcmU9QigXMD8JrRQ",
+   "slot": 527627348
+  },
+  {
+   "step": "commit_18",
+   "sig": "4vjS7U483SXuGEEAHDc8EcaKtw9V3BFd9tMc9xxZGK6VVCbnK4cMXknMfdCM4CZ6EkETFz7mxevpB9AozmxovJCS",
+   "slot": 527627395
+  },
+  {
+   "step": "reveal_19",
+   "sig": "dJuKqHxDwyyjV8B4fsa7WXRVTXDb6SeBrf6YYrTB9S3qsvHmDo5pv2VXFnyFQ43wtQUjaEoV6pr3FUWZ5XYocYv",
+   "slot": 527627396
+  },
+  {
+   "step": "commit_19",
+   "sig": "2j1P8Rbekn9s73BHL1FrkfdgCmrwDf6TXuh21jtNxvu3zDdUzJFow5e9EvXYNhwtBDsCwApiMQatXpTddG7qX1NQ",
+   "slot": 527627401
+  },
+  {
+   "step": "reveal_20",
+   "sig": "55ZjPpqag2xp94b1A3w3iAxo4uB8nbU1ULEENfGjdBLU1HRmaeVF9Ut9FBNNJfpF2xDbNaA4nDwU3Y7xeU7inJ9x",
+   "slot": 527627401
+  },
+  {
+   "step": "commit_20",
+   "sig": "2V1s4ZgdfAtnFehGhom4YBjJydtSr14rSpD66wB2cwF2yxv4L9tcWL9ygTj8AWUsdv4QndtuUNxPZ1h3ozXcKT2h",
+   "slot": 527627449
+  },
+  {
+   "step": "reveal_21",
+   "sig": "5MDrFR9VWLVfRmgdSk8iNonwfmr9riPa7PJeyZTeG64G9iPQ3nUrDMZSgZN4MNv7u9e6X652X6M2DiMxjHss4pMK",
+   "slot": 527627449
+  },
+  {
+   "step": "reveal_22",
+   "sig": "5AQ7o75zjFenNPP6V57j5J2kBrNvrxfHZmL7P8LdSKX4mZ82PqN14Z76snrzCjtJs9pwWv9nnJ7DVkWwBE3jjn11",
+   "slot": 527627454
+  },
+  {
+   "step": "commit_21",
+   "sig": "hBKeWZm2CpE9tWpmtDFDfD3mBXbWDFdex7Y2qrseh3LqnPnm8xUUefFZS6hvtuUib7tLbcPqysy7YY3xq7Yc1Qc",
+   "slot": 527627454
+  },
+  {
+   "step": "reveal_23",
+   "sig": "5VRKnDtbpUUoujtu2GZpooDZ5gfUv9eypcCU2b3vLYQvgRCQ2scpVEmMH3jEfjxa4PPNj3yiFXG4fWehxSGYp5PQ",
+   "slot": 527627459
+  },
+  {
+   "step": "commit_22",
+   "sig": "3V1GXVK4DgEwmUGNEs2RuGMNRkCVnthXDLr9n9RfXpydm6uhKL6JCBmJ1J1yGAtA1dD1J96udRcf5jpKU2cespCk",
+   "slot": 527627459
+  },
+  {
+   "step": "reveal_24",
+   "sig": "4cVkPwrddryYPyH4vQEfeRDoPmdWDsAaY565c55nK6EhnnEbLDprZfq8TqbiciFEqqei7LyGKKCtVxYC5wZaJBwr",
+   "slot": 527627504
+  },
+  {
+   "step": "commit_23",
+   "sig": "GrpiGHA9j4SWzF3FcsyJ2huGmBiekqhtdiFMsJFXxb5ciGf7RQ5bVZ84Kv5Eqt6T6hDzp3Pa7sy9tYasYgaC4S4",
+   "slot": 527627504
+  },
+  {
+   "step": "reveal_25",
+   "sig": "4tkqvq7evUj7kDGQ9mNkbuLJj3fpfobavFZhDLz9cE15YKVHRZk4cTKjA57QXhEVBgGCvoqn5bwLHymZeLzQjnDW",
+   "slot": 527627510
+  },
+  {
+   "step": "commit_24",
+   "sig": "2tNYg9eVbU5zqdZHswsCevn4WZbRmPsq55N7Tacy2EFSrfg4EDP135jbKtL3fFa8u7dWMP35UvbdM1zXvsRe7YZg",
+   "slot": 527627510
+  },
+  {
+   "step": "commit_25",
+   "sig": "4RopoecZAE2A9dBqaZJXkgyhCk4CL3FmrCUXzfcwpdtEoLnF3VzoQMq8Ko8UVDpAHwQbc6HB8zjH73RSTdVXkGDb",
+   "slot": 527627515
+  },
+  {
+   "step": "reveal_26",
+   "sig": "4YUXroCGdntS1PjUNxh1Zy7hZEsJJx5MENiTfhFTBsMdrJa8wYwAryMSrqmgeUoGtmL4zQ3v6PRkAn9EiaJPXHiN",
+   "slot": 527627515
+  },
+  {
+   "step": "commit_26",
+   "sig": "2LMVi56fwsojRriiMo7YwEe4YjmGhZW9dgBA8XQZYh96qpLSPzckjoeb12xAMog6KrVSQxCrM6kpHpYBXfdDYN36",
+   "slot": 527627562
+  },
+  {
+   "step": "reveal_27",
+   "sig": "n2e3fRoyY8eNxUzHErhKocJd52jEEcnWaQCRiDqcNdCAYSA7qR8AcDoKVsXfm1xxoNSQBacQ1YHDbKVjo9xtbZY",
+   "slot": 527627563
+  },
+  {
+   "step": "commit_27",
+   "sig": "2VSZoBsLoYVNQiRgnFvLSdNBrfSQXL2kcxupjZdQ4vzGDXZ1URnuF9sVcnUHJsyzokgFd1QfPMgisv9DFvQwN1Hf",
+   "slot": 527627610
+  },
+  {
+   "step": "reveal_28",
+   "sig": "5Z2KxuAgBnfE5QYvUtejcwTai98ERC1UbU2SxpnqLHKpapJ1knXFoJBLi2ym7GAA18uXoVoYVsnXDv2PB3JKVQPs",
+   "slot": 527627610
+  },
+  {
+   "step": "reveal_29",
+   "sig": "2wwcTQfdBv2YmiBBjnmD24SiAxAnio7MYVDqfqV828MNSFR9e4Qp3kQsPQYdXNo2GnYwYf26SLrkjdKLiByJwwNr",
+   "slot": 527627616
+  },
+  {
+   "step": "commit_28",
+   "sig": "2RbZQhWcyB5DEvWZazM2UsK9b7J9mwmubifB5hxHLzZfJALbLaWnuvJvQ2eN6zGQbxTZhZUwDDeyoZ8zE9b1mCJ8",
+   "slot": 527627616
+  },
+  {
+   "step": "commit_29",
+   "sig": "3gqTMNPwbHB2K1RP23YaVoZuH4ahrpm23JkzdN1tu26uHMokYhkWGx9KFxRumYkpCsVRHYnxXmyxGYkfLYc9fQFD",
+   "slot": 527627620
+  },
+  {
+   "step": "reveal_30",
+   "sig": "3dVqL4CFmaDtjbWqg8wX6ZHXmfNtWkLQxPrYvaWMD6jFtjgXzxnV78K9uEkGJReRkXVBv9KCFQUwLSn8zdfb1yyY",
+   "slot": 527627620
+  },
+  {
+   "step": "commit_30",
+   "sig": "2NjJ19BTMGPCNQyP2H62HJweSpXP2GZZpuEusk3KTxBcNsZ2B34MV1dYwf6WoVBBg6fbmyrDnkWvKVLbWo9DK4A3",
+   "slot": 527627668
+  },
+  {
+   "step": "reveal_31",
+   "sig": "4hdazKjPPn3VYNsHNKiXwoEUWEDmfZ7KtDzvwmz8DhRii6Ex6dxCNeYHLRfvzdYhEoXtCxVpBJGyTzrHxDrVnW5j",
+   "slot": 527627669
+  },
+  {
+   "step": "reveal_32",
+   "sig": "4scZHMqu459aHkyvLYp2kda7pgA2FSMynJonDiTuBDrwFUJt6PHc26SBtDJimrLDrfHUs1CrcW5TpermX7sehEbs",
+   "slot": 527627674
+  },
+  {
+   "step": "commit_31",
+   "sig": "64YNjwUNng5TVw2gUHjJuKbMXh3VT7QfFJVJMH6NqJfcrNaDZcXPpMpmuQtQiy81LYGT7GJ4uEjWeQk7NmNTn5AY",
+   "slot": 527627674
+  },
+  {
+   "step": "commit_32",
+   "sig": "2dxStH7SVuy5JZAcX8fDNTG8qtbEr5fux6bbtUj3ccJbUHd81W3q7ASgcCzzSL2yrwkRsK7RbuZK3XyY8RUSjjCb",
+   "slot": 527627680
+  },
+  {
+   "step": "reveal_33",
+   "sig": "5RN9SJPgdcXDnPzeVhrDr1NzZR3oqQw2eh7mcvUUG4RhiEChcygN5Y1ApCbrNPwoaKyqmSf5NJxh6g2aHCLsVXRz",
+   "slot": 527627680
+  },
+  {
+   "step": "commit_33",
+   "sig": "5wbhUtaqYt68yhiZ14iZpVb4xV1jHCzatYZDwYptF7qhxbErc8GArWGwk4Kbi8bT39Ev6gx2DVHxEPC8myPtQyox",
+   "slot": 527627727
+  },
+  {
+   "step": "reveal_34",
+   "sig": "2UchjUboDW9eLWjid7E44xLsfKfwGNVYsCCcnJS5CbvPWuY3uEpUTEXWM2FxePJJcwekJAXuFHL7cgPWDZke8UTQ",
+   "slot": 527627728
+  },
+  {
+   "step": "commit_34",
+   "sig": "5jD1cd7aw5BC3V5ey4TQJKrJnyKu46mBnDFnq7ysLAkV3kZm4YDVXsu1i42n2KPHeUksbWjHCGvZUsnqLUE8iavi",
+   "slot": 527627776
+  },
+  {
+   "step": "reveal_35",
+   "sig": "5tLoQqhSmeAEwuDTKUFB7DMVpT2KF7sdKwJMyzYGsVyGC5USTH92jGVzx31s9Y5w1i5mPCGdjJG5m9Cg66sz7TXE",
+   "slot": 527627776
+  },
+  {
+   "step": "reveal_36",
+   "sig": "2zspTdpfXdmKPWxy8Ly9cx8Hzmpzio5rz1K41sxp2NAieZCnLwZpgSzMopsnmrVQsLhuo4H6f4n255KgjCuPCRQN",
+   "slot": 527627780
+  },
+  {
+   "step": "commit_35",
+   "sig": "5W5yNt8CEwny7T6Ssc1H92nJxJxYox2ecW46wvDA44CLw1wU4Y33W2pST1YBEdLTK5G2p8gVbViFiutwoZfgrUQr",
+   "slot": 527627780
+  },
+  {
+   "step": "commit_36",
+   "sig": "2DbS9XtRzTF6mNqqBHM6SxDVCKE6TpYG2sjhXm5jt9Fw4FLkRevMtQnVQwzedGf8i8D7trsDZ8jnB9i4f35yYLza",
+   "slot": 527627786
+  },
+  {
+   "step": "reveal_37",
+   "sig": "5XFKU99hYE1sLyvJYQcWG4hFWgSV9vSLkz8jq1gNQL8CnxLW8D2bKCrGXN7Jn293fqBmBVeJduRarnL23XbgsbZ3",
+   "slot": 527627785
+  },
+  {
+   "step": "reveal_38",
+   "sig": "5oPoUkevJxe3mT3tp5cPbBv6THHMGCVTSQ8YeWT4UP2peLPcG1ajrQs6X84N93PsjQrQi5WxbcDuFrpa6r7SETi5",
+   "slot": 527627832
+  },
+  {
+   "step": "commit_37",
+   "sig": "2KhZ4Tus1BTrJZDqpKFnkE6V4WQu2P8FgvxpP51R6Zsv1D1B7CmN7APXPFeWJnnPwbwie53fYkitNQQjXwRiLuSA",
+   "slot": 527627832
+  },
+  {
+   "step": "reveal_39",
+   "sig": "4Xm4pN6mgA328aDN8fSAgqWKf1ZYLaFTxS5z6VFTCLSRbwWHcJMycffX1t57wkTpjZtkpNzJjkkm4sJ8uuDpnQwK",
+   "slot": 527627837
+  },
+  {
+   "step": "commit_38",
+   "sig": "34fj75u7GQaxCSvLJxU33p8rcK3Z98f7W6nPitnSKkqUEcn9hAdEeqZFAgMAHYgvCERWeHZhc1yVcLdmVTvP12yz",
+   "slot": 527627837
+  },
+  {
+   "step": "reveal_40",
+   "sig": "EyPqbC59sDfs253XFdrAuRuodEXuqsp9iXjFqzt1UFXvT2A2F3wnXZybNUEam9gPVUGGSYLVUz6Vhq81Ug22m7i",
+   "slot": 527627842
+  },
+  {
+   "step": "commit_39",
+   "sig": "2oV5X6nnrD9UGaVax162W88pypwRb3Fny6bcWzt5aqUukqEVGqqxZcvbS5dMG2pZ28hDihZhfa7HBWMUiX2S1S6p",
+   "slot": 527627842
+  },
+  {
+   "step": "reveal_41",
+   "sig": "eqsR2pHuo2cXgMLTgYxZBJnzmtvn5FTCVLxkr7FJqnNCprLMbuhk1VRBGaUmN8J4zZL12zMbCJKkuuMG8TuPfBy",
+   "slot": 527627889
+  },
+  {
+   "step": "commit_40",
+   "sig": "5dGgqizqTw77ULnXbPfnP6ab4q8XCXsuF6YzWEFFLQtCrNbF1jJkEVBjV9uNLudr2uVSRNrr7MPseY9PQwVZsDcK",
+   "slot": 527627889
+  },
+  {
+   "step": "reveal_42",
+   "sig": "5RCbWK3rcuCSCujZkzePwawA86dxrxSf2iUzXShNr5QfZLHc8CqpCXcRnwVyk6Lti54kDH8h2XGdZjBgVdzFQD22",
+   "slot": 527627895
+  },
+  {
+   "step": "commit_41",
+   "sig": "4rr2xUaETdoc851rG8znCZSC1AmuUJyMB3jXnJ3FQVxTmoV4Y8UFJybn1VTibBkLHennLmuEmcw4E2nDbqNiJy4Z",
+   "slot": 527627895
+  },
+  {
+   "step": "reveal_43",
+   "sig": "4GmdmCtKmCKsnfCx5Fk82bPvBrWbysrXFMs4xg468YNYznqGx94YH8Hhi11jihEVWCRdpvc2sGUGfnxyfcWoaaGL",
+   "slot": 527627940
+  },
+  {
+   "step": "commit_42",
+   "sig": "39Z2jdcNrKMY9efe7gSG4c97uS4LhfEApqL9TZStSRq6a9bmxyoafrSt8aYLrZzjGvPgE4oQStcgnmm5LDHFBxni",
+   "slot": 527627940
+  },
+  {
+   "step": "commit_43",
+   "sig": "5RBjxfnhEs2UriTwEqUYLFLdMGbw63uEq9dUS6J1ohFpKqhS7YN9HfCEsgC4pZPiXTMpHvUeVehbqBPJPAc6qC3R",
+   "slot": 527627946
+  },
+  {
+   "step": "reveal_44",
+   "sig": "2KhDJh6No4CjEuwssQ1ww2ST13uopboBvSdwKqb59QN51T2Kp8ZHax5ZzUW42jWKCof9u1Nr9Nkb8HUF16pioeLb",
+   "slot": 527627946
+  },
+  {
+   "step": "reveal_45",
+   "sig": "3abFnL23NGGFJHJBV5RYqGw9Reijz7jtcZh5HWEv3ifJYUv2nygNH1QXHZiWSuDRnk1MxRLLigT2N1HcBT5QyzDY",
+   "slot": 527627994
+  },
+  {
+   "step": "commit_44",
+   "sig": "2VhXBeW4QMrmtCwiL9ZM13HVzi32ATMsoEXK4AxN58s3FxmqK2wtxyhWHKNGXnQEidPrnjBXH9WeJtum1nbeGrJZ",
+   "slot": 527627994
+  },
+  {
+   "step": "reveal_46",
+   "sig": "3zbtZwfCyrj9Du22fzQ1sv6DnQyf5v6TEzHEzQwHpdSTmXmyB741Jut3kVbyQBWuEd67ExbPs2XYqcQTFTSf1VjG",
+   "slot": 527628000
+  },
+  {
+   "step": "commit_45",
+   "sig": "2CDotAq55T7KNn4q7nt37zqGAuMovQK6HLqdotqVdpWP4gh6X4hXpHGvbPgjNA6rEzQBJFMG2Wx8f2rCc6w2Tg52",
+   "slot": 527628000
+  },
+  {
+   "step": "commit_46",
+   "sig": "2EPrpZQifSSUmuEMzKWA8PuxDUZq6EWStCmjgJivD1N4gGLUmfkmZngjH9yiksTP8uhwtFdbB2ZvoM6dmbGUNsrJ",
+   "slot": 527628005
+  },
+  {
+   "step": "reveal_47",
+   "sig": "3AHHwaHzm5tdrHpufinz2AJt33ENDVTRtyfXmTCZ5ygsDqNGjaxEMYfnAHa3j1r8tBQRwS3qn4soRvtUfZ39M1KH",
+   "slot": 527628005
+  },
+  {
+   "step": "commit_47",
+   "sig": "veFcap8ytA9vUt8PS7Y2UBDQyp4zeqhkns8HJWHmaUwuzBMpCgthdoe56cer9KzYVxbxuSm8vfCK8bw4ADUHmBi",
+   "slot": 527628053
+  },
+  {
+   "step": "reveal_48",
+   "sig": "2Jbr9YKQgDYpu5R7YY9VkK9Jfqk2VdzJMkWu7FsfnweKwhRikdjnfeUUbj9zFVKGqEjRLj9uKPKhH9oouPEjbbMm",
+   "slot": 527628053
+  },
+  {
+   "step": "reveal_49",
+   "sig": "3pzMyzHPNMXQNEyTVkG9H2Vb4QPac5jYrMv78K87aaptFDuWuQHiRqV373dBvD8axTRTfoSjWfnANTk8Yp4V4zy2",
+   "slot": 527628058
+  },
+  {
+   "step": "commit_48",
+   "sig": "EZdXo6EetGefmh2m41B9gKT26Wsef9B4SkWsFwmRQi78ii4AxtdH8wBdGKHgKTtU37qhTH5ZE3nFVszA1jb38bo",
+   "slot": 527628058
+  },
+  {
+   "step": "commit_49",
+   "sig": "5u23L9Cpf3wavZXRbM7yXGMufsqqy3s5JSaR9g5kudYmyyj6fgNKtN4xuBDYQQ98L38KUVPNViGiBYHfJiPVg7So",
+   "slot": 527628107
+  },
+  {
+   "step": "reveal_50",
+   "sig": "5KgVc96fdNMLdgWbsnrauDyRjqSfqCEYzH2NVg96vUUCTKRCPxHeWGKojNEdqk6b7YMV65BTkK42o5Ng9seFcc1h",
+   "slot": 527628107
+  },
+  {
+   "step": "commit_50",
+   "sig": "gBh3GbuoPxxUvfRt9cKM5HCK44hCY1UNXXs1LTTNcvMHLNTmkvQnHwXXnEYg8Mo7asTaqiPEcRaaWCPXcJEejrE",
+   "slot": 527628112
+  },
+  {
+   "step": "reveal_51",
+   "sig": "2BcTtwpdoLZBBz97eRJrHCM63VL1xrtw2JZ2dD7GYQ2C9E7ewLotzV6mN56MuZAmH7ehzJmFiKyRvs5s4ySaNBAW",
+   "slot": 527628112
+  },
+  {
+   "step": "commit_51",
+   "sig": "acZJnZH6THEDvdLJJbUym7aVxRMV5jWAmQJFi8a8eRMvz789Z4ucZHVB6ciHLSSc5mYMy2nVSEJ6j6eaGTwkrLw",
+   "slot": 527628160
+  },
+  {
+   "step": "reveal_52",
+   "sig": "4VffJaLdwtbWRN6kQz4PWiWVHamTi2HCEQQzYn6mrBBircwziXa5Y98mRtzJHB7kznPym6LtwCXVpCnXRtddmGGe",
+   "slot": 527628160
+  },
+  {
+   "step": "commit_52",
+   "sig": "3ACPfBRt4aF645WH51tZsjtqisSMyDuoS8YbuWBCKgqJ7W7Zw9J3tcFBmUvWgE8xbuhU2vwLFPKST5QRVeRhc8yh",
+   "slot": 527628165
+  },
+  {
+   "step": "reveal_53",
+   "sig": "2uVg7nULEQUbzu7LBT5979tntvY7UzTpUNsoCgsadSfqhpvNdmfnvcS11hHHiJdsYBPY9AtbZHpXLh7YXuRHK8nD",
+   "slot": 527628165
+  },
+  {
+   "step": "reveal_54",
+   "sig": "3S3XXNRyoQNgFjwWDiEYyd19Q3LsJxCwbDBJcwqtt6UMax1fP775gP1dA4aZZg9VFQAeRDQLHbZAiEC9Zvd9Mjjx",
+   "slot": 527628170
+  },
+  {
+   "step": "commit_53",
+   "sig": "5yjyeB3vBb7sA1Wkkmnh5BV85uBe4HvCkNKE2Mj88Uhj1E1S8hrRj69sf5ycLmkfEA6eGfnBFK7rnHyCciatfSmF",
+   "slot": 527628170
+  },
+  {
+   "step": "commit_54",
+   "sig": "4vp2xs3ZwutqwTHFss3jvc3LLYUYnakXzQfx9TGrQXG1r5KbtC4S51Xf5Wj1Bn4EKRRBMvd3rLYMtwQYGQg7k9Yh",
+   "slot": 527628216
+  },
+  {
+   "step": "reveal_55",
+   "sig": "27wDP6y8RNcdbHxbzXdAfiNiwEjd8MJUp2VFpdUv5UcGbRNk6Vg2aJzaRkcE4xPKze5ztP8TLxWd7Bj3XhGqUn1Q",
+   "slot": 527628216
+  },
+  {
+   "step": "commit_55",
+   "sig": "r597DCsp9nB7Mb4j2938vvpxBUrgYYMYUQQQn8QvMWNfwXcqHb92oGMU5NeRmghPA1m1z86dBYbrhZzVXoBWfwF",
+   "slot": 527628221
+  },
+  {
+   "step": "reveal_56",
+   "sig": "4R87miUjsDMPmHignvsookvZB5DQx1zJM44TyKaqd7jkhvZVdYmPTQ95PmNe9iqjR18CNh9fv1jFoJKdW8eCGSEk",
+   "slot": 527628221
+  },
+  {
+   "step": "reveal_57",
+   "sig": "5RvYfoiizQfXij6skj4iq7s9g5ysd9q6xkzdk6Gm5YFa3mA7SRsQso5UYYCdHjpoQjxSiYd23tLPAXZtSy3GLzBH",
+   "slot": 527628226
+  },
+  {
+   "step": "commit_56",
+   "sig": "4Co8nMaBpoJfG1miDNAvBRt9uQf17Eevs81kx4xQGgcgam52mmPBsmJBVZAodsgLPYkKMKGrUi1XPQQXRtxzcWfv",
+   "slot": 527628226
+  },
+  {
+   "step": "reveal_58",
+   "sig": "2hiLC94q4p38ZxucwWcyz3eVXx2r2iHRPDELdFMq2zoy2Ex2AFrW1eS4e6kUht4ue3qyE3rr6eGAXnFcmQwVtqPE",
+   "slot": 527628274
+  },
+  {
+   "step": "commit_57",
+   "sig": "3HkcqNz34suCiy6RNtKV9g2uDujnFRUshUhxfyieNecrZ4Ff5NNkEHJ3Q9sobwsxnjHdqM7Np3R3gS8658e4Mp2A",
+   "slot": 527628274
+  },
+  {
+   "step": "commit_58",
+   "sig": "HTNNug2DcM5F2M6rKiMu4rPBpFQUJhmxZF8YnZnhCd8JseqAMhUCa3qSv3J1m4jMc54aopJFUcZqVP5ji91frXa",
+   "slot": 527628321
+  },
+  {
+   "step": "reveal_59",
+   "sig": "5MWEDbCakb3NHGCihoHT54WcksZRssBLoqZkVfk8GKoQJEzJAp6Bv7qPWBfkgsZ2BdyRaY26ecZ16srf2jMH954G",
+   "slot": 527628322
+  },
+  {
+   "step": "commit_59",
+   "sig": "43uuCJsMJppb1ysFvo75qK5aQiCd2ernaidWwyXnNcyGBvLmvLCucsLJ3kfBWvjVMA4Rp7yN2BbMqURwmUE2AVDB",
+   "slot": 527628327
+  },
+  {
+   "step": "approve_0_verifier0",
+   "sig": "vayahWTsCfG9epXqQHPioAJzJkp6E9jWUzLJTHUbCuXNzQKTv7pebgJHEazHUFWARTxroozXUzjGh3quKnLLTes",
+   "slot": 527628336
+  },
+  {
+   "step": "approve_0_verifier1",
+   "sig": "YNsLPBVYn6devFqVGmu8R5rt6GWfEymnWaj2oUFx8it6X1Y9BTt7vBKVbS4kTjAeo4TTLx3K2bQkthAu4VWFWMn",
+   "slot": 527628341
+  },
+  {
+   "step": "settle_0",
+   "sig": "66XBdDqR42QqYyyxVBCaS1EmHsTyp2PXYdbaE5h8QgNbdBqJtchCn44WLa3Wz9F4MtAYV9tSFqkPDygQtyXujq1u",
+   "slot": 527628347
+  },
+  {
+   "step": "distribute_0",
+   "sig": "59CQfJzLA9zTNryGiNs7VC2jEFKMYujxnTGKB59HDQKg16niPdueSMTot2ZB3o3QN8zjeuBeD2pG9ZxoSb7bcHVJ",
+   "slot": 527628352
+  },
+  {
+   "step": "reveal_60",
+   "sig": "4NLd9JuVQ6rMfjWhSRdqvaS6589wL2F1qdGAgZpamJJjpUha3L8zKEAVz9cKZbp3uYwgt9bfp4SCYi7336rENPgf",
+   "slot": 527628397
+  },
+  {
+   "step": "commit_60",
+   "sig": "38d2jgadg6xUgSv9p33XAnmBs9fNY6aAcQvpzGnQEaKa7ShNNdzhcdTn3exqYLbmpMdd4ET4dwR1pCRPKbVxapNP",
+   "slot": 527628403
+  },
+  {
+   "step": "reveal_61",
+   "sig": "4pwLKcjKMNy4jpba1K53YGBbdPyiiyJwcLAVwC8WLcNyLoZGuRS9eSWUDpMsxpZfh9YYCeCDcLsX4fefsxTffj4Y",
+   "slot": 527628403
+  },
+  {
+   "step": "reveal_62",
+   "sig": "431y1XpDZAC1H2CrALKBPbeg59tvss3DBmgLzSyTBVAhUAQERWPmzWFERmH54RjBHz1ttHk7gngukAZtWVvaeqv",
+   "slot": 527628408
+  },
+  {
+   "step": "commit_61",
+   "sig": "3QhwnMS6Ti7CJcktdXFUciUgaCY8JSZv7cikVL6Mgo2PjHfYV7GfkKbEoq9vcRbM5S3M8nhTGykk4bdAenne48sA",
+   "slot": 527628408
+  },
+  {
+   "step": "reveal_63",
+   "sig": "2hHnX5p4jT8QcFRtnqzMJb1NewLt1fr9mauScPPovpwCzMgXT5TRwDjdUAbuESeerBaSaQmaP8CfnJVKHgcBLNgA",
+   "slot": 527628456
+  },
+  {
+   "step": "commit_62",
+   "sig": "4Ax9sJTGJkaFjhJm9oVspowGUU733rPyUNPePyw3C2qzJcxo2j5TSAEZocupY7TwFbYB5ykQxAn45JUi66NED6pd",
+   "slot": 527628456
+  },
+  {
+   "step": "reveal_64",
+   "sig": "4opqhWvWCFgYGoaqbJXuDabuq11wmjhS5BCFjwKtMgQtF33v6vERqU7KptaNp9p1mvXpTkXEbqBT8hbyKB7nqei2",
+   "slot": 527628461
+  },
+  {
+   "step": "commit_63",
+   "sig": "234wXhdTjKMb3zUrFjtZkfUBvaFUPk5zyrWaQ8G5ffqey7zLHRkjgRh4JFkX1FgLSjDDwDJyqyudFsr4eHuz4Q4Q",
+   "slot": 527628461
+  },
+  {
+   "step": "reveal_65",
+   "sig": "4NvmU7gQ1Z8zMR24w1abucGH1V6GNDQSCTTVTBaZoXmFjdLV6aLovMggmzm87GPPtjV2o3XuvAjv7DYZtQPQa3Yh",
+   "slot": 527628467
+  },
+  {
+   "step": "commit_64",
+   "sig": "2aktm66ufSHAoxAg42LGoXnnmeifP3dTKXvFnrYR4rSGxhh6uk9ADNeQstFHxHRvmAMFdVh4wH53pZYJdR7ewyMW",
+   "slot": 527628466
+  },
+  {
+   "step": "commit_65",
+   "sig": "5bLt762G6LW4e2G524FLat3jvpgwiQ3h8gASYbMde4R5sxfeiNeA4jFPPXr9U1K99A3iUKm97rq4NLqwjzi9w3zC",
+   "slot": 527628514
+  },
+  {
+   "step": "reveal_66",
+   "sig": "3aXpZuj9CNwSjh1aCPyojk5UP3u5B8ZsmejspY8s3T1QkxrCUcqh4bHFoZEu7wfdcsh9ppi3Quzxo1BqAMF8BWas",
+   "slot": 527628514
+  },
+  {
+   "step": "commit_66",
+   "sig": "3fkqamZPwhptFNxRj1HgqJfHMY32wQbTsK1ugjtbchVMj6pEpAnKt6xfe7UuFDs4SvKsqDsuYKW1b2FVqWsGSodG",
+   "slot": 527628520
+  },
+  {
+   "step": "reveal_67",
+   "sig": "4Q3NbHBpxxnxjCcNb5ZRqKfderaifx3xE7fee4GBsVjDc2fHQSRWb7GfsRRejRofheccCErv1Ni2Y4RYfgHtufxi",
+   "slot": 527628520
+  },
+  {
+   "step": "commit_67",
+   "sig": "2g9mAcutoVjVHVL7Cwc4SQ8qdF8NAJh4gwK5QguRhdUNT1eRvKh6hGWQexnhmvK218TeT4thkpFrs7f1yG5onuj7",
+   "slot": 527628565
+  },
+  {
+   "step": "reveal_68",
+   "sig": "4RDU9aYeZ9JRm4Ws6Qn7pNCJ85j7TQwXYTAbG1Nq1XqhyNHZzd8q6pSvdvsVmoQP4hw2YsnUxYxkL2ifSZGkZaDQ",
+   "slot": 527628566
+  },
+  {
+   "step": "commit_68",
+   "sig": "5TrAXT4pzoCtTXg3NP4tMSY752xME4L2H7JAExmmnDBqkZZhESmuRTLdbrXAwkxgYwjyYiabtyvcxW3WaVx9A2ck",
+   "slot": 527628571
+  },
+  {
+   "step": "reveal_69",
+   "sig": "4u9XmwNU6w1yE8oGjz24KuqBRsNd2L8LvXyq4g97Axox78pFQmadrRDaa9kffWFawmWf8Y5Pzo3EfnEmcjcSzDJk",
+   "slot": 527628571
+  },
+  {
+   "step": "commit_69",
+   "sig": "4v9fckUb2bpf9RFBdPHaP7r3GRZLtGFaxJWtGFfc7Bxqw9uAcdWAKexGakWNV8B8EVDiUeqfNmSvRiuURGx19kjS",
+   "slot": 527628618
+  },
+  {
+   "step": "reveal_70",
+   "sig": "E4n6w5Y9Bs4iCNkXUXbSzYTLEsvbys1CsmeLRH6pZFTWPtcaySqk8asufmaATjp78nsXohEmHrzXbUbFosh2rMy",
+   "slot": 527628619
+  },
+  {
+   "step": "reveal_71",
+   "sig": "4ad2PdvuMBKRKTukYdSESoNUfh2c8jum2Rk9THhHfcZP6eCiQpmPPRQ3tMDTMBChwq4c431jNqTjavMn7N1b2sBz",
+   "slot": 527628624
+  },
+  {
+   "step": "commit_70",
+   "sig": "2dvzVC54EpudSDMGNF6m9C7yyxXAzetE57BMUGD6TTaJXQNmamL5appKwSLHwSZwJVwX8DPQFTuYocJDg2L7eLGp",
+   "slot": 527628624
+  },
+  {
+   "step": "commit_71",
+   "sig": "2KMaJz8X25AJanofCFC5L56nCiaQrF4pDsGEnR3PLZ2De6Z4br17CHeV7zEJMkFYaehp44adNayjD2hMcSnkjqr8",
+   "slot": 527628630
+  },
+  {
+   "step": "reveal_72",
+   "sig": "YvopcFfPgc1N4fAJRbZZruMowcKwv7N5J7ysPWbbhnhU1KoUw42LDXFJ2uGsd1u68MCkJPuiNTWxp6bLi661kfp",
+   "slot": 527628630
+  },
+  {
+   "step": "commit_72",
+   "sig": "46AjR7L8zmuR41RQNyWcH6YNCrC9xorNbNegxsnccFqb8JcqA3hdbJsDZjVT9MjdtHnJA6EzZvP5AZHHFZ11kuzK",
+   "slot": 527628677
+  },
+  {
+   "step": "reveal_73",
+   "sig": "vE4EXeCirbYVUNNzP4nvwgzB75pwDederttUxd149gVQJmpgxZk7PNiVrTTja32qSdWBpU2iasGyrAGZGvHEuyX",
+   "slot": 527628677
+  },
+  {
+   "step": "reveal_74",
+   "sig": "62hPrBKJqamUj8Ws2jziDVLG8RNy39trhC7gjfYPv9txEyEn2fQv2rhZx2gaEHXiAFnfqfnLrpBb4Eb3hCFsJJsC",
+   "slot": 527628683
+  },
+  {
+   "step": "commit_73",
+   "sig": "3x9UC4L2SQKCxbT33GRjgZbgeUyZak4hvaZKDTtk8DsMPRtt3zZ3gx4MXhiS3biXtrtA57MwjLUJhY9UsmtCtdVJ",
+   "slot": 527628683
+  },
+  {
+   "step": "commit_74",
+   "sig": "56Qa97z8CTUVh8M6kfFvgYBPfGigkdD5GA6xGuuW1oZuExZ3Nrwap4Vs4dkcoSHiwjnLDgFTfBPLmNtLRujEqdG5",
+   "slot": 527628729
+  },
+  {
+   "step": "reveal_75",
+   "sig": "3qwiUPhmXcjAWm38x6afavBJrzWEfHrrUFnEgxb4XfrmoqXBELNVdFPzjaFeDHWLDAbkzvb1CSSCdBPZzBLprNW4",
+   "slot": 527628730
+  },
+  {
+   "step": "commit_75",
+   "sig": "4KbDRMC7CHswPJ41WQEfvDhy4a4rD59XpFFGpxBfJjWLucMeEjkuUCZJgNC9NhNL3U9NHN6253C5mXeugNQb8mR9",
+   "slot": 527628735
+  },
+  {
+   "step": "reveal_76",
+   "sig": "2qGrmNUzRXpEXBkpEnTz4CQL7nAyCxGet8QcaDamet8mWhzwKxa1ehh6wbsUaSU4FSmjzred7g1Ao55tsodAm5mD",
+   "slot": 527628735
+  },
+  {
+   "step": "commit_76",
+   "sig": "3HR8ejTsXADsDmTr39fDwRgLUB1DgF8G2XxhXGo6to8LErw95RAvbzVAR55rd2UQTp5Lus4vSfPxZT43N3zNGp1i",
+   "slot": 527628783
+  },
+  {
+   "step": "reveal_77",
+   "sig": "3DqPat2jHd2u3kT4Tgqnz2gvGa9GmstzbSj1q4y2obcGDQ7cYhJ7oeFrMELhiCzEM3HFYrPBWDaPd33iF4vCSbyW",
+   "slot": 527628783
+  },
+  {
+   "step": "reveal_78",
+   "sig": "4s5uRo8Fd6YvCVJkiUCJsnwsixHsx7dd2QfvTVtPexn4eVyc5tangi8PbHTYM8uTps7Cx3wBZ4yXsAEyb3UP52xL",
+   "slot": 527628788
+  },
+  {
+   "step": "commit_77",
+   "sig": "618qVJHGLXggvoWob9afhZ1MAfHfSXGovFadUkGCrdYTcUz6JxFT2wJqd4LHDxvWtxMMX888Q1RYy5BjetWGZ3LV",
+   "slot": 527628788
+  },
+  {
+   "step": "reveal_79",
+   "sig": "2pPEaYJxTop55g9QHFRpzUwe2vx1mJ1ZpoSHqz6Z4fGnZDVspWyHWRrW8ev2hpNitoxu5zTqsnEpUhqwDhm8AR6n",
+   "slot": 527628793
+  },
+  {
+   "step": "commit_78",
+   "sig": "4t1JdzDJWe3FeHkf56maZA3mp5wo5fnq6Ee2W3C4dC8ZKGm3GHAsZARU5qvgtusni6tm5xz1rniHPAZGkNcLgQT3",
+   "slot": 527628793
+  },
+  {
+   "step": "reveal_80",
+   "sig": "5up3kUkmxsoEJCzTJjRcM3SuxSDKb3YfjfoxaJ6KSMVQcR6sk6JwtjHiEEzNkY49fDmifdn8ViE4mo3kV9KHsdbs",
+   "slot": 527628837
+  },
+  {
+   "step": "commit_79",
+   "sig": "2zoJN7E7hnJCNXe3BqSaiB9xPeyEeTtWwRh3XnWgZChcwoTGYxrx9sTP6DQAFT62rEsExgVDWBxiepohwQBMz3xU",
+   "slot": 527628837
+  },
+  {
+   "step": "reveal_81",
+   "sig": "5MPZLcb8yt6qrfuEQtSMpanbN8ypmfsxs8GUJXTR5Kuj6oJxUA2FCPjHBpMpQ23zjQi8nmsn66t23VoXrJ2wgiVL",
+   "slot": 527628843
+  },
+  {
+   "step": "commit_80",
+   "sig": "3b82xZbjxr1wsGcwD4yuekdL5JekBsooxaEVsRYmePwNuuXacpS7XN6RtzQHxXb79GhX28PaVbVqinAdVh7aSuv2",
+   "slot": 527628843
+  },
+  {
+   "step": "commit_81",
+   "sig": "319xcWisLXCjzEyaR1PBPXNUJExTWL9hYxxdQBikJimivMUMBQ2F2DFFhdp3iV4S7Sa33BzRQKkU4h6fWWSBX9Af",
+   "slot": 527628848
+  },
+  {
+   "step": "reveal_82",
+   "sig": "2nztX55bKK96jYFnzxVHfy8qtt4nzTwJDkCvFcQFKWo1bu6UYg6Ri8tJvWUZGKhkQhGUFWoxejXRQcGrBh5CbcGp",
+   "slot": 527628848
+  },
+  {
+   "step": "commit_82",
+   "sig": "5gZnbpC7zhdJsuuXBktN9A1RXBzuk7K56V6XtzPLDgWnaG3EKiPRQVnz2mwUkx3VPmmuTqzKMy9tk4uUhK7QpgGd",
+   "slot": 527628895
+  },
+  {
+   "step": "reveal_83",
+   "sig": "495adPJQvwmxJyDR1SmTB4WcrRyei2hMjW8Dt1deiyFsRkdLWkJ8sp4bqNpY8Cq3TqAng1JQYCwNhGCtYkzo6fUD",
+   "slot": 527628896
+  },
+  {
+   "step": "commit_83",
+   "sig": "5D1RwcX9rEPM3AwLKLA2N1kyvuzCPkw2PDVrdJ8ufnwoD1pPSfh3YNML1Y7j5wXY5sZpWEbZMaBFLmUeRcoT8eW6",
+   "slot": 527628943
+  },
+  {
+   "step": "reveal_84",
+   "sig": "YnC5hRR4qHzLBJFATmTsZyF1N5ch3hXkKKqywc5TypSq5j9P56ZupiaDHXQ6rPznFTvPS4rWSwUpmNUF5UWQ8HY",
+   "slot": 527628944
+  },
+  {
+   "step": "reveal_85",
+   "sig": "5t3fEjYBGGC5guYrgywc3dLfj5TdNNuGzecYxKWtq9XKuXXUCDGAXD2SN3KqqoGgKpLQZQSJMsduDmnnTK8KLj6A",
+   "slot": 527628948
+  },
+  {
+   "step": "commit_84",
+   "sig": "4MQPFzJSQQ8m8GLjuY5Nnx5D8sxEdR5WkJgs2DMis4K4t9UjY9LqFNLZMPCUp4JsKJSKFQZSpHgjqgJDeYDbJ6Hn",
+   "slot": 527628948
+  },
+  {
+   "step": "commit_85",
+   "sig": "2gSHy4P5P7XrseJ6e3Xk4fv6N8rHreH58ySTP735jfyJrZR4YCRutKaY8oFgfx28nVT73aWMV1uqKnedcr9Sxv43",
+   "slot": 527628954
+  },
+  {
+   "step": "reveal_86",
+   "sig": "5mAfZLb6JvUknjJRMvd3QaEgyabfSxqqAbnNcXR7vv6Fa1JEqCxxqCe5jKU9Qxm5FmVsU3iNZge1RPiKmRSv4Pej",
+   "slot": 527628954
+  },
+  {
+   "step": "reveal_87",
+   "sig": "GxGk1qwU9Gjj5qScWfntnA2FpCWBTpBcCgt5KHX4nc9tefeDUMsELE5FwWcvqwTbVGRGM751jKWU9ZTT1s17ihB",
+   "slot": 527628999
+  },
+  {
+   "step": "commit_86",
+   "sig": "4LMCJRx39MGxoJaawQoffrfvB32UQb2UVQDe7WKz8gvucbiPjVGXvfoBd4KPxgp8M4ZQunEY9NtTA8ba4of9pVoU",
+   "slot": 527628999
+  },
+  {
+   "step": "reveal_88",
+   "sig": "KD3yLBXw52mBVwWLZjeUjCZBXQH4ZjchABRmyZgAuD9TevAwpi3avQggXKynt8Des6XCK5o89Rbnfu5wyyDzuA7",
+   "slot": 527629004
+  },
+  {
+   "step": "commit_87",
+   "sig": "2v5CuDFXpEC8GNSjETDACYbguioFLf6U5mSoYCQeVnoJQ7Wgb85Lkjabxe3oj3m3eTx9CeuZa9aRFwxbsLaW92ih",
+   "slot": 527629004
+  },
+  {
+   "step": "commit_88",
+   "sig": "4igcKEDvZFkCK1yKQfMfLuicCgTG5bG9w5b6s8Yqcq737jAQmZnH8vTYZWWvsqDqpez8qxSSx7mtpt6PyCkyAr83",
+   "slot": 527629009
+  },
+  {
+   "step": "reveal_89",
+   "sig": "29WPuaj16ptUtaFFWKW4r9XhFNSQNoZx6JKvJrptmVxszruTqU4SwC5eoNzwRssy8zceqDdGfEgz6reMgTD3JW3y",
+   "slot": 527629009
+  },
+  {
+   "step": "commit_89",
+   "sig": "36Ynqi3ESiw58cSZ4AbjBfX1bVjSMShafpRdNqAoTpwKA7fJMjUih9oBXYhKiBa1Uz3mgEMLv7jQzpbs5jcRL5Ci",
+   "slot": 527629057
+  },
+  {
+   "step": "reveal_90",
+   "sig": "67NfViXtVMc9KnQj3R1LEk5368EqAu99Mji61WPqbLrzBbWnCSuKwoNiJVnmoJq7Wjj87L2CwKifqv95r65QmpuE",
+   "slot": 527629057
+  },
+  {
+   "step": "reveal_91",
+   "sig": "5t6xhYJBTJSLaeTmptQbgbosSRuN2tt5dhcoiZQ92J2wKTDfoJu5YXG5UDXrNk6VpEeiDXQWQbgfKWy8nfj2CQ8j",
+   "slot": 527629062
+  },
+  {
+   "step": "commit_90",
+   "sig": "6mRxt9nQ7LTmK9S4siNR1WYm33WDtRFojoSDdtF3oZsFFiS9ETsgqxRyGxhgewLkzrdKdXadNjHmxjh6vbxfqT7",
+   "slot": 527629062
+  },
+  {
+   "step": "reveal_92",
+   "sig": "4b5Qy3Ft7pyTcUjPAfSwvD1MmB3sEw6NkoWqRDnX6y1QSyYyCS9rbY5LDa2Yzv5Xqdh2XTjscJ7ZtT4JwqcTbB4Z",
+   "slot": 527629107
+  },
+  {
+   "step": "commit_91",
+   "sig": "FKdKsENv8yfgMXy6JCNrrq8W6g8Vq6QghKYHvakEfByPDhgZCMMLthZt8vRoDVVq59my7z4dwhY1XRcGzWVv6sK",
+   "slot": 527629107
+  },
+  {
+   "step": "reveal_93",
+   "sig": "3wPzqaC25r7dKTrQg4qCARJCohHBeZpFDgumNqK1cwX1tZGZ6f3oAnvTxyZ9PwNaTfrBdENDKKK2TiLXZUAgPLTv",
+   "slot": 527629112
+  },
+  {
+   "step": "commit_92",
+   "sig": "SYLLhcAjg8oYeMfmS6QUNYRGwFrY9VPa1bt21LwuKrSD9Vxrf9vvpPs5bZkJnVxz6KqtW5uzDiwoLKJqvMZxeGJ",
+   "slot": 527629112
+  },
+  {
+   "step": "commit_93",
+   "sig": "46955Eg4MMGUoryzpLLBMqLvrYuSVrrDdarVPWrFFNkEmpyCeftys9nbW23TvoJEvzKsG3u4jY6xLk5DqXLCvXVU",
+   "slot": 527629160
+  },
+  {
+   "step": "reveal_94",
+   "sig": "4cB6YkEvUiY972MYoxHjyqRkUsiEZ95N4JMjP32eCKEiCcb3ffzkRy25tYMrTqQiZD98pQCuDKkRcVfbssfyYTbL",
+   "slot": 527629160
+  },
+  {
+   "step": "commit_94",
+   "sig": "4sgRiwe7sWYo8q2aAURj2MarCCtpASAQbNc59GKxhi9u1ZCPUQS8V2K9y2xqu7RaR8r3tFdz8aGMvNUfzGw9DX2u",
+   "slot": 527629166
+  },
+  {
+   "step": "reveal_95",
+   "sig": "3jjbkjbvhYUGo4oX4b8GpqQG6FKVnXyK5KFzgt9kqiCr7qu5C8bjUUdvHzPpFNofsEdKf9qfUofENXF7U1nPJroG",
+   "slot": 527629166
+  },
+  {
+   "step": "commit_95",
+   "sig": "26tXXTWM2zQGiUS61F8xMRgEeyLnQ1qk3GY9WDs5aNboKCLrKYD8sDziTVjqQnzfnJXb9c9h4wBcXiuCo8M1fwQG",
+   "slot": 527629171
+  },
+  {
+   "step": "reveal_96",
+   "sig": "5sGHXCiU7xzumMeP2FouMKPUHVrdnmgKKsRxEgVJJkJ6vJevAs9aPANYePqG3nATNfkoyvXWLTwAo2QbCFMUG3n3",
+   "slot": 527629171
+  },
+  {
+   "step": "commit_96",
+   "sig": "5SbtwjQchuUcUu7UAtcrmUTMnQXahkNXLNTt3zkXioA7QJKWErkPCtZDwm4z8irhtXNi5CB49j1fHm7gzZRxqdGT",
+   "slot": 527629219
+  },
+  {
+   "step": "reveal_97",
+   "sig": "4kykMMxV2k3QMfJfB8XWQjJiAbqPxw5GsnhbDPdk12NBU2id9rF5FwPAYu4mhKFate2ZR1LhMDbujXdgj5r6UQp6",
+   "slot": 527629219
+  },
+  {
+   "step": "reveal_98",
+   "sig": "4e11v5AHcyiPpjhbUY4iQZ1KgnYL186H3npLSzpn269BDzbP4FTVwgwcqDFZrqm68CiXH3NSnpsM8cn8dhirpVvC",
+   "slot": 527629225
+  },
+  {
+   "step": "commit_97",
+   "sig": "5Kueab92WbD7dXscQiMTgtV5Xq5oRCXt55c5qcf3qmv9o79oUZY7NtP2vjivHdx7Rj3feZb81GgXoHpoRtzwGWgE",
+   "slot": 527629225
+  },
+  {
+   "step": "commit_98",
+   "sig": "4x52FCkAcua6t7hbRMJT7XdfQWyxNyQsMEmahv1z9Thi9gck9qa7AoMjp4qqFU64w1KPBRYem5zjEWQPM9ykjGaq",
+   "slot": 527629272
+  },
+  {
+   "step": "reveal_99",
+   "sig": "24Ngkjq1yonwvmmK213N813iTaAndeKzNEUpZsEtUbDDL9GiMzsLcnaoMGvh1Tr4TTwuhwcFEXvNBFWkGFzePcWd",
+   "slot": 527629272
+  },
+  {
+   "step": "commit_99",
+   "sig": "4f4tWWSVjaavnLux4myGhikFfe53itEYxDe1jpfr1mKnW5eCg6V88jfkXXFFzfDB1eYHt9tBYkaXSQ56ftkSLska",
+   "slot": 527629278
+  },
+  {
+   "step": "reveal_100",
+   "sig": "445Dx1s8UhrKVgJQNoFjAKY8uZnydw8YVNYRoahgJsYeVZNL7oVAn3eDmo8aXJw5QXd8Bqz4hgdFUCtHcph6Xdfb",
+   "slot": 527629278
+  },
+  {
+   "step": "commit_100",
+   "sig": "26tsMwF9xZVfXpW9QyqPuf15PMtqkLQXgSVVAaf2FHefxYUus9gKnd9JrASXN3bKyJGEnmJLru8HwRsQEheHPRjS",
+   "slot": 527629324
+  },
+  {
+   "step": "reveal_101",
+   "sig": "5ttUoHzhhHD53ksTVkM6hujfWUmPqTm9YAeRxFxib17rRmC2ab5qqDDV3cFbeFNaRaXgBnb8mTqtzSrJWTXusqY",
+   "slot": 527629325
+  },
+  {
+   "step": "reveal_102",
+   "sig": "27XyfGLfGeLDVRBk3tHv77ZG4rBz9uvU7jZnwdeitZb83Uaob3WWXpwNq5cn5u8jpQrBKF5ZVsKLeSKE6JKNJRS4",
+   "slot": 527629330
+  },
+  {
+   "step": "commit_101",
+   "sig": "3QKmftKZzPv4R3tHDpAguhKSg3xS2pyYxoMT93NNQNbZyEDVmJ93uCyvvAvMYb239DScFHAohQ6xwRQYLfsP1ysx",
+   "slot": 527629330
+  },
+  {
+   "step": "reveal_103",
+   "sig": "pT1aW6KDzifDTnNaxUoLXUXXS4bCmGtwi9BWy8Zin1kJLVKpKKtirbx9SCQbUCc8vxuZ8gGZ4aVJfroMFjaev5L",
+   "slot": 527629336
+  },
+  {
+   "step": "commit_102",
+   "sig": "3QzTLXKfmaNYj6bMtB46GtTj7AE2AUE2uVqj9vVxsi9zxbkNRfzFnXsKAVn3sXAc78bvrwuhTMxwxDWrs7vEqWzM",
+   "slot": 527629336
+  },
+  {
+   "step": "reveal_104",
+   "sig": "2fqHrbxNqCocJVu4kJWnw9Y7gPdCszjs1cVZwarhCsg1ZxiqCwLWV21umNFaXs7uCCdzS685sfVRsKvyWDUpPa3o",
+   "slot": 527629381
+  },
+  {
+   "step": "commit_103",
+   "sig": "JGjKsdpuc1j9pickciPkdySq9baWzvpDWVM2FHps2pwD2TZBsYUru7i1nEB9Bmzqba7kNVd2ALKBgXvwJtWPvha",
+   "slot": 527629381
+  },
+  {
+   "step": "reveal_105",
+   "sig": "fpMPYV9PKVBYibnJM3CkpfiDqbrofeGvkUS7g4MuYPBGowRqTSChZf3p4metC4xQDpmjyodwzeJ53c4D2rFr51M",
+   "slot": 527629386
+  },
+  {
+   "step": "commit_104",
+   "sig": "5j7iT3C4zbTpBPcTP4HFodf4traT7VsU8osqFk5cAJxqQdcdsLXyk4u7ZQvNv3UYaR89Cf8sf3pRiK2Dzb7ePwNf",
+   "slot": 527629386
+  },
+  {
+   "step": "reveal_106",
+   "sig": "5tJ1pYvYMZYZiG7sS8GiHrCUWBEogmwYbbBn2pNeZkKD1KfwtSuFP1C1k5yyZ81uTRKX2aDf7Jj5dVFgSvPRAZYV",
+   "slot": 527629392
+  },
+  {
+   "step": "commit_105",
+   "sig": "2FMQKb9um25RpudWFUyAisf3364UDzK1MKbhoTpP1kKxuUgubbvfGFocj69R4G2BTuSnyYfamdyKwUgYCurQfQZL",
+   "slot": 527629392
+  },
+  {
+   "step": "commit_106",
+   "sig": "2yqck2URCHDTkbhfFFvgpvPP8gTw2GzCy8SLgnbKPDfb3s1pFXyoCtLA4SKhy7icuxBq9nokT2GEvgD1ugqg9uwC",
+   "slot": 527629436
+  },
+  {
+   "step": "reveal_107",
+   "sig": "2Z5maKmrqph6Qm36Y6rJ7a8oeccMdd3v2qWDKwJtfnxg93fX4PnZEESchYhFGANHmuAE4CVdThLNStuhRF1PLQuj",
+   "slot": 527629436
+  },
+  {
+   "step": "commit_107",
+   "sig": "4ASr7AvjM2yPbMQxah7sKEzYZ6UyNbCiSCFHdKj21aRo8QeiKaJQAYF8b6N7DGYYipN39MXWTYQEwuLs5VZKSZaB",
+   "slot": 527629485
+  },
+  {
+   "step": "reveal_108",
+   "sig": "3DRxLKzDgzTFC6AcFP5FShwEXJLgt7qEmdW8ThMRH8RPUFCVYcZJYgpQ7G1pogbpArYRshvYpxzyqc1PGhqSUneJ",
+   "slot": 527629485
+  },
+  {
+   "step": "commit_108",
+   "sig": "52FSop5ytU8CoUcHLhLFnHmukrG4FmAZcKXv5tqAZ4aqe6UdecWMbhU9FCtGKxT3eduLKM63FmWbSWBisbgEETtX",
+   "slot": 527629490
+  },
+  {
+   "step": "reveal_109",
+   "sig": "5C26x2gv1BmPZ1RAKGnKsb6dhjtJy8ZLe2poX9RZR5NAtC5EAKmCQKJf6h3L7DXBgZ9zmD1r3QU2dT4MvxsdaJpN",
+   "slot": 527629490
+  },
+  {
+   "step": "commit_109",
+   "sig": "4TiryCDrwYQs9JU94XdYk8zecSWcVrHnt7Qf38nHfbzKa7iBBG2Ppr6kpYBxBqKkaavSukk81NBogUEtth6a3veq",
+   "slot": 527629538
+  },
+  {
+   "step": "reveal_110",
+   "sig": "3xcUqpcrXHzpGk3984eenquU1H6gDdzJGqUcCMfoeUp7AD7JcmUNEPuvvzBn6i4WumD2cNbQUwU3wMhWN9sSeJGi",
+   "slot": 527629538
+  },
+  {
+   "step": "commit_110",
+   "sig": "29zZFYADA9nfC6mfGZxCsn2aK7g6aVKtj1ezv9XzuTaMK4j6FsQZ19zLYapQ3A3DgjiHV74KiXuhLjJcqVGngLEh",
+   "slot": 527629542
+  },
+  {
+   "step": "reveal_111",
+   "sig": "386kYQsXgqGh9VErKdM34U7FR2eMS9aiAErr2uKqFEj5ra4qbowHpAakdNpH8k9oMLxAsZyVbLuRCZt4M5Dcr32q",
+   "slot": 527629542
+  },
+  {
+   "step": "commit_111",
+   "sig": "22pLGfHKNQyDkjxFs1P3ntzkHmoVHzx8MASBtfG3geDyTSmveD5bXYiaGkpZJSWTsM77Tr1vidztKzYKrmvXfAZF",
+   "slot": 527629548
+  },
+  {
+   "step": "reveal_112",
+   "sig": "2DRnJ2yVmMAAnfnLLD3ufsM4kQkkBcxp3TKhGMTWZSSdgsF5QzMfmytGYEuG15DVZno3Hg4JvJfGtS1CT5jBJyon",
+   "slot": 527629548
+  },
+  {
+   "step": "commit_112",
+   "sig": "5Femt4bT7S1qo5spwUoGbCzBCZ9FFgnKh5wnngygfvPPzqA1RRotDJpzU8xfnooWGcqRgn8CwyyMSLc4fpxumpAe",
+   "slot": 527629596
+  },
+  {
+   "step": "reveal_113",
+   "sig": "5dy4r7FLDcujkrq9MsHDHAaGHenNaegnHKZxkf7PyHsowqvMjjwn16VDeKV6rDd6vx9fNyXACFJaMHDXczVqJNKP",
+   "slot": 527629596
+  },
+  {
+   "step": "commit_113",
+   "sig": "2gziZ3sQcCUotwGySXHrULdDwW9nWs7DJ6gENThCPzshDineeFHB2QT211kM3MxcYg1YdatHU9cTvwvkAGpfrpHV",
+   "slot": 527629601
+  },
+  {
+   "step": "reveal_114",
+   "sig": "62ihwGS1NyZkFMfns7QgBRDGvEcPX8y38YDjqN2iMtcn8FijuBsh6fTPTPSa76sePttC7DULehP4BiHnitc1mADF",
+   "slot": 527629601
+  },
+  {
+   "step": "commit_114",
+   "sig": "5hPfnJig3ob6ZxY9jbx5QgyTe346yyZi8Umwi8PJYtqURBQEP1LvtczKDYc7z4TT1Ga3NhRwB8ZHsMtFsGDH9T4t",
+   "slot": 527629649
+  },
+  {
+   "step": "reveal_115",
+   "sig": "a7WJspSL2feE6CbKbvEJZA2H431Q8tJpgD5upJa4cc3iEe8AVE9f4UCmbEb6S2iB7dpfvundiSseBTWgzppbnBP",
+   "slot": 527629649
+  },
+  {
+   "step": "reveal_116",
+   "sig": "5n3YzLSfwXDLSpddkLBCr63HAR7uXRvtuJpZmNk6TvAopp2DB1UAuasT4Tkm9ZR4h6SMBm9F6i86eU3BqAVLvTUB",
+   "slot": 527629655
+  },
+  {
+   "step": "commit_115",
+   "sig": "4C5sBgwZ6D255r1tjZfVmYaKerwFWZdaznPL9bKJ96jpTNcNrKFmtHP9wLfkdsmDc62uYyytnuoMhFtNFrHiFoaP",
+   "slot": 527629655
+  },
+  {
+   "step": "commit_116",
+   "sig": "5NXJNTtXbDXikcmXCrDKjJuYNCqSeAtGRj9cLUmGk7vpxFdpN3ReYtJ4Ze8sg8ZiggEQEvyUw1GozAKYEcT3cBxE",
+   "slot": 527629702
+  },
+  {
+   "step": "reveal_117",
+   "sig": "2tjWzKxV5EBxSHcG4LFc7ef4RELpxPDYDiFftwb4Guc36qWaRky1tr2m5mVZByzWpQe5MWdBY1bazm1QV9dDSE9u",
+   "slot": 527629702
+  },
+  {
+   "step": "commit_117",
+   "sig": "5tNCBg3iNPvwQDsJw4NWyMAaAabx9NWrLxsL3cceCjPBuiKhY4LMYSp4rrTkVDagJJL3kJ6sQkd2MjAqxyvmVEBs",
+   "slot": 527629708
+  },
+  {
+   "step": "reveal_118",
+   "sig": "4qNYHWcBCGmcHCWK1wdoS2Qr9XCUeB15QwV3K87KhvhfvzvMKfajuF4F78Qoh89dy6JpiQ93F35ePdntk4yCyLxs",
+   "slot": 527629708
+  },
+  {
+   "step": "reveal_119",
+   "sig": "5mP4eJfiRWVYF4Xy3QREV2UxicCBbL734BbRU5sGzdQY9itVsGaeP1nXVUNnxWBPKKZPnAbPF6FSVuCwQm2i5vwE",
+   "slot": 527629712
+  },
+  {
+   "step": "commit_118",
+   "sig": "5rtYjihsDoJ88R7EUVjMhmkyi6y8zaNhZxwah4KEJDa9LQ3wfJGqkzyWZWDvAfSJHB8ysnXECw8vVKZ5xsnWSz1d",
+   "slot": 527629712
+  },
+  {
+   "step": "commit_119",
+   "sig": "5Ncaq1kfvcbrT4xYQij8gz388SXZsVqQNutEfaoa7865cxxu3HsdswhSBbSkyPi2uoVEc1WGo7FWio1Sv33bzbXh",
+   "slot": 527629757
+  },
+  {
+   "step": "approve_1_verifier0",
+   "sig": "3Wazi3HFtXL42GpokzDbAihF8LTw7LGY8hNnqDnNzhhxSva7zP6mArxjdj9RiAS66Pagm2rhpFfpEAKRo8SxLKy8",
+   "slot": 527629768
+  },
+  {
+   "step": "approve_1_verifier1",
+   "sig": "38pQBEfsKk5JM2kvSLL4YyyzZQcVMuK6pLVm2AEsMTw72AmtbzGGrHdWCbN9KVcmHfqAksrivXKU5AAVQ6YV2cTv",
+   "slot": 527629773
+  },
+  {
+   "step": "settle_1",
+   "sig": "RuXJ1YsZJhsW6HZAnXJGfahf2Ckvi3tsQ3P2enkHg1XhMtgvRrFQJqiaNXiMQFQmd8Ur49HKRj59tpGgeruVsmA",
+   "slot": 527629778
+  },
+  {
+   "step": "distribute_1",
+   "sig": "2oNV9fBmvDJWHtaxEk3EEt2pdxZ1WxUENLWjYNVSVYC1zqHDsGznVo8Qq4PiXWEzcw37j2Y6kKVLZbVSQ2ujDU31",
+   "slot": 527629783
+  },
+  {
+   "step": "reveal_120",
+   "sig": "2RP7iwsLGeZeaJ1vwdvzh4C9syQVbgF9Huqojpe8x5eMpPEYnQwU1qYDPyvHe2XkmQ42vF4LXCVvkfbx3qV7Y5pN",
+   "slot": 527629829
+  },
+  {
+   "step": "commit_120",
+   "sig": "3pbRzVDoyBFPMnSBPYPbyX7TJ9Rrpaq9AQXWUkmuVTDhcfD9pvHmYLpF3A9sk27SGuVHBF4qPFmcgY2iii6JvjgD",
+   "slot": 527629835
+  },
+  {
+   "step": "reveal_121",
+   "sig": "2kCcBXBhXxvFH4kXkNcdm82jMhQW48TvayxuNiXaUn2YGTBKZHTDyoD574M8KWneW53LSbkefgwdBkD4ouV1ws1F",
+   "slot": 527629835
+  },
+  {
+   "step": "commit_121",
+   "sig": "3VPYoV7vuzAVTYGJsEW93yRwzcv1ciPFHBTidYe3QNfJWx3KAhPNoydfBUL7gPFLatRGwENuBe8nfqraAMoW9mGV",
+   "slot": 527629839
+  },
+  {
+   "step": "reveal_122",
+   "sig": "5udF95ptU8UwZWQjnPTYfNvW5wnuDqTte5hBXZ64zh4ENHfoMFsWwSK1By6Nn9mKMWBK7JdqJx4nWfCgJn4TtB2h",
+   "slot": 527629839
+  },
+  {
+   "step": "reveal_123",
+   "sig": "3XgxmKJSMbmVm9A3H1aBhPVz8hGy24CWYtK5McdeLx3XkCE89UXHGAvjyeso6cr9hXEkGjNnU6dgSt4zXcmNqBeu",
+   "slot": 527629844
+  },
+  {
+   "step": "commit_122",
+   "sig": "3TryKZDJ8dAEwWWoAQQ3EGLNEfzKk2hcxxzw9vtGST4MFxWgV8bpV4ZCNfAaJwpWqLH4qiTNEoPwTzZEsZ58ey31",
+   "slot": 527629844
+  },
+  {
+   "step": "commit_123",
+   "sig": "4LQqFELjEu426kVYSQuTPhrkUicPzvqMQz7ptTBp9M1EGChTtdZyE9EnwXU5XDXqZCk7uWVfd5gT1dxfwZ4247k7",
+   "slot": 527629890
+  },
+  {
+   "step": "reveal_124",
+   "sig": "46rTkdE1rayy4cHQf7U3KJtYVrvZ6BfdZucj8x3Hf4NhDDAdJuMEg7JV3ztfPFiUjKfHVwFnS7rVHufqDK6gsU6v",
+   "slot": 527629891
+  },
+  {
+   "step": "commit_124",
+   "sig": "4pEGDvzKRFTJc1yspPMM9A2qExxefAGRs6GHLdHjVv6Rodk8bF3shYCC7U7uJcoSNY7wZn1V1tWXJo1p1hKofpy",
+   "slot": 527629938
+  },
+  {
+   "step": "reveal_125",
+   "sig": "29RsnMXMaDpKS4zreZV1cQmRed3LHQGXg69XbLy3utMCkMPwQe6Z3M5jB1L2qESRT5ZPfEVsMvbBymtNcJ5vzU8g",
+   "slot": 527629938
+  },
+  {
+   "step": "commit_125",
+   "sig": "2JyVwXK6YKEy5ABWwb4VCGMD5fkz8AcueqjrYSREJ43wvTSVwxdjAwA821c9KvhxTsMTbQMbGFiwdtP11TuZL1cd",
+   "slot": 527629944
+  },
+  {
+   "step": "reveal_126",
+   "sig": "2gLZZ6yCr48SANuJo8iSR69hfcUbDTcvvASbLvKzASzQtQb5o529cGUyjTv69npEiifocSHUmW6jWb4BN2JAHs3b",
+   "slot": 527629944
+  },
+  {
+   "step": "commit_126",
+   "sig": "64muRFGdNnv2LuqaDZGKbfXpqJxc1WdKbJGwAQEhJNMeCHKhucxn8LjwC4Mo9MeJ5g97vMmpSF4chLcyrYoPumnh",
+   "slot": 527629948
+  },
+  {
+   "step": "reveal_127",
+   "sig": "8FCZYsKzQzLHGkmvZ9itXEQbyPbfT43Cu9BDa94Ubivpp7zU6mvvcegAyC6GBAgrRprjEs5GJXX2JrV6ns3VEax",
+   "slot": 527629948
+  },
+  {
+   "step": "commit_127",
+   "sig": "29Qjydcwq1e3ezwDbsq9tJRswBrkShazG5VLn1Vqt6oBuMgR373AGYh1zb3Atg7QZptbJ3GAmYfZ4KKwGrc3JsGs",
+   "slot": 527629992
+  },
+  {
+   "step": "reveal_128",
+   "sig": "3oz4tWBfieSB8v5DWX4rNymLm1wHHT37DV6LUyoBnFnhofweZ7ZxtLEBvZuWXvp22X2TkMFTMTsNcAHBPWuTaBAB",
+   "slot": 527629992
+  },
+  {
+   "step": "commit_128",
+   "sig": "493vUa2carE2ehxtU594LsuFAZLkcJyDgVoo2FQQ4G7PJpL51dkCnqhj7ogoYLt7ffch7Yc2vcaSDkfgBRTnLJRq",
+   "slot": 527629998
+  },
+  {
+   "step": "reveal_129",
+   "sig": "4H1jryHgW4J1bc8K8KwydJkMtZzPfbsPg6HB2RwjfxuASap23hSFcYvKkJ4wrRp8VJApQLEMtx31mSML6CnNycxy",
+   "slot": 527629998
+  },
+  {
+   "step": "reveal_130",
+   "sig": "BKX8pEwKgQJFjii6GoNkBQtf5Dwf2WL1ihC9ZqY8m3XKsxFFYNat4z37n28XkT5fZxQrEAd3FG2sPnoi31iJx1S",
+   "slot": 527630004
+  },
+  {
+   "step": "commit_129",
+   "sig": "5Pg5RvKZojFpYpkZg7o5uX3K8kjYtvTbk8bbijWY6gVgytPArZWZBJG5K2uzJh7i8vc3bNCNC6YMRxH3547EjVKV",
+   "slot": 527630004
+  },
+  {
+   "step": "reveal_131",
+   "sig": "3Zn6MKaFpKxTLZPn5mi9BQwSpH7ML2Mq5ZsL69KN52CB4WbviVMv7rDxY4UfWz6g23iRsn7H3pDuVMDMCL9Hr4fX",
+   "slot": 527630051
+  },
+  {
+   "step": "commit_130",
+   "sig": "52WkPJ7PFnjar24XneMaqrRDuiZT237peNXCNK77yJurqVgxjiM1RbQo2s9nTepuiaAALnZ2MHqaz8MGhVnR64d5",
+   "slot": 527630051
+  },
+  {
+   "step": "commit_131",
+   "sig": "89jVaVy1a1Y3yn7BrB8sho3rnFfMavjkknYYSFbaAf6iDyqLTHveuSgQPm8NntBabW6w9Tu7Jbx89bwm3WqakdH",
+   "slot": 527630056
+  },
+  {
+   "step": "reveal_132",
+   "sig": "4iFVK4XMKApRpNnX6Ztjnw9LjScKbinYXSbidXdsrS2Rtukb8LwWBoDXgyH2xbLgJbT7fPfAyz6zc9k5ukMHh4R",
+   "slot": 527630056
+  },
+  {
+   "step": "commit_132",
+   "sig": "Nt5xGTCgjT8GuhxisqAFhQXDDg5d13zPXMVLMEDg6pK3S33rHvrrwkZQdLBXqFyVpvHGqMakC1Z89sjDkTQeNkV",
+   "slot": 527630102
+  },
+  {
+   "step": "reveal_133",
+   "sig": "2RRuTwJhPoDBvAjfRMNCd6EgQqkB8T93APqvBFuzPZQ86Sh1joQXnpF4sognpxbYAe2Cu6njqH9JcDZYChnmYVgF",
+   "slot": 527630103
+  },
+  {
+   "step": "commit_133",
+   "sig": "4A6aLpMnctnTECiCyidHpTbFKwTEuyGXbjpJfDQkm5RdAUXLWCF6r49b9t3pRVu8XjNNGJEC3J36LtMpYziqM1CH",
+   "slot": 527630108
+  },
+  {
+   "step": "reveal_134",
+   "sig": "4nzpYMvdcJYpX1srLPmRXA9VxzRnSjnQam9F48b23rS1QHqUAPA6sww9yNhvpfaKqHF7po4fB9wBiMkQaPooXRFj",
+   "slot": 527630108
+  },
+  {
+   "step": "commit_134",
+   "sig": "258AUREhNAz74RjBZaBW23h9hKcNVoWNyMEUK2gLF36AVG7EMBLi3LTKsTo71qisk3aL37sc31XRxzzwAaUHBmxk",
+   "slot": 527630155
+  },
+  {
+   "step": "reveal_135",
+   "sig": "5amAcjt5ACLDxWPGrYdoGNQHTPVfushaDAgtMvk8R2fYN3YM1WGPTe8tcXZiwVatB2Sc4Bz7a26ACt1fXwbKpkDH",
+   "slot": 527630156
+  },
+  {
+   "step": "reveal_136",
+   "sig": "5u9bGUzGDgf5oQnazbvfYbmQ7Bzz1mhdpJJH3w4LeReEB3cnQUxAa6kbGukCxY1NgFEeP5uRSuqp3pdbgiDQQ1pa",
+   "slot": 527630161
+  },
+  {
+   "step": "commit_135",
+   "sig": "iLcCyVpWDCGv4VNGvzemD82vUwakYCXpaVZ5cySC1KxjiXzX6Z1kSVaTKCAzjrcw5HcKMj1rapwtCupAxboJWDz",
+   "slot": 527630161
+  },
+  {
+   "step": "commit_136",
+   "sig": "5oQVjbXK8bUedhhr8rZvB7Rn5BYtXw7MtZ4tQRmk5P3ZpGHbHymuQGdqhT2nT6vgWFRHdswG9pPyzpz9Zhbe2yeD",
+   "slot": 527630167
+  },
+  {
+   "step": "reveal_137",
+   "sig": "5QrtTeJv1oGs1WySyL53NpFAPuRhpQZ31vmcpGwkpWbUxYfsLkXs6Gtg73cBB1wG3FgAheqmARca4qfoRQPntxmA",
+   "slot": 527630167
+  },
+  {
+   "step": "commit_137",
+   "sig": "5GawYrw7VNMuGVsHy9AJMKjkhA6mhNPQH881cZSr2cHyVLET874Xv26sYm9KSB7ZxeL72TpberJX6i9Jgm53LYGm",
+   "slot": 527630213
+  },
+  {
+   "step": "reveal_138",
+   "sig": "4NT35Lvmy54UwFzonmUGCvJvL3WgzbLiofpsGDKLdWFFvtCJwntTKth8T9aztf5J8ydmv2dmvzynUdcwirbSiE26",
+   "slot": 527630214
+  },
+  {
+   "step": "reveal_139",
+   "sig": "4cbTD4MQ6WdjEBvW4zYJczQenD5q4AzeFxbBmU5diUmz9bEZfxNZYShH4nn16t7Qr2eKxrgsWyBD9EZvzRahdm7v",
+   "slot": 527630219
+  },
+  {
+   "step": "commit_138",
+   "sig": "4rVSj7sMB7t4yYzuzb5PsAHjChZPFsLeCYb7ioZ93gS33bDCEZiZtkwbmtCouBggedUsPZoPcyzDoxXU6nkkDnit",
+   "slot": 527630219
+  },
+  {
+   "step": "commit_139",
+   "sig": "9EmcdD7Ku1kDyGUK74KnszAzNJCoViZpD8ucutLHJoDzXffVMLCtADbJRsh21dxgPTbyxK8ctkoj4T73HF6vyDR",
+   "slot": 527630268
+  },
+  {
+   "step": "reveal_140",
+   "sig": "2o8FUFjPZko5ATMcV5xmsSa6rSimBB5Pt8Va3v4M6XxNU2f7ZzNqWruzoNah6DRmJA6JyVnTm8riME4LmUQR9wxY",
+   "slot": 527630268
+  },
+  {
+   "step": "commit_140",
+   "sig": "6B9NNXTEQb5ZmPqaTFBALFfuK9LbwTdDUX9GgS3ta5GBa1EZj31DFZaP63QzNsQkwx8MhGBd866VZgr8fbcKVyg",
+   "slot": 527630274
+  },
+  {
+   "step": "reveal_141",
+   "sig": "5jUsjBctoFFaNLWKAmGVNXd8uGjCXv1SMw2SBXGw32rVTcQUbuTUqR58mAkMvJUVu7FaBi9gW4WDkrbR12JjBs9Y",
+   "slot": 527630273
+  },
+  {
+   "step": "commit_141",
+   "sig": "2yvGSAHQYQjJ8Lz3zHdmYDU6jMWdn1RUGefCDJej1ja4Vckc2A14zWnoMQpGKsaLt1da41hozmPJqXptEspuNfpi",
+   "slot": 527630322
+  },
+  {
+   "step": "reveal_142",
+   "sig": "4PNFrrgD81GAED4kipkFrSgz753yXDgd1sEV9fNkJjVBH7USGdXtF8E8WSHRiB7m6zmBpoqGaUU4jcMByoBFT2vv",
+   "slot": 527630322
+  },
+  {
+   "step": "reveal_143",
+   "sig": "UQcwpG4veMozbXFn9vuQrzTu7NzCCKpBN4imFnLoSdKievqReUeqEh3mgdCmj7YqdrDzAqUwab1eXo95txFPFRr",
+   "slot": 527630328
+  },
+  {
+   "step": "commit_142",
+   "sig": "xLJ1TPCY8bSsQpecPteoLZRNjL7CVTg882FRrs7pdLzXExtjfD9X1UwfnfnSJmFNAfNYwiFrJoAT7zPkrDyLSyN",
+   "slot": 527630328
+  },
+  {
+   "step": "reveal_144",
+   "sig": "5DXzUkiuSALNJsHUWfREnkyHZnEVxitVXGb9aN3gY9LrenmJwFq1j9wxcLKnzJrHQWY3qSbM4jbX8d6ANBziq1dp",
+   "slot": 527630332
+  },
+  {
+   "step": "commit_143",
+   "sig": "42WKpUVd53ofnc7EuGXJ3H3wfnQEHajB5E8QjnJNSAQQyqQBkt9cFyzSeYE2pTmvCWm5BQtvsuUuXrUdHQ6i82Uy",
+   "slot": 527630333
+  },
+  {
+   "step": "reveal_145",
+   "sig": "2Z2nb233D6asWk2zfLZYG2kYdaTyUXfq1bSLybjLVLpHJwwyqnFzewrE7WtbhLqK82ZcMukotnoBtd61WtiCvpaN",
+   "slot": 527630378
+  },
+  {
+   "step": "commit_144",
+   "sig": "5yufLqXzYZkJBcqc2eqPwp1tbK5pttiqormSVeb7QpauCYLzPxz18WKZGCfsduAmkHmAAWAvEHjDPqFc6fJEGP1d",
+   "slot": 527630378
+  },
+  {
+   "step": "commit_145",
+   "sig": "2JyQ9wbePjbAVKLM1Pft7SEcUmpEBaxDAvWpezxDVPVUi3W1Rcesatq1im9ot94J3WTczJhgEpiRrqEaRoB1MwRa",
+   "slot": 527630383
+  },
+  {
+   "step": "reveal_146",
+   "sig": "ezX7twnpqgUn1ujxntjghHvCazEHo2wS9NLXwYKTZBrcipSkfZ3Yh7E6t2WWZsdD1GyUVmcGhDdpG6QkSXCfjzK",
+   "slot": 527630383
+  },
+  {
+   "step": "commit_146",
+   "sig": "4r266i79MF3GmfQfopz324WcHANa37AukxXVRNRAe7Vjsr9AnuXbvPoHeAa98ZPprT575DpmW1vin5XHDbPJBVdE",
+   "slot": 527630388
+  },
+  {
+   "step": "reveal_147",
+   "sig": "65bqnzVgc8hYbUBY2BzeiiKnu372kUcaF6LzGzZvEUZiUnNxuqtXsW1ZDEhxta7edYZEQq8vHXmLf6xTJ4jsunqG",
+   "slot": 527630388
+  },
+  {
+   "step": "commit_147",
+   "sig": "gkFU8AwkaaPp3avZTwUkLaYhMVcfynK6nBgjsfTX5FAPzEaUMGKNGmrgVWYqckWBvDCTxWYzyhJ4wD4c63dQBpX",
+   "slot": 527630435
+  },
+  {
+   "step": "reveal_148",
+   "sig": "5EXTvPFB8zmnX3tcAa3KxMeEkyQCDuAReLY4PDEZv3FkoyEdH9jRxr7dMtiAt3JWogUPRv5uE4778MXLhpxBJdGg",
+   "slot": 527630435
+  },
+  {
+   "step": "commit_148",
+   "sig": "5Q33L86BiPf9SrodWd98aeoUztVuhcTe65L6iSyahBRzfEQ2adP8oXeGLi159dTiuipZFMHU1e2qsEdwr8zrzD3D",
+   "slot": 527630484
+  },
+  {
+   "step": "reveal_149",
+   "sig": "29oyCiPxNk4eYjNyp5937LnaczcEY5jTbUvJ8xFyWZfsSpEYXZSvvAn6aRqkyGHipvjjxiTwW4eFqTMize5B4dCT",
+   "slot": 527630484
+  },
+  {
+   "step": "reveal_150",
+   "sig": "3QnkygasgF4CfAedmV7eFcvxexCXhSREpexNLUZeMnaFXeTUrcdVUS2hjFgDTvVxnH8o4v47GqsQiQxJ3vtPR33D",
+   "slot": 527630489
+  },
+  {
+   "step": "commit_149",
+   "sig": "k1sCK1mSk7Cz7nziYrLYx9Gfg4Zj2YP26dLLaxyc3FtAvRU1xfa4nj1Z7AHNvYTeJMbyKDUeoWBDikESSKjgDMN",
+   "slot": 527630489
+  },
+  {
+   "step": "reveal_151",
+   "sig": "2vDfCfXUn5gWniWt4HxxuhLXQ6Jsp7fBn8VBeSDmP8aaFLE7UF75KsmG92NBFcMQtnKhWr3FzkFk8Ujhg8vJLGGP",
+   "slot": 527630495
+  },
+  {
+   "step": "commit_150",
+   "sig": "LXsVmAXwFB5qgoJza6cUbBzQyy6FJtASxWZiv9cAGWEkHtrmSJUzgSaMusMHxhd5dTPsvMCJP3eZQrr7DyLuMDh",
+   "slot": 527630495
+  },
+  {
+   "step": "commit_151",
+   "sig": "5VmqgjB9GnsaAs4vXaCjviu9cCrwX4Tb8g7qqQkNrC9GhXeRc7ZZB4QP42r4yrohWMCiXAs9mEHVMxZNV1HxuQKc",
+   "slot": 527630542
+  },
+  {
+   "step": "reveal_152",
+   "sig": "3o2qrZdxb74oR5VCoVVqoqeXEBgoVXKGspAv2Ksn3XM7uyzo9CUQKADcJiYgsBRLu3sjTS6DG9s8xTzjSo3Fb1jQ",
+   "slot": 527630543
+  },
+  {
+   "step": "reveal_153",
+   "sig": "22AhNGau6tEAn2kQPWtRx2eM8iPkf7KghUWACkS5bX5Z25iQ4b682YHrbaEjk8VwVAZYqsWtB26vKDZoPfSSc98m",
+   "slot": 527630548
+  },
+  {
+   "step": "commit_152",
+   "sig": "42bxC2s133p1XGwG32qM1HEXhn9J3hdqqKfvud8M618UMK5KcaPA6rs9x9jAByibriWcG4QK1T75nsvVNVna76Mt",
+   "slot": 527630548
+  },
+  {
+   "step": "commit_153",
+   "sig": "2uwUvf8C1cMe7VEigRSBcEaCWGYSUYEyD9X1Sn5kc6QCd9o6Y69BoSJAM85797oj938U4scQBdxs94TCnaHCKeGu",
+   "slot": 527630553
+  },
+  {
+   "step": "reveal_154",
+   "sig": "2zHH6mZy8rkqzwWkGdEo7Br8ncHj7duTFMYzqL681eASCzAQ6fRc8LPPE4nEvDgF2yPv8hRnGHKkSyQmnXfvz5GV",
+   "slot": 527630553
+  },
+  {
+   "step": "reveal_155",
+   "sig": "dS57tqDs8MdjvCfkMvHReWtHjdQwtSHpKsfiqv8awFX3krp4xRm9fogGddHenF94oJjswWQMTnKhzTjhXJMg1aM",
+   "slot": 527630601
+  },
+  {
+   "step": "commit_154",
+   "sig": "5GswKFdjyuzUkyMpTuUsXpiPBS1AmxthyToiuHoTa1vwM1ndd39KCAPpnZXkemjrh5Dw8LjJA44pKZ6FfwWwnoLx",
+   "slot": 527630601
+  },
+  {
+   "step": "commit_155",
+   "sig": "aoem8sLLM65JGGcuJy8rZbPj88fNVs5V84VucuUaVPchTFhEAd19hTE9Vy7bXVBAr2x7LvaSEZNRZkoEzyUReam",
+   "slot": 527630648
+  },
+  {
+   "step": "reveal_156",
+   "sig": "ZogEb6dgHKbuWCV1o1mqsXe2MgzGketHhLW9yZXpW2Ay8UzmEYYbNA9uGX62pV5xsXMMXwwLxmT93XtYMbKtJ8u",
+   "slot": 527630649
+  },
+  {
+   "step": "reveal_157",
+   "sig": "5Bk6Z1YsZXxFdfpG191GgxjFL3Xf3KLt4yAsUQsW45vf4Y8VD3oYVkco3NYi9sMwz9rPvUxHSMvNA8rRkbqbpvr3",
+   "slot": 527630655
+  },
+  {
+   "step": "commit_156",
+   "sig": "4PriJApnQzMQV5HgjNjn9iXyPdCLy8BFoPocgM5ejbCVsSvYiKF6SpBJjgquVLcudcoHB8WMwqGuRHDLENCEXVcA",
+   "slot": 527630655
+  },
+  {
+   "step": "commit_157",
+   "sig": "3fNn9J2yUshvWPGonqz4v7iJRis82zmVJCCzGQrf3RW5me5a1N4m9is4qwXojVgzJsyfTp2yTypzgxE3g7zRWemt",
+   "slot": 527630660
+  },
+  {
+   "step": "reveal_158",
+   "sig": "3bfeYhSz3HZfwAE4cb6H1ebvMVHvVHE9JXikrgCTtd3mgAXY9qWbv4tNSri4Qhv5DTTfsuN68TfUaU6AzGVZDeFF",
+   "slot": 527630660
+  },
+  {
+   "step": "reveal_159",
+   "sig": "5skE9L2eMH9NLzvdQeX8TPvkYJggSLGeLmo3xSaQkiyDuk9tEJ9fgGkhNfRwVrEpeQsy7NE2GrR8XTkTi1s391uY",
+   "slot": 527630704
+  },
+  {
+   "step": "commit_158",
+   "sig": "RMEuovvmQPEcHqUdhUCyGRTntXVSWbY77CFcH97CiWjnk7kQhmjYPTiMmjpcVXdNgniWWFkUVfwdc6cxC3QfDiu",
+   "slot": 527630704
+  },
+  {
+   "step": "commit_159",
+   "sig": "3RKhGAeEWqQ8JhkNiE27q8RgsyFimxXGBDRBt4DTkRu99az2Pr75X1gmXwzn68LxGgbyBBhwRC6SRh5ZLJzJVpCQ",
+   "slot": 527630709
+  },
+  {
+   "step": "reveal_160",
+   "sig": "3DDqfATHfH6uz3bmtsy7WBrff4xfi5JaYRxgdcGRc562CZH7eC9kgfggR2AJtFgDr6tHQNhsdNFbusoiwEYsLFQa",
+   "slot": 527630709
+  },
+  {
+   "step": "commit_160",
+   "sig": "4uKvSQs8R3xfiimTyXfTaR36EM2M2wuz1q9RFVMtL2uTgX9GyWrzgN9ZkExn4r52SqPPWK53J9NrFy6mQ5aLnUkj",
+   "slot": 527630715
+  },
+  {
+   "step": "reveal_161",
+   "sig": "2Db4yaZpgYkVeH6cmsU9kQW9pSXfLE3bY5tTwGzsAdsNmFJTroyWCDi1LY6tFXZUzV2BsaJkGDXmKF8s9EgkiJg",
+   "slot": 527630715
+  },
+  {
+   "step": "commit_161",
+   "sig": "pCPCoU8sMbD8VW63ti1VZD4nbNbG5HERSdN2CqbuCx2BfSGYSiMWovVNidnMEuvJrRm5jYkkCeQkLUoWgb3qbEv",
+   "slot": 527630761
+  },
+  {
+   "step": "reveal_162",
+   "sig": "2P7C2JE6cRdiuRXVfVxRukBEuTa5X9cGvx3xGfXePS3M71TdXhFZZfWPbQN8ZCRg7kr7Zta9PPzGC6h61oFuUwti",
+   "slot": 527630762
+  },
+  {
+   "step": "commit_162",
+   "sig": "UZ9nERFQwin1RpmREA2k7Ggz46x7CVMq1dXvokCiPj7v3p6ty69wCYHhVwmPKHEN1RxgGpzo1FtyNiMy8qYMPPj",
+   "slot": 527630768
+  },
+  {
+   "step": "reveal_163",
+   "sig": "3Vg2FCMKAfpKmcnPWWvdGPYCsUZsH249J2CvH6Rq5gsFKCSvTPDfRVoyGzbRU1jPJFiahz7gKenrpp1GuhnMwE7B",
+   "slot": 527630768
+  },
+  {
+   "step": "reveal_164",
+   "sig": "3tTGCnE6GvjyziABR3PMjXaKHehzM7Sn8HZt9L15SH7ogne4MWpgMyhoqAMWqzaQwSeyBtmh1vJMkumuux4TdgtU",
+   "slot": 527630812
+  },
+  {
+   "step": "commit_163",
+   "sig": "utTDoDJ1yABQnvJX4fqRUwKfppse74AfYSdiQ4Vonwv11owLDozv9PkPadkSGjVFxqnnGrauPkaEUPe73JMECmc",
+   "slot": 527630812
+  },
+  {
+   "step": "commit_164",
+   "sig": "4YZDHhurbwp1xgcgis7c5Kcq48YwzisDe81cgsvnDAECHtCiH9nu4ZjdahtpvH3TM4ogx1AEMKzkNV7t7sFymZ4y",
+   "slot": 527630817
+  },
+  {
+   "step": "reveal_165",
+   "sig": "3FrwzqFfyMf8gbMxqNZcn2o951MY5tugvqZu6NNktZZH85Np8PzdknXq81f1wivR7hEbQMhiWxNm5w4dfM4g7nib",
+   "slot": 527630817
+  },
+  {
+   "step": "reveal_166",
+   "sig": "398GruUQFDsrKTviDMiaBY4r4xJ9Z1Zy4gvpaGgSmBTnZgDvb2SNBpEP91b3YmAEDeH9gS9L5B18A3d6bve7vHMz",
+   "slot": 527630865
+  },
+  {
+   "step": "commit_165",
+   "sig": "paVVwhNNuKnu41LJAY2AiP9g8dW3GdVjojpUgBxaA4JS2BfFdnt3vPE9f5qFUhuMDS9N3RkXsGqZDs9h8d7UCxo",
+   "slot": 527630865
+  },
+  {
+   "step": "reveal_167",
+   "sig": "3dniBXdDKG5FL1e2zkXsoAbD2rdpWtjVCq1y6xVj4e8y4ePbrpGD3CivJdzgin7c4Prq3HaBc27PaCpqBEr9FXYs",
+   "slot": 527630870
+  },
+  {
+   "step": "commit_166",
+   "sig": "54qBc5anjU1uiiHZcerVzzNGvp7AyRqWj85wE7N9wLk5NQcjxAcVqmAUSfMwzTBaKFVxPwNSqfYZCDFbMfdt7dHv",
+   "slot": 527630870
+  },
+  {
+   "step": "commit_167",
+   "sig": "3ktANuiProvgh5jn1wa7pzuJ5MTAEa9GujpwcBkxQ57tfAqCD6j55DizRHXp49s6bfmh9SGFoowpQ8DgH7ppr74A",
+   "slot": 527630876
+  },
+  {
+   "step": "reveal_168",
+   "sig": "5iNDrW2ZmL7vqPySU4Phytor3tP9nsuND9enp7zrL2uZm1okXQYK6NE9CSXAq6xkxPEt4wGXQcAikKAA8Fqi2ViW",
+   "slot": 527630876
+  },
+  {
+   "step": "commit_168",
+   "sig": "64LpYBCuMhPeQ7X5QQNekaL3NZxtcBceNxpZY5F1qco82tn9V9TqgFQqh25Tn88oMLEHKDju9wquyZPyV5hhAEZ7",
+   "slot": 527630924
+  },
+  {
+   "step": "reveal_169",
+   "sig": "5quSAbP9YFcdVdEBkvjBvLTc83kcVekxY9435TbYqx2PAnSv8UFdx5LQb97ZwRP1NuzMHvZvod8bdo49DbWeYs6W",
+   "slot": 527630924
+  },
+  {
+   "step": "reveal_170",
+   "sig": "4fkMuSAEoSDAoSxaz1cBvXBt44XRnrjxtsAggqNeEELwjQJbckmpYLm66tuNDBGAWmSJKgVovuURP4MKXp3M964m",
+   "slot": 527630928
+  },
+  {
+   "step": "commit_169",
+   "sig": "395XdZVj2CWHugPHwT7vrqzMdU428PMorwJXKHEYc35WMoq9xQQBSSNgeq8XWnXJVHPosh76w7fkck4sNVhKhLGH",
+   "slot": 527630928
+  },
+  {
+   "step": "commit_170",
+   "sig": "4DCZasuv88tgRhZrejY4n5ED9ovZFoibhe5qMVLiQiQ5ABtQjUBu7NK5mLQkrJhWrz8zfF5keD68MKB1xmYEAY3V",
+   "slot": 527630977
+  },
+  {
+   "step": "reveal_171",
+   "sig": "3Sxtc6DbLbAfUeeEsCJmbdjHW6kk5DKeZgqtfo3NnS1uEPDwoYgFoyE3JCsP5Q3LEGfUtgZVfkEEeUbK6EJuttQE",
+   "slot": 527630977
+  },
+  {
+   "step": "commit_171",
+   "sig": "5S91vjatbsYZb3FD9MZteP67pdzeNo3pjFbwC2pgb5HAfYbgHrsXftdcrTBt6JJN2DURZrdBcFJvyMkMGTcYc3Bt",
+   "slot": 527630982
+  },
+  {
+   "step": "reveal_172",
+   "sig": "hjMaSUsNwto3ZkYscSDZJCWmVKfngrR4prEsSgQrikADkQcRwmNA3DP4yP4QZYQXKGgcR8ShDVLZ25yqmpWYbdL",
+   "slot": 527630982
+  },
+  {
+   "step": "commit_172",
+   "sig": "2KUBwW8etQhk8jYypdUXtp63hgqNNHgGGuqFuncixNMMdW9QdhPAoPsAU5npknxf86Ym8pAxB2guZfX3LrnLopcx",
+   "slot": 527631029
+  },
+  {
+   "step": "reveal_173",
+   "sig": "5bvcKEGv7JeW9U6MnFgUx9375dJSMcokYkFEHZVzmAZEJ9BnbsCUoCSc5NHfTD6HUe399wyzDCnkRAFT33z8UWKJ",
+   "slot": 527631029
+  },
+  {
+   "step": "reveal_174",
+   "sig": "4r5amWZ7SwbXgH1nK7Dx1XD8HVCdUnXbaL4vybHAoxP6yLZ6t9Ym2dG47CdVvJGQT2unwzBkStRMJ9U7Xi8kHgk4",
+   "slot": 527631035
+  },
+  {
+   "step": "commit_173",
+   "sig": "4s5xwC9tacgNaDL5eidHbjDkue54YDaTdTDvgYBswZtr558W9jSQCuyR4jf4z7d69rhdhYqw8c4rHKrnYAffTsK4",
+   "slot": 527631035
+  },
+  {
+   "step": "commit_174",
+   "sig": "3eUhBsQmz9SUS5VC1GCf8QoA2dR5SbZr4DNckt7jU27PPsjQ5CDGizvUHH2vgkEC2mix5zwnRveiiCnpdBMHmzvd",
+   "slot": 527631040
+  },
+  {
+   "step": "reveal_175",
+   "sig": "4aKc6Pei9Y8GToBvv6qrueFxRgKDQKdfF7VAp4BSg1pU7M62SA6M25n1yC5WsVByq3PER51rDWpFwMHGhx33RYyS",
+   "slot": 527631040
+  },
+  {
+   "step": "commit_175",
+   "sig": "4oU7z5g2AmGNGJczppi5EXfvXpsT1AUvTwh29iNSiKZQ8cjefJZj17GToPrTvyjSmwiytsrGi1AMK1xzVkkdJcMF",
+   "slot": 527631084
+  },
+  {
+   "step": "reveal_176",
+   "sig": "3Jv9YmzMKZ8GFWbG3QXExmsu53BPTWFSmtFy38KyvvgpoTPh8qtQzHjJgjiVWbf5BWrk5gUcPCC7hkC8E1BtFL24",
+   "slot": 527631084
+  },
+  {
+   "step": "commit_176",
+   "sig": "2Zxw7setJvJrr75GJyGdwt2hweokWnjFWYZiUFoP23vwhAfzxSxCPZjXZoExua1kbTZjeiAjRfbosjjK62QCxf2D",
+   "slot": 527631088
+  },
+  {
+   "step": "reveal_177",
+   "sig": "2YGPuXWsQetHS3KuWXA7CaYfsuHNEFTzqezMh6UcYnxTpZ2MqNKbiFfH5J6Y12dhJNQHNznikxFstqtoYUjq13w7",
+   "slot": 527631088
+  },
+  {
+   "step": "reveal_178",
+   "sig": "2QpDAdDgNPcafRVwhdhDNVF7B8uPdvPRogWwi75HVY9utTDC43cZxcvrZhcdbCRp4i31ks85reABsEHkZtk7ZQfk",
+   "slot": 527631093
+  },
+  {
+   "step": "commit_177",
+   "sig": "LeimNuoNGshwcbkMNLbvqms3Bbn8fdMFgjbGzd3bnaSAzqD2kPg5bsmFECeAca1MyQ7a3kXL6WkXtsug2YmN1gA",
+   "slot": 527631093
+  },
+  {
+   "step": "commit_178",
+   "sig": "3bTk4wndpRinPc5ckaixg7UEf2YzEbr7a2NjDHMXgG2nFzJADxkfUhThLTjmqus9SM6UySunie55GmzbUV6ATdb1",
+   "slot": 527631140
+  },
+  {
+   "step": "reveal_179",
+   "sig": "4vf4efvpS4duEriRRzyUF6gK8pwCRXX5Y9MjsWFRb2NvT1TZQHiTasomB56dbiFeG6nRJ2MUu38zE8cYYUJXdHZm",
+   "slot": 527631140
+  },
+  {
+   "step": "commit_179",
+   "sig": "Y3w9WhGyA9sP2pybydWkW56YRYtjMKvmPsEQEyC4dBUkw8LNjQcWYbX5u9YhXtprDP9c8ZHXJ1cq9zuAU2z2uvW",
+   "slot": 527631187
+  },
+  {
+   "step": "approve_2_verifier0",
+   "sig": "5tHR3XzGowtfCVHR5yQdxP8omFzL4WGh97A42jPQNCnZyjconAfQde1ETmU3pc6jZxaAWs67hTFEBXPMbuTjnPmQ",
+   "slot": 527631197
+  },
+  {
+   "step": "approve_2_verifier1",
+   "sig": "3CEDDCXG22ZswiTjbG3ZMYLM8bNcT9gmXXB2UEhvwEFee6gD2uWLdHmfRdCBpyUT7wfCUQKyuHV4KDSJKqXtc9a1",
+   "slot": 527631203
+  },
+  {
+   "step": "settle_2",
+   "sig": "66S9XLKTF4rBVkpd9Lhsw1MEPKyXbJjyTUtdJ45PHQh4dq1zpdmK8G6NQ68osVRp7Qv2ThvRgp1ydcE985D2vABk",
+   "slot": 527631208
+  },
+  {
+   "step": "distribute_2",
+   "sig": "554X2yCAoJFNCazB5jwPwKFcv8JsLNrCkja3xBxhSkRLpLGQmYVMgbYo2Eqs6g2JcdkuT9KP9bwC1AdYVZQN87Bc",
+   "slot": 527631213
+  },
+  {
+   "step": "reveal_180",
+   "sig": "5hzn3eTzNHx9PSNLPVb84E774wuCBha782DZJjhdZ3S5Ni66kjdqWY5hXioVXNazW6abgcExZHHhR2N1c5Lwp61z",
+   "slot": 527631219
+  },
+  {
+   "step": "commit_180",
+   "sig": "tsEGUbp4vQH3Q7xMxhRQ4LK4hZe3mSbBv5KNXtT2rUcbuZvfHn4va5MHTtKdnKZPQLMrLwXsRTkDXBDrpd9u5mZ",
+   "slot": 527631224
+  },
+  {
+   "step": "reveal_181",
+   "sig": "2UZCcSmhcEeC67kgnE3y6H8dx96zKLuZmg9x4aK9hmBka541CQCfSo58eowMZUWtDpsqvCynNb2qFS55Vx5voav",
+   "slot": 527631225
+  },
+  {
+   "step": "commit_181",
+   "sig": "3PUgMnTAsDt5uRrmRt7SpeNQXVnAVga8QkiGxxz9oXt3dQDRmjT1jTfZx7c9hQA5pMmsiT1T1UUMjR86ZVxvs9o3",
+   "slot": 527631268
+  },
+  {
+   "step": "reveal_182",
+   "sig": "4wS2M5M5F4fmqsWnyCHGoUtyARKBvq1CpQv91yVoKTJvA1ebGupfMhpw5phnnkBz19v7XkzkuNsce4DqNj6jVveE",
+   "slot": 527631269
+  },
+  {
+   "step": "commit_182",
+   "sig": "4sDbSoExihZSQ5c7Zxc9JQmBvYyWPYpiyXoMjV5a5HdjM9gYVgvZzU5nqWWjEtjGGk4tn46ymHiBdvYLQqhNXfrK",
+   "slot": 527631274
+  },
+  {
+   "step": "reveal_183",
+   "sig": "oNpVUu2P3ftRfNX2GCgyhPvwanhVJ4T8QceD8A64thnZ8FWzSJs73KSWxxGEo9gKc1eYSvxhdGndqxbKonMK1iJ",
+   "slot": 527631274
+  },
+  {
+   "step": "reveal_184",
+   "sig": "3sRQYSkTUBCSTGPeP2wzk3hmw5d2YgrtuxkmcaV8cEUyqG8KBd9AmmaZEmMAgLMihhoNWEa9215FQFVKvTGJbPAY",
+   "slot": 527631320
+  },
+  {
+   "step": "commit_183",
+   "sig": "2dEGXKRVjTei8KpJioRaqLXGGC7wtdePbBnfCuAS7dMdSZzZ1dKbgcrju8Xc7daUJxngTwpNqzhjQ8SvhjS25iGJ",
+   "slot": 527631320
+  },
+  {
+   "step": "reveal_185",
+   "sig": "3xG2VVRnCgwgAestr8yy6J1cLtv2a7oQ8iHQPerhkfhDUUDTyzHkzzcXJY3sUmQv236m87uuQKbiAwLZztLTssR7",
+   "slot": 527631326
+  },
+  {
+   "step": "commit_184",
+   "sig": "3PPWXgSNyjQpSdz3dqEp4F97K1gMH3fSNbPEcDRGvbxrbKxL5joWySqoi8CGuXeq1rP3SQss8UJYkczzExzkPVYR",
+   "slot": 527631326
+  },
+  {
+   "step": "commit_185",
+   "sig": "5TG7B8WZsEeNH6TVTw7zeGuAwQB4F8etoxVMyFNdiAQzzx9Bt8fgrC888BdGYstNzuwX8zSKTAmUiwxZWwYphuEy",
+   "slot": 527631331
+  },
+  {
+   "step": "reveal_186",
+   "sig": "2zJQnJpC6JRmGoZWKAGbh5PPHWcCNNRaJUabTqcHk1GMhhqGg8YzuKFgiLV8ax9mP5SRYfF9hMsKf7MwimKWXcyk",
+   "slot": 527631331
+  },
+  {
+   "step": "commit_186",
+   "sig": "3GpKShbbCFiuqYDAgpAWqovJgT9xgnwsKvk1PCm4CKjeEGsEVHLchtEzF9aBGDNkV7UzxQ5yM4dXztj3QDujNBHP",
+   "slot": 527631378
+  },
+  {
+   "step": "reveal_187",
+   "sig": "3FDHYr524h5J5og9L3A6hxHr3NebG4FgG5hWXqEMEy9Qgq3ofNfijHmufVEe6cfw61f4CGgkJrGgNEAvp3kURkap",
+   "slot": 527631378
+  },
+  {
+   "step": "commit_187",
+   "sig": "586Uuwv4Qk6T3S9n8kzqMPN6yiN2JXSqD7PNKe1BVP4Q4mCVtA3cFka7KHYiy14Uj7ohVkLdpgPtu7ceiAvPHWF9",
+   "slot": 527631384
+  },
+  {
+   "step": "reveal_188",
+   "sig": "5LmvsMn91ovVHLHSQvMgz6ivBBv4RhkWVnUbxDwKKSin3obHPRJ2f4gjT7hwzxEbKPc4ete3yiHRKcGYDYSxgLVa",
+   "slot": 527631384
+  },
+  {
+   "step": "commit_188",
+   "sig": "3BPYRZRWLFTyVp2JQNTh9uojEkwTf32EWBAZYXrj7xdK8P55Dujtsv3D5JMNmsgw2FzQ27jUa4qFogH29tXW7xqd",
+   "slot": 527631431
+  },
+  {
+   "step": "reveal_189",
+   "sig": "5B9tYMzwScdsNjBaijKrpC6ttoF3MDUWU66bzgJEmk1pbB7Wh17ZhyG3YH2VrbXpngXd8b7zzSaqHSdVBYmcDu2i",
+   "slot": 527631431
+  },
+  {
+   "step": "commit_189",
+   "sig": "2FAC3GnTTRRr7iFuxA8ZgBjzAKwLppRoHQyk2A665aAVfBJSPcmRiM4y6caU3ZUeuehQ5K2AEucFKu3pX7aPXQRg",
+   "slot": 527631436
+  },
+  {
+   "step": "reveal_190",
+   "sig": "3ZgcQFUQo1tN5oRshxUark52366PrWH2SghqpBZWJaxQEMHMk4fdHgfMPbSoNMYHYarEamEvyqFSDfMg5yf9yk11",
+   "slot": 527631436
+  },
+  {
+   "step": "commit_190",
+   "sig": "4Xc3Fh1ZxoExqU5iaj6pXVjQXL3AbbQaaUkr6Jg3LN2zfohBaSN9xQBapeT8BGHaossV4Na3YBjN2VE3jkiybPSP",
+   "slot": 527631483
+  },
+  {
+   "step": "reveal_191",
+   "sig": "hXRQ1jQtHfr2yMSssaVbTLpof9uwU8MpF82h2HzPu1u6xSeHpKBKcgstZHz9dzRr2bsHxnon5jJPHswgyDVRMHV",
+   "slot": 527631483
+  },
+  {
+   "step": "reveal_192",
+   "sig": "23VYJbzPQqh5jzcvUosnLQdvxM1bTJnijmD16WTkGR7npdVXa8brii999rCMZN6pvniNaW5htJQtbMMtsmbyTDee",
+   "slot": 527631488
+  },
+  {
+   "step": "commit_191",
+   "sig": "zoVjxxKU4LNaDj9Z5uP4jmUr5WbsWk3mEUqgMQY1xZA4ALExgiix9uPKzD9tzisois3Cgvu2HVLsysppGruQ12Q",
+   "slot": 527631488
+  },
+  {
+   "step": "commit_192",
+   "sig": "3w8uMsqLEXZujsoDJ1pvGbsz6XmxWGwvbxFahE8pavuQemweswHauSBGpqf2yXbp165VSD2oFrfiXtiDVgM6VVF4",
+   "slot": 527631493
+  },
+  {
+   "step": "reveal_193",
+   "sig": "3bk2wBwTj1kGH1pBwDMCChCfUJQb6VijvC7thS9zWkwbLpAZ6Xo4sBYiNDP59mSNSM5HkJcZzWxh7UHzM9WZTdyJ",
+   "slot": 527631493
+  },
+  {
+   "step": "commit_193",
+   "sig": "r8v45zWoYZkV9SKRhx2YjiWJ7vpKA9Xk4FVu3r5rCNL8p6XgYfg1qPqzqximxYPsfqKtwCQgYEoTyHiMi8sZCHY",
+   "slot": 527631540
+  },
+  {
+   "step": "reveal_194",
+   "sig": "4SRea9ttn4E41hpoYJ3Q2CrD1dayoLJr4USccYBv1nRxmZQPbzXUYEujqnXP21XunLAWsTXSFeyjvbmtpqUFNcaN",
+   "slot": 527631541
+  },
+  {
+   "step": "reveal_195",
+   "sig": "5oA4nExB5ZcNEzdyTQ64zF6jDU6B4W2zjEbF1fmNGinA51rsdSeMz9AARP8CUHwDEtK3eeuBXsXAKx9sFxtmJGq2",
+   "slot": 527631546
+  },
+  {
+   "step": "commit_194",
+   "sig": "4Bgm38iHsw9XDhbKcarWbr7aRvM3yWb7QpzZn5NM6PhpXVgqDP7bWPeWoYNAd3nVfvTivasy6YVg7hgb8saXqnta",
+   "slot": 527631546
+  },
+  {
+   "step": "commit_195",
+   "sig": "4TTqw9G53YomHwdwRuyUhe82NEqeajzobFyt9FdD9GU2aKM4P2Y2AzaPZA1jGih62woEwGCpmD5EDBFVz6p1GDXQ",
+   "slot": 527631595
+  },
+  {
+   "step": "reveal_196",
+   "sig": "5xHrXyrDxV6ybENbxvstLPKrn4WyNatyCqoDwMVEbVKVmxAnssi2wzgNhNUK2M5bPdngmytxtG9Bmf6uKGSrtseq",
+   "slot": 527631595
+  },
+  {
+   "step": "commit_196",
+   "sig": "43r3HgbroFKzKDivtdHUNizubweddCTYRnLBag6TziBSG3u8aqZgc5vmhtfioRjVLF6sRQgazsZHebUv9MFEzXUs",
+   "slot": 527631600
+  },
+  {
+   "step": "reveal_197",
+   "sig": "nSjY9swYfNCWCgWpZSz797zPdd7gaACSuDgE2nGzmDUjXpAyYh6mZoULEWxqqKh4Cj2Pmf2ckx3e1piedCKgFLh",
+   "slot": 527631600
+  },
+  {
+   "step": "resolve_missing_197",
+   "sig": "2zAPWD7Jiw2YVJJey6dBZPseypUm3D1tSnsarHVQCMs8h8xu5rgngEb11XH3csx6fnCjTfAqKUgCu7Ak7a6Bzk1R",
+   "slot": 527631676
+  },
+  {
+   "step": "commit_197",
+   "sig": "3oyw7hzZKBWGdYegU7H7z2QNbD446to9nqQw68CxjfYCRS69um9FvYpSmRLT5mxB7xwQXVA8S2fryrmBc4uvhhmX",
+   "slot": 527631680
+  },
+  {
+   "step": "reveal_198",
+   "sig": "5rdHfN2cfc7PJpq6WPBejCbtR7x3cKvv8AGXQSPUppM9pLmk5NtojC5Vd9SBrHAyZM6SzhjupekuSM6Fe2Y5Y9b4",
+   "slot": 527631680
+  },
+  {
+   "step": "commit_198",
+   "sig": "T9isqDhRcA9AeMX1TaWq2Fc1h3jq53oSCVaoysdgeXDjQLd2F8zKnpRvmbrvMJbhjdJ9J2Kp9ohq29wimvQPbSG",
+   "slot": 527631685
+  },
+  {
+   "step": "reveal_199",
+   "sig": "2SwT5d77NgT8u5SLUC87M6rFv7T62s9ZHXGYbkLJiUCNLkDgVTCAQAoSa4x23TyAUkz63vtrrJLYsLCCJz8jd9RS",
+   "slot": 527631685
+  },
+  {
+   "step": "reveal_200",
+   "sig": "3khNsHyDsyBALJ8ENpt1s21YbZqc5KL4e4PGKfMWZRv3pgyYyQkhJBYbeVUyorRLRE1uguHnWAEo3v6c8jvEfSxp",
+   "slot": 527631691
+  },
+  {
+   "step": "commit_199",
+   "sig": "3NwzjuqAq3tEMC9GQHmz9jJPS3sMB55CpJcFCsQCKwSKkrTJR9jt8zKiHcwp2dNZaW8PGjoNqnbzUcgJ2JfEhGy",
+   "slot": 527631691
+  },
+  {
+   "step": "commit_200",
+   "sig": "GaQhxRhm2pNKRTv4txWJG7NVFiEtZrXq6Umwy5VUpugdAnCnZ9UmvMZbGfJZpncnntgDLz3fbfGwa13ikdb22JA",
+   "slot": 527631735
+  },
+  {
+   "step": "reveal_201",
+   "sig": "4PmEC2mfchh3c3k3VcHoR8YWbe5zQNTxrVqRSCDY24KrXPTYQcTYJSQZ4wfsHtXnj2VgGTszWYnXwkPsXEtscMGV",
+   "slot": 527631735
+  },
+  {
+   "step": "commit_201",
+   "sig": "4qy5VLQWH1fV4AoJvmgoVZagA5uzBd2zRMn7cyHXMkUhCvUVAppawNyPNFEQmc8rYjmmTpDFtbw6aJ7AfM8CHAM",
+   "slot": 527631740
+  },
+  {
+   "step": "reveal_202",
+   "sig": "5q98LHZ1LwQNZFAPPGL3iz8GAQcNMUcJm5Jg63LbrkD3J8rFXwokNMtuFhjWqbHwG3UFEi6XHxD4ZcZ3GQ1L72xH",
+   "slot": 527631740
+  },
+  {
+   "step": "reveal_203",
+   "sig": "H9Kr2U9N2ycaeCB7ykYdcnWxHyWe3ToqxgADVwJnZW5AVxfW7chWnCa3JFxwBg3i2cye4TvsikNp2YJoFVbr1Kp",
+   "slot": 527631745
+  },
+  {
+   "step": "commit_202",
+   "sig": "4vrwfdFtn6vX3BY6YPQwnj5BP2EHhkAVZFnTKjei5s9v766q7N32sPN6kjtpE87dwGZh8ACSeGRVnF1Lzkxo3R4n",
+   "slot": 527631745
+  },
+  {
+   "step": "commit_203",
+   "sig": "55pY6opNqShbwbLcMzrwLPXQGnbddbjXm6DrAx3Xue6mV57oRM4PZupeLS79B16QyeWrp59RGgVCPGqyXjHsQKUc",
+   "slot": 527631792
+  },
+  {
+   "step": "reveal_204",
+   "sig": "wKh2AGr49CCuFAV6HVECGybgT5FXEZcpV2HC2xpbWjzMzY7tKGz5CMTKLhLuoz8dsYnp1SsbHdu1MCQqPB8ewZs",
+   "slot": 527631792
+  },
+  {
+   "step": "commit_204",
+   "sig": "5DsN4GFLVdZ63VFcuWvt3WZovnXzeAUWT95Nd4moKcbZm9zuUPhjFQBSekifK3ri9cHY39tfY7GRQwhiq9dBT3M3",
+   "slot": 527631797
+  },
+  {
+   "step": "reveal_205",
+   "sig": "baCry8KpUFWGNK5iiyxqX68NvsYA3ZML7tG5R9dJAXNXSSahgyAuxujE943VtRDvmgnPhzTYkxEeuCgJ2AJdVES",
+   "slot": 527631797
+  },
+  {
+   "step": "commit_205",
+   "sig": "2X5HvS5QR1QTSXCzCSVh6NFf2qJUURtDRv7jbpSNVGAmGNYFdSzMWFBujRFbuKa5H2wWsvFHDMM2zj4eeKxQHkCg",
+   "slot": 527631844
+  },
+  {
+   "step": "reveal_206",
+   "sig": "3Q28DWS795j2EoDcDgrE9qPPDYvvDb5e2s8sFXr94JXTZVaBqACGH4arHXxmJeQmmAC4rfi5sV1PPqBQ9XG8123U",
+   "slot": 527631845
+  },
+  {
+   "step": "commit_206",
+   "sig": "5meL2WnYbPUz3npK1KoZ9ddhBY8Hr9yWG3vdJsiKVDHts8hkSqiAhp5hsQupyCUVf2EjY36AgZHruEYj4QaBxPuP",
+   "slot": 527631851
+  },
+  {
+   "step": "reveal_207",
+   "sig": "LmKurc83pPS29pmDoJKQ82sZ9Yrk927jrrdQaFyDPtY77dm8VAeyD4nrZhLRMKyVyTa95Ko2SVAP58MmVMsMUBy",
+   "slot": 527631851
+  },
+  {
+   "step": "commit_207",
+   "sig": "56HPJv2HNEJjuGo69gAX5T3vMap7hNkYccYNkEVkE51ytzifkHTB2Y2fHmtmj8wjEGUTTh1HpeEQFiE7qyuonRhw",
+   "slot": 527631896
+  },
+  {
+   "step": "reveal_208",
+   "sig": "SPBt2JYGbzbmXsaFrbZdyVjs4A7cWm3VeqtZXFRrRzR3xpDnrqMvcx76hxe21vmGcojMNAjQrdT33f8F2UdBB8T",
+   "slot": 527631896
+  },
+  {
+   "step": "reveal_209",
+   "sig": "v9eyqtRBNaPAurc6FaJbwqTp7Gz6JrLUTAYi74dYGvP7M79myzayXEv1kgzLsrbfyxdJXR71EC2c2qbCmpnnv97",
+   "slot": 527631902
+  },
+  {
+   "step": "commit_208",
+   "sig": "3YtGzUndegQcP87oJDsGwzitcv8bv6AYVebKhvEiaCrGCies1GMBhPvLGcCgyC1w3QhAKLRRGstZh3HmKCSjFd4a",
+   "slot": 527631902
+  },
+  {
+   "step": "commit_209",
+   "sig": "36KXvgfQhqVcFYMzbvSYj9GvnEea68hGUCZYpRtm9WuSBeXwpGw5fDvQxC3uNELfS3yCkzrRmNGAYcMzLNAR2UYs",
+   "slot": 527631908
+  },
+  {
+   "step": "reveal_210",
+   "sig": "To4x9XZ2ecG22t4iDDngnfXYiXQUVcx7iyB68HoKg46k5sRCDqYbdY7vKmsV9FenMv11CzdurQqFzjDro5GL4FG",
+   "slot": 527631908
+  },
+  {
+   "step": "reveal_211",
+   "sig": "3nMZoZ1GKhFqYEqNCxaxzCjJmuKivqVtKCM3rYrGzb3BmZN8bGhburByzwKgnPyNY3KCYfD2c3SyjSQQAtogYFyU",
+   "slot": 527631951
+  },
+  {
+   "step": "commit_210",
+   "sig": "4uaANjG4zqB9yj68xsgMEBh3mt5KdpEewpspg3ZPC6f6mpc5mGrguNpLcnq7F4F1uCzQqMkiwFYxNomkUjio7GVW",
+   "slot": 527631951
+  },
+  {
+   "step": "reveal_212",
+   "sig": "vi7tZiKuuZ1dNUJhzMaZRiTATB86s8xhuckcXaw3PLWGSj1FdFojNiBJ3tb4QZh1xhkjxEbZn7tUKkWmz7b3Pio",
+   "slot": 527631956
+  },
+  {
+   "step": "commit_211",
+   "sig": "i4HvqokJC8GD1Z9kCWLaiJCcBqNGmFokwt7SucW6Lm6YaZWqtrWhQDB1ub8qMcNsF1XtcVhy7HC4TbEM7v5YbaL",
+   "slot": 527631956
+  },
+  {
+   "step": "reveal_213",
+   "sig": "58tGnS2H3WuA4yHoXfaGN44zB9rquE8fyvQSkap3Pm8QxutZD6uCHVfxoiJjgfWuaK8xffZbv5WkYwn9Y2ohfz1D",
+   "slot": 527631962
+  },
+  {
+   "step": "commit_212",
+   "sig": "4E4p5RGydTXhAmhFhzxLizTScH9XEzThDbDeewZF86b58M3FGAA3fP4FV6dBhEqNpDXFCghyxjGx8LoZp9wvWvsZ",
+   "slot": 527631962
+  },
+  {
+   "step": "commit_213",
+   "sig": "2Bigtut2pPmLp4cscQpTyz54f8KBfwUTWLXjXT1KZSTUh9KEXhDrg6Tmc1698Y8MJno4xfe8JHcJfV11k8DFLgDu",
+   "slot": 527632012
+  },
+  {
+   "step": "reveal_214",
+   "sig": "nGY8sJEYbPATjqqS6jEPeKb57YvpbCmSJLmh6cv2UKxPXxFsr1Ap7MfnMRU95GQESxAbDY4uTS7qEagV6y87yj9",
+   "slot": 527632012
+  },
+  {
+   "step": "commit_214",
+   "sig": "3drBz2aFTNaGCkdsom1vQe6GJYssGQSZPWL1gC4uBy7Cbfv7pRNbmTYwUQPZ1BXyoa5tuVGBEiaHPraKJrupqUCL",
+   "slot": 527632056
+  },
+  {
+   "step": "reveal_215",
+   "sig": "44FVea254qQ6FanDTSBCLboY69WJtLXkDqakqsXWWtsPZFvcNzMEZTZaiE8NVuVruXVc2Fyj8PdeJPXLNsLsGFyD",
+   "slot": 527632056
+  },
+  {
+   "step": "reveal_216",
+   "sig": "mshAu9VNMD1vV4NLJ3u3WVdk43iA7FY73xU7d2vLY55bSKG6sVRW575L3PVLWAroenMYP77FcLv4C1jH52YSu6X",
+   "slot": 527632060
+  },
+  {
+   "step": "commit_215",
+   "sig": "3WjhZKXUQnsA7jPDK6n17XeLrqQsJjknarr2nH7jeqXaWqwt3hckJKgPEb8h55Ewk3MQsqC1yeLPr1ehYzLUQ3XJ",
+   "slot": 527632060
+  },
+  {
+   "step": "commit_216",
+   "sig": "2EKz2D5rYYy5sfV9TzWNeAQjZSHvN24i1rpqtGPXHaFEEnyzKKGpaLmdYw5RuuBJeV2Kct8S6aVBi21CmABfZDBz",
+   "slot": 527632108
+  },
+  {
+   "step": "reveal_217",
+   "sig": "2MaMQTZi3N6oGz1vd6accDA2uvhvYeBWcui5K5QoHuhfHPnJSH6x9uucf1zKLCtcAVnnKAX82D43FJhFJTWfReem",
+   "slot": 527632108
+  },
+  {
+   "step": "reveal_218",
+   "sig": "59cWrf5joqiDc3kvKr6fCKksCJJ32T2MvsLzeiCi485LgojkZFFgwWngcfWJ5hqTeUzzBZrHH78r3bcXm7ven7n8",
+   "slot": 527632114
+  },
+  {
+   "step": "commit_217",
+   "sig": "3tjyxo6286orbR5jXr6sdN6ZZSMMaGM8SMWG7ifgVNK5pgvVjDjHXZz7jPsjr3QqUQRoib64yjXbLe9zQGKpkTAs",
+   "slot": 527632114
+  },
+  {
+   "step": "commit_218",
+   "sig": "49VUhnE59vFekgAMfPpNXrh22zvKSpQYa2x276aDjom1Nyj2SpcEDLBwwhZ2Z4HYFmMhvhTqRSBdnQvA9taJMBmV",
+   "slot": 527632119
+  },
+  {
+   "step": "reveal_219",
+   "sig": "radGYVfE2FSUXXUMw8eKoDGVd5h1qyt73oGEFXxoddV56PCKFXBjsqCJjhNgkUW3P1ni64Mn6HHr9ZX3BWZUupu",
+   "slot": 527632119
+  },
+  {
+   "step": "reveal_220",
+   "sig": "4q7JtRNmgmbrsCskuAB5rnDEpVQZqqbQspTdATbcgkkpjc8Lnddtefs3BmuLmSduC4jn7EafkirEbDdn3CGjpmN",
+   "slot": 527632167
+  },
+  {
+   "step": "commit_219",
+   "sig": "4DsnnR8cMHYkzAuqZjxLzTaT21J1mWpbCEKjUNKfD9DpdubiuUX2VFYBqfJDCvrGU44xhQNVHZAtZ7kDxotywoMv",
+   "slot": 527632167
+  },
+  {
+   "step": "commit_220",
+   "sig": "KvmfaHwxX9wK87CwWpkkqBYTw2pxGYgnoVBnVKbYoqtQcbJLiH7jzG9P89qe425Ub81g33TLfNpHr1yRJ8ibGsY",
+   "slot": 527632185
+  },
+  {
+   "step": "reveal_221",
+   "sig": "tVGpDNXJqGYY1HMNm6wDYhuXqinrQwbyWYC8AaExDUbGnGCfzFZmNN9TVuYomKzJ3MocEkNuKRDq8z6JXAYviZo",
+   "slot": 527632181
+  },
+  {
+   "step": "commit_221",
+   "sig": "4H3B3rvMwnUegME3fn5wggaFJ6YCEXbCAsKWt8NTRJMPCnAXX1cLcMHY8HdW9RwRr8pVfV6oJ4TaTVy6zq6Pe3kt",
+   "slot": 527632217
+  },
+  {
+   "step": "reveal_222",
+   "sig": "63hW5p4T47xUSMSjxpz5XZwTmD1otZcKiqSFmEoR1mKkScDJnWj7QxaTtTg28SDzx3sn6cWSx4hBxqNQj4y7VG7H",
+   "slot": 527632217
+  },
+  {
+   "step": "commit_222",
+   "sig": "63a55nNPxoATHGSMUfcQbDCw5pZyrtsjApbWzpQi9VQ2gq974STTh42KBtJtyds2wLCxahDSG41yvLezactXQjso",
+   "slot": 527632223
+  },
+  {
+   "step": "reveal_223",
+   "sig": "2QQ7pp2DBnzzNx1foPMtA212JJLgGe53kCPAJtGYjiWd45R6P6mop8z8s9RyWHfKjKhpMq9YEEdMqVxMbinLWMKF",
+   "slot": 527632223
+  },
+  {
+   "step": "commit_223",
+   "sig": "5KA5h4GvSVupY4ZCP58DUNFQBhoFAsTw6oPdNZymTzD5S9EsU4Zad96wLxtPJHMbJot4zrxEPQkLxmiGb1XPNni1",
+   "slot": 527632269
+  },
+  {
+   "step": "reveal_224",
+   "sig": "4pHbBqxB3RTSyAP6o8vC78vR3qoAZ851L3jvPGvoGURB4owfje6ev8oKymtQELWs33fE95sQRzwWuBc7Sy2qaeeh",
+   "slot": 527632270
+  },
+  {
+   "step": "reveal_225",
+   "sig": "f3Ku6SHdXA6eGUo2tnavdgg5yfURViCT1mrQPo59EwBHz9QKULKjE26TQ7hvMXbgqvqGfpEa2vvFbscJXg12Etd",
+   "slot": 527632274
+  },
+  {
+   "step": "commit_224",
+   "sig": "4c6QUoBP2RkBmbTyw5wWQaBN65Pfr5KKDCScMPi7vm7wPmjxc91ieNsDFBxMumUp5vaRW9fFNeGLrn6xRAKgE6wa",
+   "slot": 527632274
+  },
+  {
+   "step": "commit_225",
+   "sig": "2kZTAgCaAarKGtyeu7wKFyhgiFqVryxwYfTyme8HJHh1mcdttdg3W5xifE74udGoaLQeN1vocYVESQA8BjMQX2Ha",
+   "slot": 527632323
+  },
+  {
+   "step": "reveal_226",
+   "sig": "5THMoDbBXJvrHnJ2ZE3Q95g6G9fYuUBQMwDyDy2Rh4CkgRXPFWTujnWgFGMNtwVvNv1hadoKN3G6uxHpbeWCG55Z",
+   "slot": 527632324
+  },
+  {
+   "step": "reveal_227",
+   "sig": "4Ups7Nc86gECcspV7N4mcm8DPyf49GtArAK2vmeGxjYdV8FLyjzvwF1P3izvd1AQJQyNWk457avK8NYFcdiiPQ8P",
+   "slot": 527632328
+  },
+  {
+   "step": "commit_226",
+   "sig": "cM99ygVvoWsbHm3xKAPquGzq69B4Qafk6gCBzKabdQewGYvoK6AmcCVhzRftpiR7zbHUfw8yboAErioVhoK1Y8v",
+   "slot": 527632328
+  },
+  {
+   "step": "reveal_228",
+   "sig": "51MztfXafBshxqyfwPXD6CxuaDYV9LVtiMKWbaojbqvQUzGijErXyNPUvaxad89ysFR9nCjqJZKoJvy6wG4uFw71",
+   "slot": 527632333
+  },
+  {
+   "step": "commit_227",
+   "sig": "paN26udGo8DqaqLMgCv9WXEidaAdSa7xsguh2SALiYt4X12HnzCp6C1HsJzHSvNjcDEtVfseKZaQgUtXZQJ4iUz",
+   "slot": 527632333
+  },
+  {
+   "step": "commit_228",
+   "sig": "5xLvh967d43iwWXSgxGG8PPRwiwDpGPcxvg3XnVpkT4fjQatzR9doE7EvwBFUk7UcSFwm5wjDsmoVwXFH3ssKvbs",
+   "slot": 527632382
+  },
+  {
+   "step": "reveal_229",
+   "sig": "49YgsEVUA5SynwJ94rCkmxaK6KaNgwf2cBJzKpKwAnpMNwvMMGBKgBnLG9g1psFvQNt8ndaw1wrTjbVQA1k9dmwX",
+   "slot": 527632382
+  },
+  {
+   "step": "commit_229",
+   "sig": "4ha6ATbg7MEpunjZskzQDpndFtf8Ymck24t2avAsFR6iXtA6g2nDBaji8nPRY1WwHL4WWHowRyDtmDX7sTXQRunN",
+   "slot": 527632429
+  },
+  {
+   "step": "reveal_230",
+   "sig": "36RasyBCfGi9J6ZS3jSNZZyG61G6SDur8HH4LdZ1L7FxmGvwD1jX5wNVF86Z53C3R4nWhAAErWE97aBdpUEC2KB9",
+   "slot": 527632430
+  },
+  {
+   "step": "reveal_231",
+   "sig": "5fvZkFZDMAVoFdBns9pVzC5EEaJ3dNiR952tHy1u6HdunN4pw9sj4qFZYWXy227zEke4AVfggrBSk365zFXTAkvw",
+   "slot": 527632435
+  },
+  {
+   "step": "commit_230",
+   "sig": "2qzrdFkvJZYUQbjEuyUocgXK4K36tenVpdA9haBCAfm3ohX3X1wh2XrP9FHD4sFJEdUVu4jREtMMMqJnMB1vRL8r",
+   "slot": 527632435
+  },
+  {
+   "step": "commit_231",
+   "sig": "4X1WsT3oNyCi7WoySk4XsP3tFDixSEcvZgH1scNTTPrkdcvBBQeXCGZ6TxMkJuGJKUjRBQWRT76iw87G4WryHHQp",
+   "slot": 527632440
+  },
+  {
+   "step": "reveal_232",
+   "sig": "5XHsSNjuy1gjLoXjadq9nX6jsFrpD4BgajCiHuUGQVHVwLnvwH5h89buCUcdzLWFoiainw9MMNfN2BSstbx94Ccu",
+   "slot": 527632440
+  },
+  {
+   "step": "reveal_233",
+   "sig": "22cZ4fiyiJVxsHoJTYdwzkGk1AiwGZq8nCdpAhLjeKeaXyKVBrZkANsLNGnpa4i4ZGizMtA7U8rpHudHkDn27Fwq",
+   "slot": 527632486
+  },
+  {
+   "step": "commit_232",
+   "sig": "4s9iar3BRgYtqCa4F51V27H2iNBppFGMJKptkhpDFAo8UjC82xv8tANVNQBsVNGVPMFe8hrzE1wobHcD3QuWu6KK",
+   "slot": 527632486
+  },
+  {
+   "step": "reveal_234",
+   "sig": "4AURDaP4FChUdQAjNjYjxaXAaDsEKzZ2aDGJUzrXXByosptYFdkt2r1AHTKBKocD6wuyyAZRSH9oauKYAmS6pcdp",
+   "slot": 527632492
+  },
+  {
+   "step": "commit_233",
+   "sig": "59ZZn9sJBPP979EBVTCGiecTMjXB5fSsuNT5R5yQMbEnJFfMicZHFtW7HrB5ody2rrijATKriFZieUW8mdwBTTua",
+   "slot": 527632492
+  },
+  {
+   "step": "commit_234",
+   "sig": "4QN1Hwb4ctoa4i1vRAKQYGdW8ipJXDJTh86qTtr2hwxtzcapo64qdTbbYhTDnaPcQprpxHZ94eBWD9bLj1Q12NxR",
+   "slot": 527632497
+  },
+  {
+   "step": "reveal_235",
+   "sig": "3cm6CZvXMZqeJxWGYfgNhx2WCXF2K1qQZiUkjNyGkgk3yQQwyMWpMtAMyjGbjwToQvku1zq3AWh9o8xkppbcF67M",
+   "slot": 527632497
+  },
+  {
+   "step": "commit_235",
+   "sig": "5GD5Z83x35gjAQAc4LyfY4SX8bU6AnsaEybVM3K3n6i9haNoWqDieewuG876eih4wuMCGGwzne4vJMPC8bszfobV",
+   "slot": 527632544
+  },
+  {
+   "step": "reveal_236",
+   "sig": "59LqVxMdXgofiRrA1KfKojEV7oT4hqcse9BFADLeQFBzCFfeNAuAs1rhGrAPA8EyMAJTsoqFpxXuLNV4o6iXFo86",
+   "slot": 527632544
+  },
+  {
+   "step": "commit_236",
+   "sig": "2JaKbYB4s22LNwaxyhJjjcKeiQLdqy5Vn6Z9BYgAzuYcGQv5Tyyyv5m7xmFs6PgCekLze2svpLuz7qEdY8mA1DP7",
+   "slot": 527632550
+  },
+  {
+   "step": "reveal_237",
+   "sig": "4vaA9CLrgrmDmzf7vyVYP7qgKmCAHWWJ3L8xXhbb9kdhcVT4UbqqeaU1iY2fRVNM6jriVwHojFTzcsu85MV3Z9QL",
+   "slot": 527632550
+  },
+  {
+   "step": "commit_237",
+   "sig": "59oSz9YcX6tZUsrHrN3cwQJkiKGVrbJGLVMrBBnVJLdBBjEA1NRJeQFEGkqrNgVqQgJbe5WtpFcPDcmZajmwMbUZ",
+   "slot": 527632597
+  },
+  {
+   "step": "reveal_238",
+   "sig": "4XrEXc1N4q2xuxdNUru7F2Jn4ELzXGcKq3baUzGAAQyVK4d5UACRGDRqRKiJRGXfDicuJ6bcH1SHagbqQahPfjPS",
+   "slot": 527632598
+  },
+  {
+   "step": "commit_238",
+   "sig": "co5arhnZGBD4AjapdQXQhSdv7PaXyCHMAP3a4k9hfeLWtmsr4vukZsrisfwQEh4htb6rkcuTd9Wt1XgwxwhU37h",
+   "slot": 527632603
+  },
+  {
+   "step": "reveal_239",
+   "sig": "w8GM1qkQrAp1m7ADmPFaX717okMtWnLyRok2G7P6PCdPivLoYPJ8VUWEnCvGrF1aXmaNsCztjwRQUPRE8QobcdW",
+   "slot": 527632603
+  },
+  {
+   "step": "commit_239",
+   "sig": "2awFTA73Fei49rMXna4mzTV3mXoBN6X1srkhJaE5YgF592pKkbzYzaGYKucWJs2b5wVh5JrMiRB33HKQEuSGXmK9",
+   "slot": 527632650
+  },
+  {
+   "step": "approve_3_verifier0",
+   "sig": "4LwequXR1B2tcCzSty4iNb8Trjnfg9bZtJTUyx3jdmDGbfodSKL98a8sbE8TGbzB1V2nGTbXbqRKk5TszdBKR9Kv",
+   "slot": 527632660
+  },
+  {
+   "step": "approve_3_verifier1",
+   "sig": "3gmo622P8JAEPQfK7yT4SPnAghZccobT4K33Bkv6fAntSDQu444W51QtJ37GBxSGVCynnTkXNVWkA9XsC4Bhp65T",
+   "slot": 527632666
+  },
+  {
+   "step": "settle_3",
+   "sig": "3xyXhdEqZWuMwkYkJtnca6cvhNc55eQEcJ8FgZXNGNQSEioytqYcmFfmDeBJnXuMkn7AMSkVjNpsC3Ueggj8H4Ai",
+   "slot": 527632671
+  },
+  {
+   "step": "distribute_3",
+   "sig": "4xZMqbBTUA9KR9VdympTjpZMmDHscabMCKiY2iVBkfBxcZnr4o71YPGJp5JuTYy6iwiV8KXK61yqEEjd8gyA9NzP",
+   "slot": 527632676
+  },
+  {
+   "step": "claim_investorA_0",
+   "sig": "5hK5qB6et8KqDqF4PJtCFCDZG25peuGqXnzNbHW1LZdj1hS7mgALdbkMpKTGV4p6G2PwU9wGCoY1s3ANtT5dhkXu",
+   "slot": 527632682
+  },
+  {
+   "step": "claim_investorB_0",
+   "sig": "2YzjJfphMWoK2Ded2vayRnGfTP4VY1wAHsctH7Bz9C4LarFC1zpjRWhnWGmZRVHg6gTKgfWV8ACS9Sq417badqSi",
+   "slot": 527632728
+  },
+  {
+   "step": "claim_investorC_0",
+   "sig": "3BdecmP2yyZjf53bmjJZZ9pcja51HwdpUXtCwSkcu2v3nu5LW3TApuStiWD5vXp1mDZXsR63rY34ceEPzoQMb76Z",
+   "slot": 527632734
+  },
+  {
+   "step": "release_bonds",
+   "sig": "45KCtsbWQLjDnbKaRBgUj6Aoh2DR3tKdYgg1e2oSjsdvBWNqJD3V6NAmTWxsbCBnTvhhmnUkRGsjQkGjhQ4H74mD",
+   "slot": 527632740
+  }
+ ],
+ "tx_count": 525
+}
