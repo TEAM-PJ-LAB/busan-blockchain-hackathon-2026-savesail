@@ -115,7 +115,7 @@ class Verifier:
             kn, b = m.fit(c["model"], V, D, Uh, Hs, y, np.flatnonzero(~ev))
             P[hour[ev]] = m.predict(c["model"], kn, b, V[ev], D[ev], Uh[ev], Hs[ev])
         A[hour] = F
-        wt[hour] = np.where(hour % L == 0, 1.0 - c["trans"], 1.0)
+        wt[hour] = m.trans_weight(hour % L, c["trans"])  # C19 exclusion after each switch (may exceed one hour)
         self.placebo = (A, P, wt)
         self.model_coef = [float(x) for x in self.beta]
 
@@ -139,7 +139,7 @@ class Verifier:
         self.ab = m.calibrate_sfoc(fuel, shaft, self.mcr, np.arange(hour.size), self.shop)
         F = self.est_fuel(fuel, shaft)
         V, Uh, Hs, _, _ = self.ind_cols(hour)
-        train = off & (hour % c["L"] != 0)
+        train = off & (hour % c["L"] != 0) & (m.trans_weight(hour % c["L"], c["trans"]) >= 1)  # no transition minutes
         P = m.cross_fit_off(F, V, D, Uh, Hs, train, (g * K) // ng_all, c["model"], K)
         self.nb_P = {int(k): P[g == k] for k in np.unique(g)}
 
@@ -167,7 +167,8 @@ class Verifier:
         groups = range((p + 1) * gpp)
         recs, excluded, report_groups, unpaired = [], {}, [], []
         meter_ok = True
-        payer_miss = inv_miss = override_below = 0
+        payer_miss = inv_miss = override_below = 0  # override_below stays 0 since v0.9.6 (C17: folds are not refusals)
+        folds = []
         kg_on = kg_miss_payer = kg_miss_inv = 0.0
         off_blocks = off_ok = 0
         observed = expected = 0
@@ -214,11 +215,13 @@ class Verifier:
                     off_blocks += 1
                     off_ok += ok_blk
             folded = [t for t, v in override.items() if v and cmd[t] == "ON"]
-            storm = False
-            if folded:
+            if folded and per == p:  # C17 v0.9.6: safety folds stay in the estimate (intention to treat); reported only
                 V_, _, _, Ur, _ = self.ind_cols(np.array(folded))
-                ship_wind = max(float(uo[hour == t][0]) for t in folded if (hour == t).any()) if any((hour == t).any() for t in folded) else 0.0
-                storm = ship_wind >= env["storm_wind_ms"] and float(Ur.max()) >= env["storm_wind_ref_ms"]
+                ship = [float(uo[hour == t][0]) for t in folded if (hour == t).any()]
+                folds.append(dict(group=g, hours=len(folded), ship_wind_ms=round(max(ship), 2) if ship else None,
+                                  ref_wind_ms=round(float(Ur.max()), 2),
+                                  weather_criterion=bool(ship and max(ship) >= env["storm_wind_ms"]
+                                                         and float(Ur.max()) >= env["storm_wind_ref_ms"])))
             on_fuel_w = float((fuel * w * ~is_off).sum())
             # groups without a valid OFF block keep their commanded-ON hours for the estimate (C24)
             unp = dict(g=g, per=per, hour=hour, w=w, on=~is_off, D=draft / DRAFT_REF_M, shaft=shaft, fuel=fuel)
@@ -242,18 +245,8 @@ class Verifier:
                 excluded[g] = "verifier_missing"
                 unpaired.append(dict(unp, kind="verifier"))
                 continue
-            if folded and not storm:
-                if per == p:
-                    override_below += 1
-                    kg_miss_payer += on_fuel_w
-                excluded[g] = "override_below_threshold"
-                unpaired.append(dict(unp, kind="payer"))
-                continue
             if per == p:
                 kg_on += on_fuel_w
-            if folded:
-                excluded[g] = "override_storm"
-                continue
             if viol:
                 excluded[g] = "off_violation"
                 unpaired.append(dict(unp, kind="payer"))
@@ -421,6 +414,8 @@ class Verifier:
             interval=interval,
             lb=lb, est=r_hat, ub=ub, compliance_bps=payload["compliance_bps"], tests=tests, meter_signatures_ok=meter_ok,
             missing_rate=miss_rate, flags=flags, payload=payload)
+        if folds:  # only present when the crew folded in this period, so reports without folds keep their bytes
+            report["safety_folds"] = folds
         rep_bytes = json.dumps(report, sort_keys=True, separators=(",", ":"), default=float).encode()
         payload["report_hash"] = hashlib.sha256(rep_bytes).hexdigest()
         return payload, rep_bytes

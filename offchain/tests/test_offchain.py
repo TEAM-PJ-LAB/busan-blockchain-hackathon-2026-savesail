@@ -260,20 +260,35 @@ def _fold(d, status, g, wind, wind_ref):
 
 
 def test_override_storm_in_kg_on(base, tmp_path):
+    """C17 v0.9.6 (intention to treat): a safety fold in a storm stays in the estimate and in kg_on; it is reported."""
     d, wd, status, env = copy(base, tmp_path)
     pl0, _ = attest(d, env, status)
     _fold(d, status, 3 * GPP + 7, 19.0, 15.0)
     pl, rep = attest(d, env, status)
+    rep = json.loads(rep)
     assert pl["override_groups"] == 0 and pl["kg_miss_payer"] == 0
-    assert json.loads(rep)["groups"]["excluded"][str(3 * GPP + 7)] == "override_storm"
+    assert str(3 * GPP + 7) not in rep["groups"]["excluded"]
+    assert rep["safety_folds"] == [dict(group=3 * GPP + 7, hours=3, ship_wind_ms=19.0, ref_wind_ms=15.0, weather_criterion=True)]
     assert abs(pl["kg_on"] - pl0["kg_on"]) <= 1
 
 
 def test_override_below_threshold_counts_as_payer_missing(base, tmp_path):
+    """C17 v0.9.6: a fold the reanalysis does not confirm is no longer a refusal (folds only remove real savings, so the
+    payer saves phi < 1 of what it loses); it stays in the estimate and is reported without the weather criterion."""
     d, wd, status, env = copy(base, tmp_path)
     _fold(d, status, 3 * GPP + 9, 19.0, 10.0)  # ship anemometer says storm, reanalysis does not
-    pl, _ = attest(d, env, status)
-    assert pl["override_groups"] == 1 and pl["kg_miss_payer"] > 0
+    pl, rep = attest(d, env, status)
+    rep = json.loads(rep)
+    assert pl["override_groups"] == 0 and pl["kg_miss_payer"] == 0
+    assert str(3 * GPP + 9) not in rep["groups"]["excluded"]
+    assert rep["safety_folds"][0]["weather_criterion"] is False
+
+
+def test_no_fold_report_has_no_fold_key(base, tmp_path):
+    """Reports of periods without folds keep the v0.9.5 bytes (no safety_folds key)."""
+    d, wd, status, env = copy(base, tmp_path)
+    _, rep = attest(d, env, status)
+    assert "safety_folds" not in json.loads(rep)
 
 
 def test_off_block_sail_on_is_violation(base, tmp_path):
