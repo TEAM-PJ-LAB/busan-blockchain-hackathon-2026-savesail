@@ -55,7 +55,7 @@ v0.9.7에서 제품 아이디어 자체를 다시 점검해 순 절감 정산을
 | 지연 30분, 6시간 블록·90분 제외 | −0.035<!--n:lit_check.json:by.tau30_L6x90.bias:.3f--> | 98.2%<!--n:lit_check.json:by.tau30_L6x90.cover:.1f*100--> | 88.7%<!--n:lit_check.json:by.tau30_L6x90.pay:.1f*100--> | 1.1%<!--n:lit_check.json:by.tau30_L6x90.carry_flag:.1f*100--> |
 
   해석: 15분 제외는 τ가 10분 이하일 때 편향 기준(±0.10%p) 안에 든다. τ가 20분이면 편향이 기준의 3배가 넘지만, 그때는 캠페인 점검이 거의 언제나 경보를 낸다. 제외를 3τ로 늘리면 기준 안으로 돌아온다. 지연이 없을 때 60분 제외의 투자자 몫은 93.3%<!--n:lit_check.json:by.x60.pay:.1f*100-->로 15분 제외(93.6%<!--n:lit_check.json:by.base.pay:.1f*100-->)와 거의 같다. 6시간 블록·90분 제외는 89.3%<!--n:lit_check.json:by.L6x90.pay:.1f*100-->로 4%p 남짓 줄어서, τ가 20분을 넘는 배에만 쓴다.
-- **검증기 구현**: 검증기는 매 기간 같은 통계를 계산해 보고서 `tests.carryover`에 남긴다. 경보면 그 기간의 누적 추정과 위약 보정에서 블록 첫 시간을 통째로 빼고, 누적 재정산이 지난 기간을 다시 매긴다. 합성 데이터에서 OFF 첫 시간에 3% 잔류를 넣으면 대책 없이 추정이 669→594 bps로 깎이고, 대책을 적용하면 676 bps(정직한 자료 669 bps)로 돌아온다(`offchain/tests/test_offchain.py::test_carryover_alarm_lengthens_exclusion`). 정직한 자료에서는 통계가 표준정규를 따른다(세 가지 선박·기후 설정 각 300회, 평균 −0.04~0.01, 경보 0회).
+- **검증기 구현**: 검증기는 매 기간 같은 통계를 계산해 보고서 `tests.carryover`에 남긴다. 경보면 그 기간의 누적 추정과 위약 보정에서 블록 첫 시간을 통째로 빼고, 누적 재정산이 지난 기간을 다시 매긴다. 합성 데이터에서 OFF 첫 시간에 3% 잔류를 넣으면 대책 없이 추정이 669→594 bps로 깎이고, 대책을 적용하면 676 bps(정직한 자료 669 bps)로 돌아온다(`offchain/tests/test_offchain.py::test_carryover_alarm_lengthens_exclusion`). 정직한 자료에서는 통계가 표준정규를 따른다(세 가지 선박·기후 설정 각 300회, 평균 −0.04\~0.01, 경보 0회).
 - **다른 점·한계**: 시뮬레이터는 1시간 단위라 분 단위 응답을 평균으로 넣었다. 승무원이 속력을 손으로 맞추면 엔진 부하의 응답이 선체보다 훨씬 늦을 수 있다. 그래서 C11 운항 규칙(5.1절)은 자동 속력 유지를 요구하고, 늦은 응답은 위 점검이 잡는다.
 
 ### 2.4 블록 길이
@@ -130,7 +130,7 @@ v0.9.7에서 제품 아이디어 자체를 다시 점검해 순 절감 정산을
 ### 4.4 하한 정산과 판정 검정
 
 - **하는 것**: 지급은 절감 추정치가 아니라 97.5% 하한으로 한다. 시뮬레이션 판정은 조건마다 단측 이항 검정(α = 0.1%)이다.
-- **근거**: 성과 연동 에너지 계약의 측정·검증 지침은 절감의 불확실성을 정량화하도록 요구한다. ASHRAE Guideline 14는 68% 신뢰수준에서 ±50% 이내를 요구하고 [37], LBNL 지침은 모델 적합 기준(CV(RMSE) 25% 미만, NMBE 0.5% 미만)을 제안한다 [38]. 미국 연방 FEMP 지침은 IPMVP 옵션 A~D로 절감 결정 방식을 나눈다 [39]. 1980년대 공유 절감 계약은 기대 절감이 나오지 않아 사업자 신용까지 흔들렸다 [40]. 판정의 이항 검정은 Clopper–Pearson 정확 구간 [11]과 같은 이항 분포를 쓴다.
+- **근거**: 성과 연동 에너지 계약의 측정·검증 지침은 절감의 불확실성을 정량화하도록 요구한다. ASHRAE Guideline 14는 68% 신뢰수준에서 ±50% 이내를 요구하고 [37], LBNL 지침은 모델 적합 기준(CV(RMSE) 25% 미만, NMBE 0.5% 미만)을 제안한다 [38]. 미국 연방 FEMP 지침은 IPMVP 옵션 A\~D로 절감 결정 방식을 나눈다 [39]. 1980년대 공유 절감 계약은 기대 절감이 나오지 않아 사업자 신용까지 흔들렸다 [40]. 판정의 이항 검정은 Clopper–Pearson 정확 구간 [11]과 같은 이항 분포를 쓴다.
 - **다른 점·한계**: SaveSail의 기준은 이 지침보다 훨씬 엄격하다(97.5% 하한, 효과 0에서 잘못 지급 2.5% 이하). 비용은 투자자 몫(하한/참값)이다: 기준 조건 93.7%<!--n:lit_check.json:by.tau0d.pay:.1f*100-->.
 
 ## 5. 품질 검사와 조작 탐지
@@ -173,7 +173,7 @@ v0.9.7에서 제품 아이디어 자체를 다시 점검해 순 절감 정산을
 
   v0.9.5 규칙에는 두 번째 문제도 있었다. 재분석 확인이 안 된 접기는 거부와 같게 세는데, 거부 상한이 기간당 사실상 0회라 한 번이면 그 기간 전체가 위반 정산이 된다. 정직한 선장이 풍속계로 접어도 재분석이 확인하지 못해 상한을 넘는 30그룹 기간이 2.7%<!--n:lit_check.json:by.storm_g.period_hit:.1f*100-->였고, ERA5의 강풍 과소 추정 [25]을 10%·20%로 넣으면 7.3%<!--n:lit_check.json:by.storm_g_hib10.period_hit:.1f*100-->·16.3%<!--n:lit_check.json:by.storm_g_hib20.period_hit:.1f*100-->로 늘었다. 안전 판단에 돈이 걸리지 않게 하려던 규칙이 오히려 압력을 만든 것이다.
 - **고친 규칙(v0.9.6, ITT)**: 선장은 언제든 접는다. 접은 시간도 지시상 ON 시간으로 추정에 그대로 남긴다(intention to treat). 무작위로 배정된 대로 비교하는 임상시험의 분석 원칙으로, 계획대로 처치받은 경우의 효과가 아니라 처치 정책을 바꿨을 때의 실제 효과를 준다 [16]. 비순응이 있어도 배정의 효과는 무작위화만으로 식별된다 [5, 6부]. 이렇게 하면 ① 지급자의 선택으로 빠지는 시간이 없어 고르는 이득이 사라지고 ② 접기는 실제 절감만 없앤다. 지급자는 잃은 절감의 φ = 0.785만큼만 덜 내므로 접어서 이득을 볼 수 없다 ③ 재분석 확인이 필요 없어 강풍 과소 추정이 정산을 건드리지 않는다. 검증기는 접기를 보고서(`safety_folds`)에 기록만 한다.
-- **시험**: ITT 정직한 강풍 캠페인 편향 −0.003%p<!--n:lit_check.json:by.storm.bias:.3f-->, 하한 ≤ 참값 97.8%<!--n:lit_check.json:by.storm.cover:.1f*100-->, 투자자 몫 93.0%<!--n:lit_check.json:by.storm.pay:.1f*100-->(v0.9.5 규칙 93.2%<!--n:lit_check.json:by.storm_g.pay:.1f*100-->), 효과 0 지급 3.25%<!--n:lit_check.json:by.storm_s0.false_pay:.2f*100-->, 신조선 모드 편향 −0.009%p<!--n:lit_check.json:by.storm_newbuild.bias:.3f-->. 격자 A~D·NA~ND의 강풍 시나리오(M6-3)도 같은 시드로 다시 돌렸다(README 5장).
+- **시험**: ITT 정직한 강풍 캠페인 편향 −0.003%p<!--n:lit_check.json:by.storm.bias:.3f-->, 하한 ≤ 참값 97.8%<!--n:lit_check.json:by.storm.cover:.1f*100-->, 투자자 몫 93.0%<!--n:lit_check.json:by.storm.pay:.1f*100-->(v0.9.5 규칙 93.2%<!--n:lit_check.json:by.storm_g.pay:.1f*100-->), 효과 0 지급 3.25%<!--n:lit_check.json:by.storm_s0.false_pay:.2f*100-->, 신조선 모드 편향 −0.009%p<!--n:lit_check.json:by.storm_newbuild.bias:.3f-->. 격자 A\~D·NA\~ND의 강풍 시나리오(M6-3)도 같은 시드로 다시 돌렸다(README 5장).
 - **기각한 대안**: 재분석 풍속이 기준을 넘는 블록을 ON·OFF 가리지 않고 빼는 규칙도 시험했다. 제외는 지급자가 건드릴 수 없지만, OFF 블록이 빠진 그룹의 바람 센 ON 시간이 추정에서 빠져 편향이 −0.263%p<!--n:lit_check.json:by.storm_b.bias:.3f-->(13.9 m/s 기준)·−0.315%p<!--n:lit_check.json:by.storm_b11.bias:.3f-->(11.0 m/s)로 기준을 넘었다.
 - **한계와 비용**: ITT에서는 강풍으로 접은 시간의 절감이 0으로 정산되므로 투자자가 접기 위험을 진다. 시뮬레이션 기후(풍속계 17.2 m/s에서 접음)에서 ON 블록의 4.4%<!--n:lit_check.json:by.storm.fold_share:.1f*100-->가 접히는데, 접히는 블록이 바람이 가장 센 블록이라 절감은 9.9%<!--n:fold_econ.json:sim_loss:.1f*100-->가 사라진다(`research/fold_econ.py`, 같은 시드 400회). 이 손실을 금융 모형에 넣으면 같은 φ 0.785에서 후순위 IRR 중앙값이 12.02%<!--n:fold_econ.json:by.same_phi_0_flat750.junior_irr_med:.2f-->→8.86%<!--n:fold_econ.json:by.same_phi_99_flat750.junior_irr_med:.2f-->로 내려가고, IRR 12%를 맞추는 φ는 0.933<!--n:fold_econ.json:by.resolved_99_flat750.phi:.3f-->이다(F1 기준 0.95 이하). 그때 지급자 NPV 평균은 358.7<!--n:fold_econ.json:by.same_phi_0_flat750.payer_npv_mean:.1f-->→268.9<!--n:fold_econ.json:by.resolved_99_flat750.payer_npv_mean:.1f-->만 달러이고 손실 확률은 0%다. 접기 손실 3%·5%에서는 φ 0.867<!--n:fold_econ.json:by.resolved_30_flat750.phi:.3f-->·0.885<!--n:fold_econ.json:by.resolved_50_flat750.phi:.3f-->다. 계약마다 항로의 접기 빈도로 φ를 정한다. v0.9.5 규칙은 이 손실을 지급자에게 지웠지만, 그 대가로 골라 접기에 뚫렸다.
 
@@ -191,12 +191,12 @@ v0.9.7에서 제품 아이디어 자체를 다시 점검해 순 절감 정산을
 - 연료 가격 경로는 평균 회귀 과정으로 만든다. 원자재 가격의 평균 회귀와 단기·장기 2요인 모형이 표준적 근거다 [41][42].
 - 성과 연동 정산의 역사적 실패(기대 절감 미달로 사업자 신용 훼손)는 [40]에 정리돼 있고, SaveSail이 하한 정산과 누적 재정산을 쓰는 이유다.
 
-## 10. 순 절감 정산(C30~C33) — v0.9.7에서 고침
+## 10. 순 절감 정산(C30\~C33) — v0.9.7에서 고침
 
 - **하는 것**: 정산은 ON/OFF로 잰 절감의 하한에서 ① 봉인 급전 계량기가 잰 세일 전력의 발전기 연료 ② 세워 둔 세일의 공기 저항 연료를 뺀 순 절감으로 한다. 저항은 멈춘 원기둥의 항력이 겉보기 바람 방향으로 작용한다고 보고, 배 진행 방향 성분 `0.5 ρ C_d A V_a (U cos θ + V)`에 배 속력을 곱해 추진 효율로 나눈 축동력을 엔진 시험 곡선으로 연료로 바꾼다. 바람은 재분석, 속력은 AIS 값이다. 저항 계수·추진 효율·발전기 연료 소비율은 계약에 범위로 고정하고 하한에는 지급자에게 유리한 끝을 쓴다. 기울일 수 있는 세일은 OFF 블록에서 눕혀(제어기 `LOW`) 저항 공제가 없다.
-- **근거**: Anemoi와 Lloyd's Register의 검증 문서는 로터를 돌리는 전력을 측정해 순 절감 계산에 넣고, 멈춘 로터의 항력도 계산에 넣어야 하며, 로터를 끈 'OFF'와 장치가 없는 '기준'을 구분한다 [22]. 노스파워 로터의 평균 소비 전력은 기당 15~35 kW다 [49]. 로터 전력이 발전기를 비효율적인 저부하로 몰아 주기관 쪽 절감을 깎을 수 있다는 연구가 있다 [50]. 고레이놀즈수(3.5×10⁶ 이상) 원기둥의 항력 계수는 0.7에서 일정해진다 [51]. 노스파워는 로터 추력을 효율 0.7로 추진 동력에 환산하고, 기울임 기초를 선택 사양으로 둔다 [52]. 선박 엔진 연료 소비율은 최적 부하에서 155~225 g/kWh이고 저부하에서 크게 오른다 [53].
-- **다른 점·한계**: 끝이 막힌 유한 길이 로터의 항력 계수는 2차원 원기둥보다 작을 수 있어 0.7을 상한으로 둔다. 데모 범위 0.40~0.70의 하한, 추진 효율 범위 0.65~0.75, 발전기 연료 소비율 범위 0.195~0.235 kg/kWh는 가정이다. 실제 계약은 제조사 풍동·CFD 값을 선급이 검토해 범위를 좁혀야 투자자 몫이 오른다. 저항 계수를 OFF 블록 잔차에서 직접 추정하는 방법은 3,600시간에 표준오차가 범위보다 커서 쓰지 않았다.
-- **시험**(`research/net_check.py`, 조건마다 캠페인 400회, 각 배의 참값은 범위 안에서 무작위): 현재 규칙 12개 조건 모두 지급자 손실 0%, 순 하한이 지급자 실제 이득을 넘는 비율 최대 0.25%<!--n:net_check.json:by.tilt_s0.over:.2f*100-->. 같은 캠페인을 v0.9.6처럼 총 절감으로 정산하면 지급 기준이 실제 이득의 1.19<!--n:net_check.json:by.tilt.gross_ratio:.2f-->~1.62<!--n:net_check.json:by.up_kw175.gross_ratio:.2f-->배였다. 참 저항 계수가 범위를 넘는 0.85여도 순 하한 초과 1.5%<!--n:net_check.json:by.up_cd085.over:.1f*100-->, 지급자 손실 0%다. 기울이는 세일을 세워 두고 눕혔다고 거짓 기록하는 경우만 지급자 손실 14.0%<!--n:net_check.json:by.tilt_forged.payer_loss:.1f*100-->로 남아 신뢰 가정으로 공시한다.
+- **근거**: Anemoi와 Lloyd's Register의 검증 문서는 로터를 돌리는 전력을 측정해 순 절감 계산에 넣고, 멈춘 로터의 항력도 계산에 넣어야 하며, 로터를 끈 'OFF'와 장치가 없는 '기준'을 구분한다 [22]. 노스파워 로터의 평균 소비 전력은 기당 15\~35 kW다 [49]. 로터 전력이 발전기를 비효율적인 저부하로 몰아 주기관 쪽 절감을 깎을 수 있다는 연구가 있다 [50]. 고레이놀즈수(3.5×10⁶ 이상) 원기둥의 항력 계수는 0.7에서 일정해진다 [51]. 노스파워는 로터 추력을 효율 0.7로 추진 동력에 환산하고, 기울임 기초를 선택 사양으로 둔다 [52]. 선박 엔진 연료 소비율은 최적 부하에서 155\~225 g/kWh이고 저부하에서 크게 오른다 [53].
+- **다른 점·한계**: 끝이 막힌 유한 길이 로터의 항력 계수는 2차원 원기둥보다 작을 수 있어 0.7을 상한으로 둔다. 데모 범위 0.40\~0.70의 하한, 추진 효율 범위 0.65\~0.75, 발전기 연료 소비율 범위 0.195\~0.235 kg/kWh는 가정이다. 실제 계약은 제조사 풍동·CFD 값을 선급이 검토해 범위를 좁혀야 투자자 몫이 오른다. 저항 계수를 OFF 블록 잔차에서 직접 추정하는 방법은 3,600시간에 표준오차가 범위보다 커서 쓰지 않았다.
+- **시험**(`research/net_check.py`, 조건마다 캠페인 400회, 각 배의 참값은 범위 안에서 무작위): 현재 규칙 12개 조건 모두 지급자 손실 0%, 순 하한이 지급자 실제 이득을 넘는 비율 최대 0.25%<!--n:net_check.json:by.tilt_s0.over:.2f*100-->. 같은 캠페인을 v0.9.6처럼 총 절감으로 정산하면 지급 기준이 실제 이득의 1.19<!--n:net_check.json:by.tilt.gross_ratio:.2f-->\~1.62<!--n:net_check.json:by.up_kw175.gross_ratio:.2f-->배였다. 참 저항 계수가 범위를 넘는 0.85여도 순 하한 초과 1.5%<!--n:net_check.json:by.up_cd085.over:.1f*100-->, 지급자 손실 0%다. 기울이는 세일을 세워 두고 눕혔다고 거짓 기록하는 경우만 지급자 손실 14.0%<!--n:net_check.json:by.tilt_forged.payer_loss:.1f*100-->로 남아 신뢰 가정으로 공시한다.
 - **함께 고친 것**: 정산 ON 연료가 전환 없는 블록의 첫 15분까지 빼서 8.3%가 빠지던 것을 전환 직후만 빼도록(C31). 세일 상태 증거를 제조사 제어기 하나에서 봉인 계량기와의 대조로(C32). 신고 없는 ON 블록 정지는 하한 절감률로 돌린 것처럼 정산(C33).
 
 ## 9. 남은 한계
@@ -259,7 +259,7 @@ v0.9.7에서 제품 아이디어 자체를 다시 점검해 순 절감 정산을
 46. Hastie, T., Tibshirani, R., Friedman, J. (2009). *The Elements of Statistical Learning*, 2판, 식 5.4–5.5. https://hastie.su.domains/ElemStatLearn/
 47. SOLAS V/34-1(선장의 재량) — PRD 부록 B.
 48. Kerwin, J. T., Rostom, N., Sterck, O. (2024). Striking the Right Balance: Why Standard Balance Tests Over-Reject the Null. IZA DP 17217. https://docs.iza.org/dp17217.pdf
-49. Interreg North Sea WASP. Norsepower Rotor Sail 사양(평균 소비 전력 15~35 kW). https://northsearegion.eu/wasp/our-technologies/flettner-rotor-norsepower/ship-profile-page-copenhagen
+49. Interreg North Sea WASP. Norsepower Rotor Sail 사양(평균 소비 전력 15\~35 kW). https://northsearegion.eu/wasp/our-technologies/flettner-rotor-norsepower/ship-profile-page-copenhagen
 50. A method of intentional derating operation for rotor sails to enhance overall energy efficiency of ships(TRID 초록). https://trid.trb.org/View/2743866
 51. Roshko, A. (1961). Experiments on the flow past a circular cylinder at very high Reynolds number. *Journal of Fluid Mechanics* 10(3), 345–356. https://resolve.cambridge.org/core/journals/journal-of-fluid-mechanics/article/experiments-on-the-flow-past-a-circular-cylinder-at-very-high-reynolds-number/7859A6C46BF4B0F43F11F52AE1C60150
 52. Norsepower 브로슈어(추력의 추진 동력 환산 효율 0.7, 기울임 기초). https://www.norsepower.com/app/uploads/2023/08/brochure_ENG_print.pdf
