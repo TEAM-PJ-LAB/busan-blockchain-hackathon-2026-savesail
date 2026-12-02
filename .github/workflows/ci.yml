@@ -105,7 +105,8 @@ jobs:
         working-directory: app
       - name: WebKit (Safari engine), desktop and 390px (PRD 7.5 4)
         working-directory: app
-        run: npx playwright install --with-deps webkit && node scripts/webkit_check.mjs out ""
+        timeout-minutes: 20
+        run: bash scripts/install_webkit.sh && node scripts/webkit_check.mjs out ""
       - uses: actions/upload-artifact@v4
         if: always()
         with:
