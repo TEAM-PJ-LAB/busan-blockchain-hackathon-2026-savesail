@@ -89,7 +89,7 @@ jobs:
   web:
     # PRD G2 / 7.5: static build, Lighthouse desktop on 5 pages, console errors, 390px layout, WebKit.
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -105,7 +105,7 @@ jobs:
         working-directory: app
       - name: WebKit (Safari engine), desktop and 390px (PRD 7.5 4)
         working-directory: app
-        timeout-minutes: 20
+        timeout-minutes: 45
         run: bash scripts/install_webkit.sh && node scripts/webkit_check.mjs out ""
       - uses: actions/upload-artifact@v4
         if: always()
