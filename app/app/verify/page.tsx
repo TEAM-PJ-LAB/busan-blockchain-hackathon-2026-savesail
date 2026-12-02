@@ -1,5 +1,5 @@
 import TxLink from "@/components/TxLink";
-import { findTx, loadRun, OUTCOME, pct } from "@/lib/run";
+import { findTx, loadRun, MIN_HOURS, pct, verdict } from "@/lib/run";
 
 export const metadata = { title: "검증 — SaveSail 데모" };
 const FLAG = ["공변량 불균형", "유량계 검사", "누적 데이터 부족", "데이터 품질"];
@@ -48,7 +48,7 @@ export default function Verify() {
               <td className="n">{pct(p.payload.lb_bps / 1e4)}</td></>}
             <td className="n">{(p.payload.compliance_bps / 100).toFixed(1)}%</td>
             <td>{p.payload.flags ? FLAG.filter((_, i) => p.payload.flags >> i & 1).join(", ") : <span className="tag ok">이상 없음</span>}</td>
-            <td>{OUTCOME[p.outcome]}</td>
+            <td>{(() => { const v = verdict(run, p); return <span className={`tag ${v.kind}`} title={v.why}>{v.label}</span>; })()}</td>
             <td><TxLink run={run} sig={findTx(run, `approve_${p.period}_verifier0`)?.sig} label="1" /> · <TxLink run={run} sig={findTx(run, `approve_${p.period}_verifier1`)?.sig} label="2" /></td>
             <td><code>{p.payload.report_hash.slice(0, 16)}…</code></td>
           </tr>))}</tbody>
@@ -56,9 +56,9 @@ export default function Verify() {
       <h2>판정 규칙</h2>
       <ul>
         {net && <li>정산 하한(순)은 체인에 서명되는 값이다. 체인 프로그램은 &lsquo;ON 연료 × 비율/(1 − 비율)&rsquo;로 절감액을 계산하므로, 검증기는 그 값이 총 절감 하한에서 세일 연료를 뺀 양이 되는 비율을 서명한다.</li>}
-        <li>누적 1,800 항해시간 전에는 하한을 쓰지 않는다(이 데모의 1분기는 {(d.groups_per_period * 15).toLocaleString()}시간이라 지급 0). 다음 분기에 앞선 연료까지 다시 평가해 따라잡는다.</li>
-        <li>OFF 블록에서 세일을 켜면 준수율이 떨어지고, {d.comp_min_bps / 100}% 미만이면 그 분기는 상한과 기준 절감률({d.ref_rate_bps / 100}%) 중 큰 값으로 지급자에게 불리하게 정산한다.</li>
-        <li>투자자 대표가 허용 상한({d.miss_max_bps / 100}%)을 넘겨 공개를 거부하면 그 분기 정상 연료는 0으로 정산한다.</li>
+        <li><b>하한 보류:</b> 누적 {MIN_HOURS.toLocaleString()} 항해시간 전에는 하한을 쓰지 않는다(이 데모의 1분기는 {(d.groups_per_period * 15).toLocaleString()}시간이라 지급 0). 다음 정상 분기의 하한으로 앞선 연료까지 다시 평가해 따라잡는다. 검증기관이 허용 상한을 넘겨 공개를 거부해도 같은 처리를 한다.</li>
+        <li><b>지급자 위반:</b> OFF 블록에서 세일을 켜면 준수율이 떨어지고, {d.comp_min_bps / 100}% 미만이면 그 분기 연료는 상한과 기준 절감률({d.ref_rate_bps / 100}%) 중 큰 값으로 지급자에게 불리하게 정산한다. 지급자 쪽 데이터 검사에 걸리거나 지급자가 공개를 거부해도 같다.</li>
+        <li><b>투자자 대표 공개 거부:</b> 투자자 대표가 허용 상한({d.miss_max_bps / 100}%)을 넘겨 공개를 거부하면 그 분기 정상 연료는 0으로 정산한다(투자자에게 불리).</li>
       </ul>
     </>
   );

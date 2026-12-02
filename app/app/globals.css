@@ -32,6 +32,10 @@ td.n,th.n{text-align:right}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.88rem;margin:8px 0}
 .legend span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--c)}
 small,.muted{color:var(--muted)}
+.why{display:block;font-size:.8rem;line-height:1.4;margin-top:3px;min-width:15em;max-width:22em;white-space:normal}
+td.n .why{min-width:0}
+.note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:6px;padding:10px 14px;margin:0 0 12px;max-width:900px}
+.note p{margin:0 0 6px}.note ul{margin:0;padding-left:1.2em}
 code{font-size:.85em;word-break:break-all}
 footer{max-width:1080px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:.85rem}
 @media (max-width:600px){h1{font-size:1.35rem}.sched{grid-template-columns:repeat(15,1fr)}th,td{padding:6px}}
