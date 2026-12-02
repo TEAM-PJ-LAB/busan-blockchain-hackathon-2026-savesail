@@ -35,7 +35,7 @@ export default function Overview() {
           <tbody>
             {run.periods.map((p) => { const v = verdict(run, p); return (
               <tr key={p.period}>
-                <td>{p.period + 1}분기</td><td><span className={`tag ${v.kind}`}>{v.label}</span><small className="why">{v.why}</small></td>
+                <td className="nw">{p.period + 1}분기</td><td><span className={`tag ${v.kind}`}>{v.label}</span><small className="why">{v.why}</small></td>
                 <td className="n">{pct(p.payload.lb_bps / 1e4)}{!v.lbUsed && <small className="why">미적용</small>}</td><td className="n">{pct(p.payload.est_bps / 1e4)}</td><td className="n">{pct(p.payload.ub_bps / 1e4)}</td>
                 <td className="n">{usd(p.due, 2)}</td><td><TxLink run={run} sig={findTx(run, `settle_${p.period}`)?.sig} /></td>
               </tr>
