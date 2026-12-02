@@ -1,9 +1,9 @@
-# SaveSail (가칭)
+# SaveSail
 
 **선박 풍력 세일을 선사 초기 비용 없이 달고, 검증된 순 절감액으로만 갚는 실물자산 금융**
 
 > 부산 블록체인 해커톤 2026 · Busan RWA 트랙 · Team PJ
-> 상태(2026-11-29): **순 절감 정산(v0.9.7)** — 세일이 쓴 전기와 세워 둔 세일의 공기 저항을 정산에서 빼서, 지급자가 세일이 없을 때보다 손해 보지 않게 했다(5.6절). 솔라나 프로그램 20개 명령(P0 15 + 토큰화 P1 5) 구현·테스트 완료, 오프체인 검증기·실행기·웹 완료, 측정 격자 A~D·경제성 모의실험 완료, 공개 실선박 데이터 시험 9개 조건 통과(5.3절), 설치 전 데이터가 없는 신조선 모드 모의실험 통과(5.4절), devnet 전체 흐름 3회 연속 성공(v0.9.7 순 절감 정산, 회당 525건, 1,483~1,494초), devnet에서 Token-2022 수익권 토큰 + Token ACL 허용 목록 동작 확인([`docs/deployments.md`](docs/deployments.md))
+> 상태(2026-11-29): **순 절감 정산(v0.9.7)** — 세일이 쓴 전기와 세워 둔 세일의 공기 저항을 정산에서 빼서, 지급자가 세일이 없을 때보다 손해 보지 않게 했다(5.6절). 솔라나 프로그램 20개 명령(P0 15 + 토큰화 P1 5) 구현·테스트 완료, 오프체인 검증기·실행기·웹 완료, 측정 격자 A\~D·경제성 모의실험 완료, 공개 실선박 데이터 시험 9개 조건 통과(5.3절), 설치 전 데이터가 없는 신조선 모드 모의실험 통과(5.4절), devnet 전체 흐름 3회 연속 성공(v0.9.7 순 절감 정산, 회당 525건, 1,483\~1,494초), devnet에서 Token-2022 수익권 토큰 + Token ACL 허용 목록 동작 확인([`docs/deployments.md`](docs/deployments.md))
 
 | | |
 |---|---|
@@ -53,7 +53,7 @@
 | 항목 | 내용 |
 |---|---|
 | 기초자산 | 선박에 설치하는 풍력보조추진장치(WAPS: 로터세일, 석션세일 등)와 그 장치가 만드는 연료 절감 현금흐름 |
-| 문제 | 세일은 연료를 6~10% 줄이지만 [[1]](#14-참고-자료) [[2]](#14-참고-자료), 선사는 초기 비용과 "정말 그만큼 아끼는지" 불확실성 때문에 투자를 미룬다. 연료비를 용선주가 내는 경우 선사가 투자해도 이익은 용선주에게 가는 분할 인센티브도 있다 |
+| 문제 | 세일은 연료를 6\~10% 줄이지만 [[1]](#14-참고-자료) [[2]](#14-참고-자료), 선사는 초기 비용과 "정말 그만큼 아끼는지" 불확실성 때문에 투자를 미룬다. 연료비를 용선주가 내는 경우 선사가 투자해도 이익은 용선주에게 가는 분할 인센티브도 있다 |
 | 해결 | 신탁(SPV)이 설치비 100%를 대고, 연료비를 부담하는 쪽(선사 또는 용선주)은 **검증된 순 절감액의 일정 비율(φ)만** 낸다. 순 절감은 세일을 켜서 아낀 연료에서 세일이 쓴 전기의 발전기 연료와 세워 둔 세일의 공기 저항을 뺀 값이다. 고정 지급이 없고 순 절감으로 정산하니, 지급자는 세일이 없을 때보다 손해를 볼 수 없다(5.6절) |
 | 핵심 기술 | 세일을 **미리 체인에 고정한 무작위 일정**으로 켜고 끈다(3시간 블록, 5블록 중 1개 OFF). 아무도 일정을 고를 수 없으니 절감량 추정에 편향이 생기지 않는다 |
 | 투자자 구조 | 선순위(안전, 개인 투자자 대상 후보)와 후순위(위험, 용선주·세일 제조사·기관 후보)로 나눈다. 선순위는 보수적 연료가격으로 설치비의 19.4%<!--n:econ.json:table.35.senior_share:.1f-->만 잡아, 연료가가 2년차부터 460달러로 떨어져도 미상환 확률 0.035%<!--n:econ.json:checks.F2.senior_loss.drop460:.3f-->(모의실험 경로 20,000개) |
@@ -72,20 +72,20 @@
 
 ### 2.1 세일은 실제로 연료를 줄인다
 
-- 2026년 발표된 연구는 풍력 추진이 선종에 따라 연료 소비를 1~12.5%, 바람 조건이 맞는 선박 전체로는 세일 수에 따라 6.3~9.4% 줄일 수 있다고 추정했다. [[1]](#14-참고-자료)
+- 2026년 발표된 연구는 풍력 추진이 선종에 따라 연료 소비를 1\~12.5%, 바람 조건이 맞는 선박 전체로는 세일 수에 따라 6.3\~9.4% 줄일 수 있다고 추정했다. [[1]](#14-참고-자료)
 - 브라질 광산회사 Vale는 자사 전용선의 로터세일이 선박에 따라 연료 소비를 최대 10% 줄인다고 밝혔고, 브라질–아시아 항로가 바람 조건에서 유리하다고 설명했다. [[2]](#14-참고-자료) [[3]](#14-참고-자료)
-- 공개된 실측 결과도 같은 범위다. Maersk Pelican(LR2 유조선)은 1년간 연료를 8.2% 줄였는데, 설치 전에 만든 기준선과 비교한 값이다(Lloyd's Register 검증). [[34]](#14-참고-자료) 캄사르막스 벌크선 TR Lady는 167회가 넘는 ON/OFF 시험에서 순 연료 절감 9.1%(운항일당 1.9톤)가 나왔다(Lloyd's Register Advisory 검증). [[35]](#14-참고-자료) 2010~2025년 로터세일 25척의 공개 자료를 모은 연구는 절감률을 보통 4~15%로 정리했다. [[36]](#14-참고-자료)
+- 공개된 실측 결과도 같은 범위다. Maersk Pelican(LR2 유조선)은 1년간 연료를 8.2% 줄였는데, 설치 전에 만든 기준선과 비교한 값이다(Lloyd's Register 검증). [[34]](#14-참고-자료) 캄사르막스 벌크선 TR Lady는 167회가 넘는 ON/OFF 시험에서 순 연료 절감 9.1%(운항일당 1.9톤)가 나왔다(Lloyd's Register Advisory 검증). [[35]](#14-참고-자료) 2010\~2025년 로터세일 25척의 공개 자료를 모은 연구는 절감률을 보통 4\~15%로 정리했다. [[36]](#14-참고-자료)
 - 국제풍력선박협회(IWSA) 집계로 2026년 9월 기준 400GT 이상 선박 116척이 약 250기의 장치를 달고 운항 중이며, 약 80척이 발주·설치 계약 단계다. 유조선과 벌크선이 설치 대수에서 앞선다. [[4]](#14-참고-자료) [[5]](#14-참고-자료)
 
 ### 2.2 그래도 안 다는 이유 세 가지
 
 1. **초기 비용과 재무 부담.** 세일은 척당 수백만 달러 단위의 설비다. 대규모 선박 투자로 차입이 늘어난 선사에게는 추가 차입 자체가 부담이다. 예를 들어 에이치라인해운은 2026년 상반기 부채비율 362.7%를 기록했고 신규 투자를 줄이는 중이라고 보도됐다. [[6]](#14-참고-자료)
-2. **분할 인센티브.** 정기용선에서는 선주가 장비 비용을 내도 연료 절감 이익은 용선주가 가져간다. 건화물 정기용선 시장을 분석한 연구는 선주가 용선료로 되찾는 몫이 보통 연료 절감의 14~27%에 그친다고 추정했고 [[62]](#14-참고-자료), 다른 보고서는 용선주가 연료비를 내는 경우를 약 70%로 봤다 [[63]](#14-참고-자료). BIMCO가 2026년 10월 이 문제를 풀기 위해 「Energy Saving Device Retrofit Addendum 2026」을 채택했을 정도로 업계의 오래된 장벽이다. [[7]](#14-참고-자료) [[8]](#14-참고-자료)
+2. **분할 인센티브.** 정기용선에서는 선주가 장비 비용을 내도 연료 절감 이익은 용선주가 가져간다. 건화물 정기용선 시장을 분석한 연구는 선주가 용선료로 되찾는 몫이 보통 연료 절감의 14\~27%에 그친다고 추정했고 [[62]](#14-참고-자료), 다른 보고서는 용선주가 연료비를 내는 경우를 약 70%로 봤다 [[63]](#14-참고-자료). BIMCO가 2026년 10월 이 문제를 풀기 위해 「Energy Saving Device Retrofit Addendum 2026」을 채택했을 정도로 업계의 오래된 장벽이다. [[7]](#14-참고-자료) [[8]](#14-참고-자료)
 3. **측정 불신.** "정말 그만큼 아꼈는가"를 믿을 수 없으면 절감액 연동 금융은 성립하지 않는다. 세계 최초의 절감액 연동(pay-as-you-save) 선박 개조 펀드인 FEET 관계자들도 이 구조의 신뢰성은 측정 품질에 달려 있다고 강조했다. [[9]](#14-참고-자료)
 
 ### 2.3 측정이 왜 어려운가: 전후 비교의 함정
 
-가장 흔한 방법은 "설치 전 연비"와 "설치 후 연비"를 비교하는 것이다. 그런데 선체 오염, 엔진 상태, 항로, 계절, 화물량이 시간에 따라 함께 변한다. 우리 모의실험(5.1절)에서 같은 선박을 설치 전후로 비교하면 **전후 비교 편향의 중앙값이 2.21%p<!--n:judgement.json:summary.ba_median_abs:.2f-->**였다(편향 0.5%p 이상인 조건 기준). 공개된 실선박 운항 데이터로 같은 비교를 해도 효과가 0인데 2.04<!--n:fuelcast.json:summary.ba_abs_min:.2f-->~2.93%p<!--n:fuelcast.json:summary.ba_abs_max:.2f-->의 가짜 효과가 나왔다(5.3절). 이 오차를 없애지 못하면 투자자도 지급자도 숫자를 믿을 수 없다.
+가장 흔한 방법은 "설치 전 연비"와 "설치 후 연비"를 비교하는 것이다. 그런데 선체 오염, 엔진 상태, 항로, 계절, 화물량이 시간에 따라 함께 변한다. 우리 모의실험(5.1절)에서 같은 선박을 설치 전후로 비교하면 **전후 비교 편향의 중앙값이 2.21%p<!--n:judgement.json:summary.ba_median_abs:.2f-->**였다(편향 0.5%p 이상인 조건 기준). 공개된 실선박 운항 데이터로 같은 비교를 해도 효과가 0인데 2.04<!--n:fuelcast.json:summary.ba_abs_min:.2f-->\~2.93%p<!--n:fuelcast.json:summary.ba_abs_max:.2f-->의 가짜 효과가 나왔다(5.3절). 이 오차를 없애지 못하면 투자자도 지급자도 숫자를 믿을 수 없다.
 
 ---
 
@@ -300,17 +300,17 @@ sequenceDiagram
 | 7년 | 1.040<!--n:econ.json:table.31.phi:.3f--> | 2년차부터 600 | 19.8<!--n:econ.json:table.31.senior_share:.1f-->% | 0.000<!--n:econ.json:table.31.senior_loss:.3f-->% | 5.1<!--n:econ.json:table.31.junior_irr_med:.1f-->% | −8.3<!--n:econ.json:table.31.junior_irr_p10:.1f-->% | 217<!--n:econ.json:table.31.payer_npv_mean:.0f--> | 0<!--n:econ.json:table.31.payer_loss:.0f-->% |
 | 7년 | 1.040<!--n:econ.json:table.32.phi:.3f--> | 2년차부터 460 | 19.8<!--n:econ.json:table.32.senior_share:.1f-->% | 0.025<!--n:econ.json:table.32.senior_loss:.3f-->% | −2.8<!--n:econ.json:table.32.junior_irr_med:.1f-->% | −15.8<!--n:econ.json:table.32.junior_irr_p10:.1f-->% | 163<!--n:econ.json:table.32.payer_npv_mean:.0f--> | 0<!--n:econ.json:table.32.payer_loss:.0f-->% |
 | 7년 | 1.040<!--n:econ.json:table.33.phi:.3f--> | 확률 경로(연 변동성 25%) | 19.8<!--n:econ.json:table.33.senior_share:.1f-->% | 0.000<!--n:econ.json:table.33.senior_loss:.3f-->% | 11.8<!--n:econ.json:table.33.junior_irr_med:.1f-->% | −5.4<!--n:econ.json:table.33.junior_irr_p10:.1f-->% | 285<!--n:econ.json:table.33.payer_npv_mean:.0f--> | 0<!--n:econ.json:table.33.payer_loss:.0f-->% |
-| 7년 | 1.040<!--n:econ.json:table.34.phi:.3f--> | 2~3년차 1,200 | 19.8<!--n:econ.json:table.34.senior_share:.1f-->% | 0.000<!--n:econ.json:table.34.senior_loss:.3f-->% | 20.1<!--n:econ.json:table.34.junior_irr_med:.1f-->% | 3.8<!--n:econ.json:table.34.junior_irr_p10:.1f-->% | 281<!--n:econ.json:table.34.payer_npv_mean:.0f--> | 0<!--n:econ.json:table.34.payer_loss:.0f-->% |
+| 7년 | 1.040<!--n:econ.json:table.34.phi:.3f--> | 2\~3년차 1,200 | 19.8<!--n:econ.json:table.34.senior_share:.1f-->% | 0.000<!--n:econ.json:table.34.senior_loss:.3f-->% | 20.1<!--n:econ.json:table.34.junior_irr_med:.1f-->% | 3.8<!--n:econ.json:table.34.junior_irr_p10:.1f-->% | 281<!--n:econ.json:table.34.payer_npv_mean:.0f--> | 0<!--n:econ.json:table.34.payer_loss:.0f-->% |
 | 10년 | 0.841<!--n:econ.json:table.35.phi:.3f--> | 750 유지 | 19.4<!--n:econ.json:table.35.senior_share:.1f-->% | 0.000<!--n:econ.json:table.35.senior_loss:.3f-->% | 12.0<!--n:econ.json:table.35.junior_irr_med:.1f-->% | 1.0<!--n:econ.json:table.35.junior_irr_p10:.1f-->% | 359<!--n:econ.json:table.35.payer_npv_mean:.0f--> | 0<!--n:econ.json:table.35.payer_loss:.0f-->% |
 | 10년 | 0.841<!--n:econ.json:table.36.phi:.3f--> | 2년차부터 600 | 19.4<!--n:econ.json:table.36.senior_share:.1f-->% | 0.000<!--n:econ.json:table.36.senior_loss:.3f-->% | 6.3<!--n:econ.json:table.36.junior_irr_med:.1f-->% | −4.4<!--n:econ.json:table.36.junior_irr_p10:.1f-->% | 288<!--n:econ.json:table.36.payer_npv_mean:.0f--> | 0<!--n:econ.json:table.36.payer_loss:.0f-->% |
 | 10년 | 0.841<!--n:econ.json:table.37.phi:.3f--> | 2년차부터 460 | 19.4<!--n:econ.json:table.37.senior_share:.1f-->% | 0.035<!--n:econ.json:table.37.senior_loss:.3f-->% | −0.2<!--n:econ.json:table.37.junior_irr_med:.1f-->% | −10.9<!--n:econ.json:table.37.junior_irr_p10:.1f-->% | 222<!--n:econ.json:table.37.payer_npv_mean:.0f--> | 0<!--n:econ.json:table.37.payer_loss:.0f-->% |
 | 10년 | 0.841<!--n:econ.json:table.38.phi:.3f--> | 확률 경로(연 변동성 25%) | 19.4<!--n:econ.json:table.38.senior_share:.1f-->% | 0.010<!--n:econ.json:table.38.senior_loss:.3f-->% | 12.0<!--n:econ.json:table.38.junior_irr_med:.1f-->% | −1.2<!--n:econ.json:table.38.junior_irr_p10:.1f-->% | 369<!--n:econ.json:table.38.payer_npv_mean:.0f--> | 0<!--n:econ.json:table.38.payer_loss:.0f-->% |
-| 10년 | 0.841<!--n:econ.json:table.39.phi:.3f--> | 2~3년차 1,200 | 19.4<!--n:econ.json:table.39.senior_share:.1f-->% | 0.000<!--n:econ.json:table.39.senior_loss:.3f-->% | 17.2<!--n:econ.json:table.39.junior_irr_med:.1f-->% | 4.4<!--n:econ.json:table.39.junior_irr_p10:.1f-->% | 384<!--n:econ.json:table.39.payer_npv_mean:.0f--> | 0<!--n:econ.json:table.39.payer_loss:.0f-->% |
+| 10년 | 0.841<!--n:econ.json:table.39.phi:.3f--> | 2\~3년차 1,200 | 19.4<!--n:econ.json:table.39.senior_share:.1f-->% | 0.000<!--n:econ.json:table.39.senior_loss:.3f-->% | 17.2<!--n:econ.json:table.39.junior_irr_med:.1f-->% | 4.4<!--n:econ.json:table.39.junior_irr_p10:.1f-->% | 384<!--n:econ.json:table.39.payer_npv_mean:.0f--> | 0<!--n:econ.json:table.39.payer_loss:.0f-->% |
 | 12년 | 0.768<!--n:econ.json:table.40.phi:.3f--> | 750 유지 | 19.3<!--n:econ.json:table.40.senior_share:.1f-->% | 0.000<!--n:econ.json:table.40.senior_loss:.3f-->% | 12.0<!--n:econ.json:table.40.junior_irr_med:.1f-->% | 2.2<!--n:econ.json:table.40.junior_irr_p10:.1f-->% | 404<!--n:econ.json:table.40.payer_npv_mean:.0f--> | 0<!--n:econ.json:table.40.payer_loss:.0f-->% |
 | 12년 | 0.768<!--n:econ.json:table.41.phi:.3f--> | 2년차부터 600 | 19.3<!--n:econ.json:table.41.senior_share:.1f-->% | 0.000<!--n:econ.json:table.41.senior_loss:.3f-->% | 6.8<!--n:econ.json:table.41.junior_irr_med:.1f-->% | −2.7<!--n:econ.json:table.41.junior_irr_p10:.1f-->% | 326<!--n:econ.json:table.41.payer_npv_mean:.0f--> | 0<!--n:econ.json:table.41.payer_loss:.0f-->% |
 | 12년 | 0.768<!--n:econ.json:table.42.phi:.3f--> | 2년차부터 460 | 19.3<!--n:econ.json:table.42.senior_share:.1f-->% | 0.040<!--n:econ.json:table.42.senior_loss:.3f-->% | 1.0<!--n:econ.json:table.42.junior_irr_med:.1f-->% | −8.6<!--n:econ.json:table.42.junior_irr_p10:.1f-->% | 253<!--n:econ.json:table.42.payer_npv_mean:.0f--> | 0<!--n:econ.json:table.42.payer_loss:.0f-->% |
 | 12년 | 0.768<!--n:econ.json:table.43.phi:.3f--> | 확률 경로(연 변동성 25%) | 19.3<!--n:econ.json:table.43.senior_share:.1f-->% | 0.025<!--n:econ.json:table.43.senior_loss:.3f-->% | 12.0<!--n:econ.json:table.43.junior_irr_med:.1f-->% | 0.5<!--n:econ.json:table.43.junior_irr_p10:.1f-->% | 415<!--n:econ.json:table.43.payer_npv_mean:.0f--> | 0<!--n:econ.json:table.43.payer_loss:.0f-->% |
-| 12년 | 0.768<!--n:econ.json:table.44.phi:.3f--> | 2~3년차 1,200 | 19.3<!--n:econ.json:table.44.senior_share:.1f-->% | 0.000<!--n:econ.json:table.44.senior_loss:.3f-->% | 16.3<!--n:econ.json:table.44.junior_irr_med:.1f-->% | 4.9<!--n:econ.json:table.44.junior_irr_p10:.1f-->% | 436<!--n:econ.json:table.44.payer_npv_mean:.0f--> | 0<!--n:econ.json:table.44.payer_loss:.0f-->% |
+| 12년 | 0.768<!--n:econ.json:table.44.phi:.3f--> | 2\~3년차 1,200 | 19.3<!--n:econ.json:table.44.senior_share:.1f-->% | 0.000<!--n:econ.json:table.44.senior_loss:.3f-->% | 16.3<!--n:econ.json:table.44.junior_irr_med:.1f-->% | 4.9<!--n:econ.json:table.44.junior_irr_p10:.1f-->% | 436<!--n:econ.json:table.44.payer_npv_mean:.0f--> | 0<!--n:econ.json:table.44.payer_loss:.0f-->% |
 
 **해석.**
 
@@ -326,7 +326,7 @@ sequenceDiagram
 세일을 켜고 끈 실선 원자료는 공개된 것이 없다(4.1절). 그래서 세일이 없는 실제 선박의 공개 운항 데이터 FuelCast [[41]](#14-참고-자료)를 쓰고, 세일만 넣었다. 축동력·속력·바람·파고는 그 배의 실제 기록 그대로 두고, 무작위 일정의 ON 블록에만 정해진 크기의 세일 효과(바람 연동 0·3·7%)를 넣었다. 그다음 5.1절과 같은 추정기·하한·판정 규칙을 적용했다(`research/fuelcast_check.py` → `research/results/fuelcast.json`). 원자료는 라이선스(CC BY-NC-ND 4.0) 때문에 저장소에 넣지 않았다.
 
 - **대상:** 3척 중 6노트 이상 항해가 3,000시간 이상인 1척(CPS_Poseidon, 3521<!--n:fuelcast.json:ships.CPS_Poseidon.sailing_hours:.0f--> 항해시간). 나머지 2척은 931<!--n:fuelcast.json:ships.CPS_Triton.sailing_hours:.0f-->시간·80<!--n:fuelcast.json:ships.OSS_Ceto.sailing_hours:.0f-->시간이라 뺐다.
-- **설계:** 캠페인 1,800 항해시간(120그룹)을 시작점 세 곳에 두고, 그 앞의 1,200~1,710시간으로 기준 모델을 학습했다. 요구 범위의 학습 3,600시간보다 짧아 방법에 불리한 조건이다. 조건 9<!--n:fuelcast.json:summary.conditions:.0f-->개마다 무작위 일정 2,000회를 돌렸다.
+- **설계:** 캠페인 1,800 항해시간(120그룹)을 시작점 세 곳에 두고, 그 앞의 1,200\~1,710시간으로 기준 모델을 학습했다. 요구 범위의 학습 3,600시간보다 짧아 방법에 불리한 조건이다. 조건 9<!--n:fuelcast.json:summary.conditions:.0f-->개마다 무작위 일정 2,000회를 돌렸다.
 
 | 지표 | 결과 | 기준 |
 |---|---|---|
@@ -334,25 +334,25 @@ sequenceDiagram
 | 최대 편향 | 0.0147%p<!--n:fuelcast.json:summary.max_abs_bias:.4f--> | M1 ≤ 0.10%p |
 | 효과 0에서 잘못 지급(가장 높은 조건) | 1.05%<!--n:fuelcast.json:summary.max_lb_pos:.2f*100--> | M3 ≤ 2.5% |
 | 하한 ≤ 참값(가장 낮은 조건) | 98.4%<!--n:fuelcast.json:summary.min_cover:.1f*100--> | M4 ≥ 97.5% |
-| 같은 데이터로 한 전후 비교의 편향 | 2.04<!--n:fuelcast.json:summary.ba_abs_min:.2f-->~2.93%p<!--n:fuelcast.json:summary.ba_abs_max:.2f--> | M10: 무작위 설계 편향이 그 1/5 이하 |
-| 지급 비율(하한 ÷ 참값) | 효과 3%: 65.1<!--n:fuelcast.json:summary.pay_3.0:.1f*100-->~66.7%<!--n:fuelcast.json:summary.pay_3.1:.1f*100-->, 효과 7%: 85.5<!--n:fuelcast.json:summary.pay_7.0:.1f*100-->~86.1%<!--n:fuelcast.json:summary.pay_7.1:.1f*100--> | — |
+| 같은 데이터로 한 전후 비교의 편향 | 2.04<!--n:fuelcast.json:summary.ba_abs_min:.2f-->\~2.93%p<!--n:fuelcast.json:summary.ba_abs_max:.2f--> | M10: 무작위 설계 편향이 그 1/5 이하 |
+| 지급 비율(하한 ÷ 참값) | 효과 3%: 65.1<!--n:fuelcast.json:summary.pay_3.0:.1f*100-->\~66.7%<!--n:fuelcast.json:summary.pay_3.1:.1f*100-->, 효과 7%: 85.5<!--n:fuelcast.json:summary.pay_7.0:.1f*100-->\~86.1%<!--n:fuelcast.json:summary.pay_7.1:.1f*100--> | — |
 
-**판정.** 9개 조건 모두 M1·M3·M4·M10을 통과했다. 실제 배의 잡음은 모의실험 범위 안이었다. 전후 비교는 실제 데이터에서도 2~3%p의 가짜 효과를 냈는데, 모의실험의 중앙값 2.21%p<!--n:judgement.json:summary.ba_median_abs:.2f-->와 같은 크기다. 무작위 ON/OFF의 편향은 그보다 138<!--n:fuelcast.json:summary.ratio_min:.0f-->배 이상 작았다.
+**판정.** 9개 조건 모두 M1·M3·M4·M10을 통과했다. 실제 배의 잡음은 모의실험 범위 안이었다. 전후 비교는 실제 데이터에서도 2\~3%p의 가짜 효과를 냈는데, 모의실험의 중앙값 2.21%p<!--n:judgement.json:summary.ba_median_abs:.2f-->와 같은 크기다. 무작위 ON/OFF의 편향은 그보다 138<!--n:fuelcast.json:summary.ratio_min:.0f-->배 이상 작았다.
 
 **데이터 결함과 처리.** 원자료의 프로펠러 축동력 합계 열은 우현 계측기가 빠진 시간에 그 값을 0으로 더해, 그 시간대 합계가 절반 정도로 찍혀 있었다. 계측기 결측은 결측(C16)이므로 두 계측기가 모두 있는 시간만 썼다. 결함 데이터로 한 첫 실행은 결과로 쓰지 않았다. 이 처리와 학습 시간 하한(1,800 → 1,200시간)은 고친 데이터의 결과를 보기 전에 정했고, 스크립트 머리말에 남겼다.
 
-**한계.** 1척뿐이고, 이 배는 세일 주 대상(벌크선·유조선)이 아닌 6~12노트 쌍추진 선박이다. 세일 효과는 넣은 것이라 실제 세일의 전환 과도 응답과 선체 상호작용은 없다. 실제 세일 데이터는 섭외 중인 선사 실증 데이터로 다시 확인한다(9.4절).
+**한계.** 1척뿐이고, 이 배는 세일 주 대상(벌크선·유조선)이 아닌 6\~12노트 쌍추진 선박이다. 세일 효과는 넣은 것이라 실제 세일의 전환 과도 응답과 선체 상호작용은 없다. 실제 세일 데이터는 섭외 중인 선사 실증 데이터로 다시 확인한다(9.4절).
 
 ### 5.4 신조선 모드: 설치 전 데이터가 없는 배
 
-**문제.** 5.1~5.3절의 방법은 캠페인을 시작하기 전에 설치 전 학습 데이터 3,600 항해시간이 있어야 한다(PRD C16). 그런데 2026년 6월 기준 풍력 보조 추진 장치를 단 대형 상선 107척 가운데 46척은 처음부터 세일을 달고 건조됐다 [[42]](#14-참고-자료). HMM이 발레와 계약한 로터세일 선박도 신조선이다 [[39]](#14-참고-자료). 이런 배는 세일 없이 달린 기록이 없어서, 기준 모델을 학습할 자료도 신뢰구간을 잴 자료도 없다.
+**문제.** 5.1\~5.3절의 방법은 캠페인을 시작하기 전에 설치 전 학습 데이터 3,600 항해시간이 있어야 한다(PRD C16). 그런데 2026년 6월 기준 풍력 보조 추진 장치를 단 대형 상선 107척 가운데 46척은 처음부터 세일을 달고 건조됐다 [[42]](#14-참고-자료). HMM이 발레와 계약한 로터세일 선박도 신조선이다 [[39]](#14-참고-자료). 이런 배는 세일 없이 달린 기록이 없어서, 기준 모델을 학습할 자료도 신뢰구간을 잴 자료도 없다.
 
 **바꾼 것(PRD C28).** 일정, 추정식, 조작 검사, 정산 규칙은 그대로 두고 두 가지만 바꾼다.
 
 1. **기준 모델: 캠페인 자신의 OFF 블록으로 학습한다.** OFF 블록은 세일을 끈 시간이라 세일 없는 연료가 그대로 찍힌다. 그룹을 시간 순서대로 5묶음으로 나누고, 각 묶음은 나머지 4묶음의 OFF 블록으로 학습한 모델로만 예측한다(교차 적합). 그래서 어느 그룹의 예측도 그 그룹의 OFF 위치에 기대지 않는다.
 2. **신뢰구간: 무작위 배정 자체에서 구한다.** 그룹마다 OFF 블록은 5자리 중 어디에나 올 수 있었다. 추정치의 분산은 OFF 자리가 바뀔 때 추정치가 얼마나 움직이는지로 정해지고, 이는 세일 없는 연료가 그룹 안에서 얼마나 퍼져 있는지에 달려 있다. 그 퍼짐은 이웃한 두 그룹의 OFF 블록끼리 비교해 잰다(설계 기반 분산). 그 추정의 불확실성은 t 분위수의 자유도로 반영한다.
 
-**시험.** 격자 NA~ND는 5.1절 A~D와 조건과 난수 시드가 같고, 기준 모델과 신뢰구간만 신조선 모드로 바꿨다. 반복 횟수, 조작 137가지, 판정 규칙(PRD 1.3절)도 같다.
+**시험.** 격자 NA\~ND는 5.1절 A\~D와 조건과 난수 시드가 같고, 기준 모델과 신뢰구간만 신조선 모드로 바꿨다. 반복 횟수, 조작 137가지, 판정 규칙(PRD 1.3절)도 같다.
 
 | 기준 | 내용 | NA | NB | NC | ND |
 |---|---|---|---|---|---|
@@ -388,13 +388,13 @@ sequenceDiagram
 
 **새 시드 재확인(격자 NR).** 기준에 가장 가까웠던 15개 조건을 새 시드로 10,000회씩 다시 돌렸다(PRD 10장의 재확인 방식). 대상은 효과 0, 잡음이 작거나 자기상관이 0.995인 바람 연동 효과, 1,800시간 투자자 몫 조건이다. 기준을 벗어난 조건은 없었고, 15개 조건을 합친 하한 ≤ 참값은 97.48%<!--n:newbuild/recheck_NR.json:pooled.M4.rate:.2f*100-->였다.
 
-**실선박 데이터.** 5.3절의 9개 조건을 신조선 모드로도 정산했다(학습 시간 없이, 같은 무작위 일정). 9개 조건 모두 M1·M3·M4를 통과했다. 효과가 있을 때 투자자 몫은 효과 3%에서 68.1<!--n:fuelcast.json:summary.nb.pay_3.0:.1f*100-->~71.3%<!--n:fuelcast.json:summary.nb.pay_3.1:.1f*100-->, 효과 7%에서 86.9<!--n:fuelcast.json:summary.nb.pay_7.0:.1f*100-->~87.9%<!--n:fuelcast.json:summary.nb.pay_7.1:.1f*100-->로 표준 방식보다 높았다. 이 배는 학습 시간이 1,200~1,710시간으로 짧아 표준 방식의 구간이 넓기 때문이다. 이 데이터에는 재분석 바람이 없어, 짧은 캠페인 대체 계산(아래)의 바람 특성은 배의 풍속계 값으로 만들었다.
+**실선박 데이터.** 5.3절의 9개 조건을 신조선 모드로도 정산했다(학습 시간 없이, 같은 무작위 일정). 9개 조건 모두 M1·M3·M4를 통과했다. 효과가 있을 때 투자자 몫은 효과 3%에서 68.1<!--n:fuelcast.json:summary.nb.pay_3.0:.1f*100-->\~71.3%<!--n:fuelcast.json:summary.nb.pay_3.1:.1f*100-->, 효과 7%에서 86.9<!--n:fuelcast.json:summary.nb.pay_7.0:.1f*100-->\~87.9%<!--n:fuelcast.json:summary.nb.pay_7.1:.1f*100-->로 표준 방식보다 높았다. 이 배는 학습 시간이 1,200\~1,710시간으로 짧아 표준 방식의 구간이 넓기 때문이다. 이 데이터에는 재분석 바람이 없어, 짧은 캠페인 대체 계산(아래)의 바람 특성은 배의 풍속계 값으로 만들었다.
 
 **고친 과정.** 처음 두 번의 전체 격자는 기준을 넘지 못했다. 기준은 바꾸지 않고 방법을 고쳤으며, 실패한 결과도 그대로 보관한다(`research/results/newbuild/v1`, `v2`, `v3`).
 
 1. **1차:** ON 블록의 퍼짐을 OFF 블록 잡음 비율의 95% 상한(최대 1)으로 줄였다. 일정한 효과 8%에서 하한 ≤ 참값이 96.9%<!--n:newbuild/v1/judgement.json:rows.6.cover:.1f*100-->였고, 효과 0 잘못 지급 합산은 2.62%<!--n:newbuild/v1/judgement.json:pooled.M3.rate:.2f*100-->였다. 원인은 세일을 켜면 엔진 부하가 낮아져 같은 출력 잡음이 연료에서 다르게 보인다는 점이었다. 조작 시험도 PRD(2,000회)보다 적은 500회로 돌려, 한 조건에서 표본 잡음만으로 편향 기준을 넘었다. 2,000회로 되돌렸다.
-2. **2차:** 잡음 비율을 상한 없이 점추정으로 썼다. 효과 0 잘못 지급은 2.39%<!--n:newbuild/v2/judgement.json:pooled.M3.rate:.2f*100-->로 내려갔지만, 바람 연동 효과가 크고 잡음이 작은 14개 조건에서 하한 ≤ 참값이 95.3<!--n:newbuild/v2/judgement.json:rows.162.cover:.1f*100-->~96.6%<!--n:newbuild/v2/judgement.json:rows.9.cover:.1f*100-->였다.
-3. **원인 확인과 최종안:** 모든 블록에 세일 없는 연료를 넣어 정확한 무작위 배정 분산을 계산해 보니, 2차 방식은 이 조건들에서 분산을 4~10% 작게 잡았다. ON 블록에서 효과의 흔들림과 잡음을 비율 하나로 나눌 수 없었기 때문이다. 최종안은 ON 블록을 쓰지 않고, 세일 없는 OFF 블록에서 분산을 직접 읽는다. 짧은 캠페인에서 이웃 그룹 OFF 쌍이 모자라면, ON 블록을 바람에 따른 세일 추력 곡선으로 세일 없는 연료로 되돌린 2차 방식으로 대신한다.
+2. **2차:** 잡음 비율을 상한 없이 점추정으로 썼다. 효과 0 잘못 지급은 2.39%<!--n:newbuild/v2/judgement.json:pooled.M3.rate:.2f*100-->로 내려갔지만, 바람 연동 효과가 크고 잡음이 작은 14개 조건에서 하한 ≤ 참값이 95.3<!--n:newbuild/v2/judgement.json:rows.162.cover:.1f*100-->\~96.6%<!--n:newbuild/v2/judgement.json:rows.9.cover:.1f*100-->였다.
+3. **원인 확인과 최종안:** 모든 블록에 세일 없는 연료를 넣어 정확한 무작위 배정 분산을 계산해 보니, 2차 방식은 이 조건들에서 분산을 4\~10% 작게 잡았다. ON 블록에서 효과의 흔들림과 잡음을 비율 하나로 나눌 수 없었기 때문이다. 최종안은 ON 블록을 쓰지 않고, 세일 없는 OFF 블록에서 분산을 직접 읽는다. 짧은 캠페인에서 이웃 그룹 OFF 쌍이 모자라면, ON 블록을 바람에 따른 세일 추력 곡선으로 세일 없는 연료로 되돌린 2차 방식으로 대신한다.
 
 **한계.**
 - 실제 세일 선박 데이터로는 아직 검증하지 않았다.
@@ -417,16 +417,16 @@ sequenceDiagram
 | 처치 뒤 선택(Montgomery et al. 2018) | v0.9.5 안전 예외 + 공개 모델로 그룹 골라 접기 | 지급자 이득 ON 연료의 +0.48%<!--n:lit_check.json:by.foldg_g.gain:.2f--> | – | **취약 → ITT로 고침** |
 | 〃 | v0.9.6 ITT + 효과 큰 ON 블록 10% 골라 접기 | 지급자 이득 −0.43%<!--n:lit_check.json:by.fold10_itt.gain:.2f--> | – | 이득 없음 |
 
-- **고친 것.** 안전 예외(C17)를 "기상 확인된 접기는 그룹을 추정에서 빼고 정상 정산"에서 "접은 시간도 추정에 남김(ITT)"으로 바꿨다. 옛 규칙에서는 공개 모델로 그룹마다 추정에 미칠 영향을 계산한 지급자가 재분석이 강풍을 확인하는 ON 블록에서 풍속계를 꾸며 접으면, 거의 모든 시행에서 이득을 봤다(이득 > 0 비율 99.9%<!--n:lit_check.json:by.foldg_g.gain_pos:.1f*100-->). 또 재분석(ERA5)은 해상 강풍을 과소 추정해서, 정직한 접기의 확인 실패가 30그룹 기간 하나를 위반 정산으로 만드는 일이 강풍 과소 20%에서 기간의 16.3%<!--n:lit_check.json:by.storm_g_hib20.period_hit:.1f*100-->에 생겼다. ITT에서는 정직한 강풍 캠페인 편향 −0.00%p<!--n:lit_check.json:by.storm.bias:.2f-->, 투자자 몫 93.0%<!--n:lit_check.json:by.storm.pay:.1f*100-->(옛 규칙 93.2%<!--n:lit_check.json:by.storm_g.pay:.1f*100-->)다. 격자 A~D·NA~ND의 강풍 시나리오(M6-3)는 같은 시드로 다시 돌렸다(`research/storm_patch.py`).
+- **고친 것.** 안전 예외(C17)를 "기상 확인된 접기는 그룹을 추정에서 빼고 정상 정산"에서 "접은 시간도 추정에 남김(ITT)"으로 바꿨다. 옛 규칙에서는 공개 모델로 그룹마다 추정에 미칠 영향을 계산한 지급자가 재분석이 강풍을 확인하는 ON 블록에서 풍속계를 꾸며 접으면, 거의 모든 시행에서 이득을 봤다(이득 > 0 비율 99.9%<!--n:lit_check.json:by.foldg_g.gain_pos:.1f*100-->). 또 재분석(ERA5)은 해상 강풍을 과소 추정해서, 정직한 접기의 확인 실패가 30그룹 기간 하나를 위반 정산으로 만드는 일이 강풍 과소 20%에서 기간의 16.3%<!--n:lit_check.json:by.storm_g_hib20.period_hit:.1f*100-->에 생겼다. ITT에서는 정직한 강풍 캠페인 편향 −0.00%p<!--n:lit_check.json:by.storm.bias:.2f-->, 투자자 몫 93.0%<!--n:lit_check.json:by.storm.pay:.1f*100-->(옛 규칙 93.2%<!--n:lit_check.json:by.storm_g.pay:.1f*100-->)다. 격자 A\~D·NA\~ND의 강풍 시나리오(M6-3)는 같은 시드로 다시 돌렸다(`research/storm_patch.py`).
 - **늘린 것.** 전환 제외 길이를 배의 응답 시간에 맞추는 규칙과 캠페인 중 잔류 점검(PRD C19). 검증기가 매 기간 점검하고, 경보면 블록 첫 시간을 빼고 다시 계산한다. 합성 데이터에서 OFF 첫 시간에 3% 잔류를 넣으면 대책 없이 추정이 669→594 bps로 깎이고, 대책을 적용하면 676 bps로 돌아온다(`test_carryover_alarm_lengthens_exclusion`).
 - **드러낸 비용.** ITT에서는 투자자가 강풍 접기 위험을 진다. 시뮬레이션 기후에서 절감의 9.9%<!--n:fold_econ.json:sim_loss:.1f*100-->가 사라지고, 같은 후순위 IRR 12%를 맞추려면 φ가 0.841<!--n:fold_econ.json:phi0:.3f-->에서 0.933<!--n:fold_econ.json:by.resolved_99_flat750.phi:.3f-->로 올라간다(위험 25).
 - **근거를 붙인 것.** 속력 유지 운항 규칙(C11): 세일 효과가 속력으로 가면 편향은 언제나 지급자 쪽이고 정직한 운항과 조작을 구별할 수 없어 규칙과 검정이 함께 필요하다.
 
 ### 5.6 순 절감 정산: 지급자가 세일이 없을 때보다 손해 보지 않는가
 
-**문제(v0.9.6까지).** ON/OFF 비교가 재는 것은 "세일을 켠 배"와 "세일을 멈춘 배"의 차이다. 지급자의 실제 이득은 "세일이 없는 배" 대비이고, 그 사이에 두 가지 비용이 있다. ① 로터를 돌리는 전기는 발전기 연료로 만든다. 업계 검증 방법은 이 전력을 재서 순 절감에 넣고 [[35]](#14-참고-자료), 로터 전력이 발전기를 비효율적인 저부하로 몰아 주기관 쪽 절감을 깎을 수 있다는 연구도 있다 [[57]](#14-참고-자료). 노스파워 로터의 평균 소비 전력은 기당 15~35 kW다 [[56]](#14-참고-자료). ② 멈춘 로터도 공기 저항을 만들어, 검증 문서는 'OFF'와 '세일 없는 기준'을 따로 둔다 [[35]](#14-참고-자료). v0.9.6 검증기는 토크미터 축동력에서 주기관 연료만 계산해서 둘 다 빼지 않았다.
+**문제(v0.9.6까지).** ON/OFF 비교가 재는 것은 "세일을 켠 배"와 "세일을 멈춘 배"의 차이다. 지급자의 실제 이득은 "세일이 없는 배" 대비이고, 그 사이에 두 가지 비용이 있다. ① 로터를 돌리는 전기는 발전기 연료로 만든다. 업계 검증 방법은 이 전력을 재서 순 절감에 넣고 [[35]](#14-참고-자료), 로터 전력이 발전기를 비효율적인 저부하로 몰아 주기관 쪽 절감을 깎을 수 있다는 연구도 있다 [[57]](#14-참고-자료). 노스파워 로터의 평균 소비 전력은 기당 15\~35 kW다 [[56]](#14-참고-자료). ② 멈춘 로터도 공기 저항을 만들어, 검증 문서는 'OFF'와 '세일 없는 기준'을 따로 둔다 [[35]](#14-참고-자료). v0.9.6 검증기는 토크미터 축동력에서 주기관 연료만 계산해서 둘 다 빼지 않았다.
 
-**고친 것(PRD C30~C33).** 4.4절 7번처럼 순 절감으로 정산하고, 정산 ON 연료를 전환 직후 15분만 빼고 전부 세며(C31), 전력 기록을 두 갈래로 대조하고(C32), 신고 없는 정지를 돌린 것처럼 정산한다(C33). 각 배의 참 저항 계수·추진 효율·발전기 연료 소비율은 계약 범위 안에서 무작위로 뽑고, 검증기는 범위의 지급자 유리한 끝으로 뺐다. 데모 배(벌크선, 무역풍, 세일 효과 7%, 로터 5기 125 kW), 조건마다 캠페인 400회(`research/net_check.py` → [`net_check.json`](research/results/net_check.json)).
+**고친 것(PRD C30\~C33).** 4.4절 7번처럼 순 절감으로 정산하고, 정산 ON 연료를 전환 직후 15분만 빼고 전부 세며(C31), 전력 기록을 두 갈래로 대조하고(C32), 신고 없는 정지를 돌린 것처럼 정산한다(C33). 각 배의 참 저항 계수·추진 효율·발전기 연료 소비율은 계약 범위 안에서 무작위로 뽑고, 검증기는 범위의 지급자 유리한 끝으로 뺐다. 데모 배(벌크선, 무역풍, 세일 효과 7%, 로터 5기 125 kW), 조건마다 캠페인 400회(`research/net_check.py` → [`net_check.json`](research/results/net_check.json)).
 
 | 조건 | 순 하한 > 지급자 실제 이득 | 지급자 손실(φ 0.85) | 투자자 몫 | v0.9.6 총 절감 정산의 지급 기준 ÷ 실제 이득 | v0.9.6 지급자 손실(φ 0.785) |
 |---|---|---|---|---|---|
@@ -436,13 +436,13 @@ sequenceDiagram
 | 세일 전력 60 kW | 0.0%<!--n:net_check.json:by.up_kw60.over:.1f*100--> | 0.0%<!--n:net_check.json:by.up_kw60.payer_loss:.1f*100--> | 82.8%<!--n:net_check.json:by.up_kw60.payout:.1f*100--> | 1.24<!--n:net_check.json:by.up_kw60.gross_ratio:.2f-->배 | 28.5%<!--n:net_check.json:by.up_kw60.gross_loss_ref:.1f*100--> |
 | 세일 전력 175 kW | 0.0%<!--n:net_check.json:by.up_kw175.over:.1f*100--> | 0.0%<!--n:net_check.json:by.up_kw175.payer_loss:.1f*100--> | 73.7%<!--n:net_check.json:by.up_kw175.payout:.1f*100--> | 1.62<!--n:net_check.json:by.up_kw175.gross_ratio:.2f-->배 | 100.0%<!--n:net_check.json:by.up_kw175.gross_loss_ref:.1f*100--> |
 | 재분석 강풍 과소 20%, 북대서양 | 0.0%<!--n:net_check.json:by.up_hib20.over:.1f*100--> | 0.0%<!--n:net_check.json:by.up_hib20.payer_loss:.1f*100--> | 72.4%<!--n:net_check.json:by.up_hib20.payout:.1f*100--> | 1.51<!--n:net_check.json:by.up_hib20.gross_ratio:.2f-->배 | 99.5%<!--n:net_check.json:by.up_hib20.gross_loss_ref:.1f*100--> |
-| 선급 검증으로 저항 계수 범위를 0.50~0.60으로 좁힘 | 0.0%<!--n:net_check.json:by.up_narrow.over:.1f*100--> | 0.0%<!--n:net_check.json:by.up_narrow.payer_loss:.1f*100--> | 82.8%<!--n:net_check.json:by.up_narrow.payout:.1f*100--> | 1.42<!--n:net_check.json:by.up_narrow.gross_ratio:.2f-->배 | 99.2%<!--n:net_check.json:by.up_narrow.gross_loss_ref:.1f*100--> |
+| 선급 검증으로 저항 계수 범위를 0.50\~0.60으로 좁힘 | 0.0%<!--n:net_check.json:by.up_narrow.over:.1f*100--> | 0.0%<!--n:net_check.json:by.up_narrow.payer_loss:.1f*100--> | 82.8%<!--n:net_check.json:by.up_narrow.payout:.1f*100--> | 1.42<!--n:net_check.json:by.up_narrow.gross_ratio:.2f-->배 | 99.2%<!--n:net_check.json:by.up_narrow.gross_loss_ref:.1f*100--> |
 | 기울이기로 하고 세워 둠(기록은 정직) | 0.0%<!--n:net_check.json:by.tilt_upright.over:.1f*100--> | 0.0%<!--n:net_check.json:by.tilt_upright.payer_loss:.1f*100--> | 78.4%<!--n:net_check.json:by.tilt_upright.payout:.1f*100--> | 1.43<!--n:net_check.json:by.tilt_upright.gross_ratio:.2f-->배 | 98.2%<!--n:net_check.json:by.tilt_upright.gross_loss_ref:.1f*100--> |
 | (범위 밖) 참 저항 계수 0.85 | 1.5%<!--n:net_check.json:by.up_cd085.over:.1f*100--> | 0.0%<!--n:net_check.json:by.up_cd085.payer_loss:.1f*100--> | 90.3%<!--n:net_check.json:by.up_cd085.payout:.1f*100--> | 1.57<!--n:net_check.json:by.up_cd085.gross_ratio:.2f-->배 | 100.0%<!--n:net_check.json:by.up_cd085.gross_loss_ref:.1f*100--> |
 | (범위 밖) 세워 두고 눕혔다고 기록 | 94.5%<!--n:net_check.json:by.tilt_forged.over:.1f*100--> | 14.0%<!--n:net_check.json:by.tilt_forged.payer_loss:.1f*100--> | 110.0%<!--n:net_check.json:by.tilt_forged.payout:.1f*100--> | 1.43<!--n:net_check.json:by.tilt_forged.gross_ratio:.2f-->배 | 99.2%<!--n:net_check.json:by.tilt_forged.gross_loss_ref:.1f*100--> |
 
-- **v0.9.6은 핵심 약속을 깨고 있었다.** 총 절감으로 정산하면 지급 기준이 지급자의 실제 이득의 1.19~1.62배였고, 세워 두는 세일에서는 φ 0.785로도 지급자가 거의 언제나 손해를 봤다. 순 절감 정산에서는 현재 규칙 12개 조건(효과 0, 약한 바람, 계절풍·탱커 포함, 전체는 [`net_check.md`](research/results/net_check.md)) 모두에서 지급자 손실 0%, 순 하한이 실제 이득을 넘는 비율은 최대 0.25%<!--n:net_check.json:by.tilt_s0.over:.2f*100-->다.
-- **대가는 투자자 몫이다.** 세일 연료를 범위의 불리한 끝으로 빼므로 투자자 몫이 기울이는 세일 88.4%<!--n:net_check.json:by.tilt.payout:.1f*100-->, 세워 두는 세일 70~83%로 내려간다. 저항 계수 범위를 선급이 검증한 풍동·CFD 값으로 좁히면 오른다(위 표 0.50~0.60 줄). 경제성 모델(5.2절)은 이 지급 비율을 그대로 쓴다.
+- **v0.9.6은 핵심 약속을 깨고 있었다.** 총 절감으로 정산하면 지급 기준이 지급자의 실제 이득의 1.19\~1.62배였고, 세워 두는 세일에서는 φ 0.785로도 지급자가 거의 언제나 손해를 봤다. 순 절감 정산에서는 현재 규칙 12개 조건(효과 0, 약한 바람, 계절풍·탱커 포함, 전체는 [`net_check.md`](research/results/net_check.md)) 모두에서 지급자 손실 0%, 순 하한이 실제 이득을 넘는 비율은 최대 0.25%<!--n:net_check.json:by.tilt_s0.over:.2f*100-->다.
+- **대가는 투자자 몫이다.** 세일 연료를 범위의 불리한 끝으로 빼므로 투자자 몫이 기울이는 세일 88.4%<!--n:net_check.json:by.tilt.payout:.1f*100-->, 세워 두는 세일 70\~83%로 내려간다. 저항 계수 범위를 선급이 검증한 풍동·CFD 값으로 좁히면 오른다(위 표 0.50\~0.60 줄). 경제성 모델(5.2절)은 이 지급 비율을 그대로 쓴다.
 - **효과가 0인 세일.** 지급은 0이지만 세일이 추력 없이 돌면 그 전기와 저항(데모 연료의 1.24%<!--n:net_check.json:by.tilt_s0.exposure:.2f-->p)은 지급자가 쓴다. 제어기는 추력이 없으면 세일을 멈추고, 제조사 가용성 보증으로 고장을 덮는다(위험 30).
 - **남는 신뢰 가정.** 기울이는 세일을 세워 두고 `LOW`로 거짓 기록하면 지급자가 더 낸다(표 마지막 줄). 기울임은 승무원이 하는 일이고 손해도 지급자 쪽이라 지급자가 스스로 막을 유인이 있지만, 제조사 제어기가 자동으로 기울이는 배에서는 토크미터와 같은 신뢰 가정이다(위험 31).
 
@@ -455,7 +455,7 @@ sequenceDiagram
 | 세워 둠 | 10년 | 0.939<!--n:net_check.json:finance.upright_10.phi:.3f--> | 6.1%<!--n:net_check.json:finance.upright_10.payer_share:.1f*100--> | 1,657<!--n:net_check.json:finance.upright_10.s0_min:.0f-->톤/년 | 3.22<!--n:net_check.json:finance.upright_10.payback_max_y:.2f-->년 |
 | 세워 둠 | 12년 | 0.857<!--n:net_check.json:finance.upright_12.phi:.3f--> | 14.3%<!--n:net_check.json:finance.upright_12.payer_share:.1f*100--> | 1,512<!--n:net_check.json:finance.upright_12.s0_min:.0f-->톤/년 | 3.53<!--n:net_check.json:finance.upright_12.payback_max_y:.2f-->년 |
 
-정직하게 말하면 시장이 좁아진다. 순 절감으로 3~4년 안에 설치비를 갚는 배만 금융 대상이다. 공개된 가장 가까운 사례인 Sea Zhoushan(로터 5기)은 제조사가 약 8% 절감, 연 CO2 약 3,400톤 감축을 추정했다 [[61]](#14-참고-자료). 연료로 약 1,090톤(우리 환산, CO2 3.114 t/t)이라, 설치비가 400만 달러면 기준에 못 미치고, 같은 기준을 넘으려면 설치비가 약 295만 달러 이하여야 한다(비례 환산). 기준에 못 미치는 배에는 금융 없이 검증 모듈만 판다(9.2절). 바람이 센 항로에서 강풍 접기 손실까지 겹치면 10년 φ가 0.933<!--n:fold_econ.json:by.resolved_99_flat750.phi:.3f-->까지 오르므로(위험 25), 그런 항로는 12년 계약으로만 받는다.
+정직하게 말하면 시장이 좁아진다. 순 절감으로 3\~4년 안에 설치비를 갚는 배만 금융 대상이다. 공개된 가장 가까운 사례인 Sea Zhoushan(로터 5기)은 제조사가 약 8% 절감, 연 CO2 약 3,400톤 감축을 추정했다 [[61]](#14-참고-자료). 연료로 약 1,090톤(우리 환산, CO2 3.114 t/t)이라, 설치비가 400만 달러면 기준에 못 미치고, 같은 기준을 넘으려면 설치비가 약 295만 달러 이하여야 한다(비례 환산). 기준에 못 미치는 배에는 금융 없이 검증 모듈만 판다(9.2절). 바람이 센 항로에서 강풍 접기 손실까지 겹치면 10년 φ가 0.933<!--n:fold_econ.json:by.resolved_99_flat750.phi:.3f-->까지 오르므로(위험 25), 그런 항로는 12년 계약으로만 받는다.
 
 ---
 
@@ -530,7 +530,7 @@ sequenceDiagram
 | 고객(선사) | 에이치라인해운 | 2026년 1월 본사 주소를 부산으로 옮겼고, 부산 중구 CJ대한통운빌딩을 거점으로 삼았다. Vale와 VLOC 장기운송계약을 맺고 있다. [[18]](#14-참고-자료) [[19]](#14-참고-자료) [[20]](#14-참고-자료) |
 | 고객(선사) | SK해운, HMM, 흥아해운 | SK해운은 2026년 1월, HMM은 2026년 5월 본사 주소를 옮겼고, 흥아해운은 2026년 말까지 이전 예정이다. [[19]](#14-참고-자료) [[21]](#14-참고-자료) |
 | 금융 | DB증권 | 부산국제금융센터(BIFC) 63층에 입주했고, 부산 탄소감축 STO 플랫폼 실증을 진행 중이다. [[22]](#14-참고-자료) |
-| 정책금융 | 한국해양진흥공사 | 본사 부산 해운대구. [[31]](#14-참고-자료) 친환경 설비 특별보증(설치 자금 최대 80%)과 이차보전(이자 2%p, 6년)을 운영한다. 2019년 4월~2023년 말 45개 선사 284대, 약 5,612억 원을 보증했다. 대상 설비에 에너지효율개선장치(ESD)가 포함된다. [[23]](#14-참고-자료) [[24]](#14-참고-자료) |
+| 정책금융 | 한국해양진흥공사 | 본사 부산 해운대구. [[31]](#14-참고-자료) 친환경 설비 특별보증(설치 자금 최대 80%)과 이차보전(이자 2%p, 6년)을 운영한다. 2019년 4월\~2023년 말 45개 선사 284대, 약 5,612억 원을 보증했다. 대상 설비에 에너지효율개선장치(ESD)가 포함된다. [[23]](#14-참고-자료) [[24]](#14-참고-자료) |
 | 검증 | 한국선급(KR) | 본사 부산 강서구. 검증기관 후보 [[30]](#14-참고-자료) |
 | 데이터 | 마리나체인 | 부산 해양금융 IT 기업. DB증권과 탄소감축 실적 데이터의 분산원장 연동 실증을 함께 하고, DB증권 설명회에서 '부산 선박 탄소저감장치 STO 플랫폼 사업'을 발표했다. [[33]](#14-참고-자료) [[25]](#14-참고-자료) |
 
@@ -549,13 +549,13 @@ sequenceDiagram
 
 ### 9.2 수익원
 
-SaveSail의 수익은 워터폴 1순위인 **운영비**에서 나온다. 운영비는 설치비의 연 2%로, 기준 사례(설치비 400만 달러, 가정)에서 **척당 연 8만 달러**다([텀시트](docs/termsheet.md) 3절, 5.2절 가정). 지급자의 정산액이 들어오면 선순위보다 먼저 떼고, 모자라면 다음 정산에서 채운다. 이 운영비는 검증·신탁·정비 비용을 함께 덮는다. SaveSail 몫은 운영비의 25~50%로 **가정**하고(나머지는 검증기관 3곳·신탁·정비), 확정은 파일럿에서 검증기관·신탁사와 한다. 운영비 안에서 나누므로 이 비율은 투자자 수익과 지급자 부담(5.2절)을 바꾸지 않는다.
+SaveSail의 수익은 워터폴 1순위인 **운영비**에서 나온다. 운영비는 설치비의 연 2%로, 기준 사례(설치비 400만 달러, 가정)에서 **척당 연 8만 달러**다([텀시트](docs/termsheet.md) 3절, 5.2절 가정). 지급자의 정산액이 들어오면 선순위보다 먼저 떼고, 모자라면 다음 정산에서 채운다. 이 운영비는 검증·신탁·정비 비용을 함께 덮는다. SaveSail 몫은 운영비의 25\~50%로 **가정**하고(나머지는 검증기관 3곳·신탁·정비), 확정은 파일럿에서 검증기관·신탁사와 한다. 운영비 안에서 나누므로 이 비율은 투자자 수익과 지급자 부담(5.2절)을 바꾸지 않는다.
 
-| 규모 | 운영비(연) | SaveSail 몫(연, 25~50% 가정) |
+| 규모 | 운영비(연) | SaveSail 몫(연, 25\~50% 가정) |
 |---|---|---|
-| 파일럿 1척 | 8만 달러 | 2만~4만 달러 |
-| 10척 풀(9.3절 2단계) | 80만 달러 | 20만~40만 달러 |
-| 100척 | 800만 달러 | 200만~400만 달러 |
+| 파일럿 1척 | 8만 달러 | 2만\~4만 달러 |
+| 10척 풀(9.3절 2단계) | 80만 달러 | 20만\~40만 달러 |
+| 100척 | 800만 달러 | 200만\~400만 달러 |
 
 현재 운항 중인 세일 선박은 116척, 발주·설치 계약은 약 80척이다 [[5]](#14-참고-자료). DB증권은 플랫폼 임대 모델을 법률 검토 중이라고 밝혔는데 [[16]](#14-참고-자료), 검증 모듈 이용료는 그런 플랫폼 위에 붙는 수익원이다([`docs/db-comparison.md`](docs/db-comparison.md)).
 
@@ -563,7 +563,7 @@ SaveSail의 수익은 워터폴 1순위인 **운영비**에서 나온다. 운영
 2. **구조화·플랫폼 운영 수수료:** 증권사·운용사와 협업
 3. **데이터·보고:** 검증 결과를 탄소 규제 대응 보고 자료로 제공
 
-**검증 단독 판매(Verify).** 운영비 안의 몫만으로는 116척 시장에서 매출이 작다(100척이어도 연 200만~400만 달러). 그래서 금융이 붙지 않는 배에도 검증 모듈을 따로 판다. 대상은 자체 실증 중인 선사(HMM은 윙세일을 2년 실제 운항 데이터로 검증한 뒤 선대 도입을 검토한다 [[38]](#14-참고-자료)), 절감액으로 상환받는 펀드(FEET는 검증된 연료·규제 절감에 상환을 연동한다 [[65]](#14-참고-자료)), 검증 업무를 하는 선급이다. 같은 검증 숫자를 BIMCO 2026 개조 부속서의 성과 평가 방법으로 쓸 수 있다(선택 조항으로 기준선과 절감 계산 방법을 정하게 되어 있다 [[8]](#14-참고-자료)). 이용료 수준은 파일럿에서 정한다.
+**검증 단독 판매(Verify).** 운영비 안의 몫만으로는 116척 시장에서 매출이 작다(100척이어도 연 200만\~400만 달러). 그래서 금융이 붙지 않는 배에도 검증 모듈을 따로 판다. 대상은 자체 실증 중인 선사(HMM은 윙세일을 2년 실제 운항 데이터로 검증한 뒤 선대 도입을 검토한다 [[38]](#14-참고-자료)), 절감액으로 상환받는 펀드(FEET는 검증된 연료·규제 절감에 상환을 연동한다 [[65]](#14-참고-자료)), 검증 업무를 하는 선급이다. 같은 검증 숫자를 BIMCO 2026 개조 부속서의 성과 평가 방법으로 쓸 수 있다(선택 조항으로 기준선과 절감 계산 방법을 정하게 되어 있다 [[8]](#14-참고-자료)). 이용료 수준은 파일럿에서 정한다.
 
 ### 9.3 진출 전략
 
@@ -603,7 +603,7 @@ SaveSail의 수익은 워터폴 1순위인 **운영비**에서 나온다. 운영
 
 **포지셔닝.** 금융 구조는 선례가 있다. FEET는 무담보 리스로 설치비를 최대 100% 대고 검증된 연료·규제 절감에 상환을 연동하며, ING·DBS가 선순위 대출, 일본정책투자은행이 선순위 지분을 맡고, 리스가 끝나면 명목가로 소유권을 넘긴다 [[65]](#14-참고-자료). SaveSail의 신탁·트랜치·종료 후 이전과 같은 뼈대다. 그래서 SaveSail은 "새 금융 구조"가 아니라 **같은 구조를 믿을 수 있게 재고(무작위 일정, 순 절감), 개인에게 열어 주는(선순위 토큰) 것**으로 내세운다. 규제 절감은 FEET와 달리 상환에 넣지 않고 지급자에게 둔다. 투자자 현금흐름이 정책에 흔들리지 않고(위험 17), 지급자 몫이 작은 기간에도 아낄 이유가 남기 때문이다.
 
-FEET는 2026년 10월 이스턴퍼시픽쉬핑 선박 2척(석션세일 22m 3기씩)에 첫 자금을 집행했다. [[43]](#14-참고-자료) 그 측정 방법은 Pacific Sentinel호 4개월 운항에서 ON/OFF 전환 3,000여 회 중 조건이 충분히 같았던 203회를 골라 절감을 분리했고, Lloyd's Register가 2026년 11월 업계 기준에 맞는다고 검토했다. [[44]](#14-참고-자료) 2025년 12월 공개된 GCMD 보고서는 유효 전환 구간의 평균 순간 동력 절감을 7.2%(95% 신뢰구간 6.2~8.2%)로 보고했고, 제조사가 미리 내놓은 예상 절감은 약 10%였다. 항해는 주로 맞바람에 가까운 조건이었다. [[46]](#14-참고-자료) 전환 시점은 승무원의 수동 시험과 세일 제어 로직의 자동 전환에서 나왔다. [[46]](#14-참고-자료) 절감액 연동 금융의 수요는 이미 확인된 셈이고, 남은 문제는 "누가 언제 끄는가"와 "얼마나 틀릴 수 있는가"다. 아래는 그 두 가지를 실험으로 비교한 결과다.
+FEET는 2026년 10월 이스턴퍼시픽쉬핑 선박 2척(석션세일 22m 3기씩)에 첫 자금을 집행했다. [[43]](#14-참고-자료) 그 측정 방법은 Pacific Sentinel호 4개월 운항에서 ON/OFF 전환 3,000여 회 중 조건이 충분히 같았던 203회를 골라 절감을 분리했고, Lloyd's Register가 2026년 11월 업계 기준에 맞는다고 검토했다. [[44]](#14-참고-자료) 2025년 12월 공개된 GCMD 보고서는 유효 전환 구간의 평균 순간 동력 절감을 7.2%(95% 신뢰구간 6.2\~8.2%)로 보고했고, 제조사가 미리 내놓은 예상 절감은 약 10%였다. 항해는 주로 맞바람에 가까운 조건이었다. [[46]](#14-참고-자료) 전환 시점은 승무원의 수동 시험과 세일 제어 로직의 자동 전환에서 나왔다. [[46]](#14-참고-자료) 절감액 연동 금융의 수요는 이미 확인된 셈이고, 남은 문제는 "누가 언제 끄는가"와 "얼마나 틀릴 수 있는가"다. 아래는 그 두 가지를 실험으로 비교한 결과다.
 
 ### 10.2 측정 방식 비교 실험
 
@@ -639,13 +639,13 @@ FEET는 2026년 10월 이스턴퍼시픽쉬핑 선박 2척(석션세일 22m 3기
 
 | 방식 | 최대 편향 | 효과 0인데 지급(최대) | 과다 지급(최대) | 투자자 몫(효과 3·7%) |
 |---|---|---|---|---|
-| **SaveSail** | 0.02%p<!--n:fuelcast_compare.json:summary.SS.max_abs_bias:.2f--> | 1.3%<!--n:fuelcast_compare.json:summary.SS.max_false_pay:.1f*100--> | 1.5%<!--n:fuelcast_compare.json:summary.SS.max_overpay:.1f*100--> | 65.4<!--n:fuelcast_compare.json:summary.SS.min_pay:.1f*100-->~86.6%<!--n:fuelcast_compare.json:summary.SS.max_pay:.1f*100--> |
-| ON/OFF, 승무원 선택 | 0.63%p<!--n:fuelcast_compare.json:summary.OCc.max_abs_bias:.2f--> | 0.4%<!--n:fuelcast_compare.json:summary.OCc.max_false_pay:.1f*100--> | 0.3%<!--n:fuelcast_compare.json:summary.OCc.max_overpay:.1f*100--> | 86.1<!--n:fuelcast_compare.json:summary.OCc.min_pay:.1f*100-->~95.6%<!--n:fuelcast_compare.json:summary.OCc.max_pay:.1f*100--> |
-| ON/OFF, 지급자 선택 | 2.07%p<!--n:fuelcast_compare.json:summary.OCp.max_abs_bias:.2f--> | 0.0%<!--n:fuelcast_compare.json:summary.OCp.max_false_pay:.1f*100--> | 0.0%<!--n:fuelcast_compare.json:summary.OCp.max_overpay:.1f*100--> | 2.3<!--n:fuelcast_compare.json:summary.OCp.min_pay:.1f*100-->~66.9%<!--n:fuelcast_compare.json:summary.OCp.max_pay:.1f*100--> |
-| ON/OFF, 제조사·투자자 쪽 선택 | 1.86%p<!--n:fuelcast_compare.json:summary.OCm.max_abs_bias:.2f--> | 100.0%<!--n:fuelcast_compare.json:summary.OCm.max_false_pay:.1f*100--> | 100.0%<!--n:fuelcast_compare.json:summary.OCm.max_overpay:.1f*100--> | 105.6<!--n:fuelcast_compare.json:summary.OCm.min_pay:.1f*100-->~125.1%<!--n:fuelcast_compare.json:summary.OCm.max_pay:.1f*100--> |
-| FEET식 전환 비교 | 5.64%p<!--n:fuelcast_compare.json:summary.FT.max_abs_bias:.2f--> | 100.0%<!--n:fuelcast_compare.json:summary.FT.max_false_pay:.1f*100--> | 0.0%<!--n:fuelcast_compare.json:summary.FT.max_overpay:.1f*100--> | 34.2<!--n:fuelcast_compare.json:summary.FT.min_pay:.1f*100-->~71.6%<!--n:fuelcast_compare.json:summary.FT.max_pay:.1f*100--> |
-| FEET식 전환 비교(신뢰구간 하한) | 5.64%p<!--n:fuelcast_compare.json:summary.FTL.max_abs_bias:.2f--> | 0.4%<!--n:fuelcast_compare.json:summary.FTL.max_false_pay:.1f*100--> | 0.0%<!--n:fuelcast_compare.json:summary.FTL.max_overpay:.1f*100--> | 13.7<!--n:fuelcast_compare.json:summary.FTL.min_pay:.1f*100-->~43.5%<!--n:fuelcast_compare.json:summary.FTL.max_pay:.1f*100--> |
-| 제조사 예측(성능 불확실성 반영) | 7.69%p<!--n:fuelcast_compare.json:summary.MPr.max_abs_bias:.2f--> | 100.0%<!--n:fuelcast_compare.json:summary.MPr.max_false_pay:.1f*100--> | 47.1%<!--n:fuelcast_compare.json:summary.MPr.max_overpay:.1f*100--> | 100.3<!--n:fuelcast_compare.json:summary.MPr.min_pay:.1f*100-->~109.9%<!--n:fuelcast_compare.json:summary.MPr.max_pay:.1f*100--> |
+| **SaveSail** | 0.02%p<!--n:fuelcast_compare.json:summary.SS.max_abs_bias:.2f--> | 1.3%<!--n:fuelcast_compare.json:summary.SS.max_false_pay:.1f*100--> | 1.5%<!--n:fuelcast_compare.json:summary.SS.max_overpay:.1f*100--> | 65.4<!--n:fuelcast_compare.json:summary.SS.min_pay:.1f*100-->\~86.6%<!--n:fuelcast_compare.json:summary.SS.max_pay:.1f*100--> |
+| ON/OFF, 승무원 선택 | 0.63%p<!--n:fuelcast_compare.json:summary.OCc.max_abs_bias:.2f--> | 0.4%<!--n:fuelcast_compare.json:summary.OCc.max_false_pay:.1f*100--> | 0.3%<!--n:fuelcast_compare.json:summary.OCc.max_overpay:.1f*100--> | 86.1<!--n:fuelcast_compare.json:summary.OCc.min_pay:.1f*100-->\~95.6%<!--n:fuelcast_compare.json:summary.OCc.max_pay:.1f*100--> |
+| ON/OFF, 지급자 선택 | 2.07%p<!--n:fuelcast_compare.json:summary.OCp.max_abs_bias:.2f--> | 0.0%<!--n:fuelcast_compare.json:summary.OCp.max_false_pay:.1f*100--> | 0.0%<!--n:fuelcast_compare.json:summary.OCp.max_overpay:.1f*100--> | 2.3<!--n:fuelcast_compare.json:summary.OCp.min_pay:.1f*100-->\~66.9%<!--n:fuelcast_compare.json:summary.OCp.max_pay:.1f*100--> |
+| ON/OFF, 제조사·투자자 쪽 선택 | 1.86%p<!--n:fuelcast_compare.json:summary.OCm.max_abs_bias:.2f--> | 100.0%<!--n:fuelcast_compare.json:summary.OCm.max_false_pay:.1f*100--> | 100.0%<!--n:fuelcast_compare.json:summary.OCm.max_overpay:.1f*100--> | 105.6<!--n:fuelcast_compare.json:summary.OCm.min_pay:.1f*100-->\~125.1%<!--n:fuelcast_compare.json:summary.OCm.max_pay:.1f*100--> |
+| FEET식 전환 비교 | 5.64%p<!--n:fuelcast_compare.json:summary.FT.max_abs_bias:.2f--> | 100.0%<!--n:fuelcast_compare.json:summary.FT.max_false_pay:.1f*100--> | 0.0%<!--n:fuelcast_compare.json:summary.FT.max_overpay:.1f*100--> | 34.2<!--n:fuelcast_compare.json:summary.FT.min_pay:.1f*100-->\~71.6%<!--n:fuelcast_compare.json:summary.FT.max_pay:.1f*100--> |
+| FEET식 전환 비교(신뢰구간 하한) | 5.64%p<!--n:fuelcast_compare.json:summary.FTL.max_abs_bias:.2f--> | 0.4%<!--n:fuelcast_compare.json:summary.FTL.max_false_pay:.1f*100--> | 0.0%<!--n:fuelcast_compare.json:summary.FTL.max_overpay:.1f*100--> | 13.7<!--n:fuelcast_compare.json:summary.FTL.min_pay:.1f*100-->\~43.5%<!--n:fuelcast_compare.json:summary.FTL.max_pay:.1f*100--> |
+| 제조사 예측(성능 불확실성 반영) | 7.69%p<!--n:fuelcast_compare.json:summary.MPr.max_abs_bias:.2f--> | 100.0%<!--n:fuelcast_compare.json:summary.MPr.max_false_pay:.1f*100--> | 47.1%<!--n:fuelcast_compare.json:summary.MPr.max_overpay:.1f*100--> | 100.3<!--n:fuelcast_compare.json:summary.MPr.min_pay:.1f*100-->\~109.9%<!--n:fuelcast_compare.json:summary.MPr.max_pay:.1f*100--> |
 
 - SaveSail만 9개 조건 모두 편향 0.10%p 이하, 잘못 지급·과다 지급 2.5% 이하다.
 - FEET식 전환 비교는 이 배에서 효과 7%를 최대 5.6%p<!--n:fuelcast_compare.json:summary.FT.max_abs_bias:.1f--> 낮게 잡았고, 효과 0에서는 거의 항상 지급했다. 승무원이 바람이 약할 때 끄면, 조건이 맞는 쌍도 바람이 약한 때에만 생기기 때문이다.
@@ -677,7 +677,7 @@ FEET는 2026년 10월 이스턴퍼시픽쉬핑 선박 2척(석션세일 22m 3기
 | 2년차부터 600 | 0.00%<!--n:econ_compare.json:prices.drop600.SS.loss:.2f--> (317<!--n:econ_compare.json:prices.drop600.SS.npv_mean:.0f-->만) | 7.88%<!--n:econ_compare.json:prices.drop600.LEASE.loss:.2f--> (298<!--n:econ_compare.json:prices.drop600.LEASE.npv_mean:.0f-->만) | 2.08%<!--n:econ_compare.json:prices.drop600.MP.loss:.2f--> (380<!--n:econ_compare.json:prices.drop600.MP.npv_mean:.0f-->만) | 11.16%<!--n:econ_compare.json:prices.drop600.BA.loss:.2f--> (339<!--n:econ_compare.json:prices.drop600.BA.npv_mean:.0f-->만) | 2.38%<!--n:econ_compare.json:prices.drop600.OWN.loss:.2f--> (375<!--n:econ_compare.json:prices.drop600.OWN.npv_mean:.0f-->만) |
 | 2년차부터 460 | 0.00%<!--n:econ_compare.json:prices.drop460.SS.loss:.2f--> (245<!--n:econ_compare.json:prices.drop460.SS.npv_mean:.0f-->만) | 25.07%<!--n:econ_compare.json:prices.drop460.LEASE.loss:.2f--> (138<!--n:econ_compare.json:prices.drop460.LEASE.npv_mean:.0f-->만) | 2.38%<!--n:econ_compare.json:prices.drop460.MP.loss:.2f--> (297<!--n:econ_compare.json:prices.drop460.MP.npv_mean:.0f-->만) | 11.98%<!--n:econ_compare.json:prices.drop460.BA.loss:.2f--> (264<!--n:econ_compare.json:prices.drop460.BA.npv_mean:.0f-->만) | 11.11%<!--n:econ_compare.json:prices.drop460.OWN.loss:.2f--> (215<!--n:econ_compare.json:prices.drop460.OWN.npv_mean:.0f-->만) |
 | 확률 경로(연 변동성 25%) | 0.00%<!--n:econ_compare.json:prices.ou.SS.loss:.2f--> (406<!--n:econ_compare.json:prices.ou.SS.npv_mean:.0f-->만) | 3.59%<!--n:econ_compare.json:prices.ou.LEASE.loss:.2f--> (494<!--n:econ_compare.json:prices.ou.LEASE.npv_mean:.0f-->만) | 1.90%<!--n:econ_compare.json:prices.ou.MP.loss:.2f--> (482<!--n:econ_compare.json:prices.ou.MP.npv_mean:.0f-->만) | 10.80%<!--n:econ_compare.json:prices.ou.BA.loss:.2f--> (432<!--n:econ_compare.json:prices.ou.BA.npv_mean:.0f-->만) | 1.17%<!--n:econ_compare.json:prices.ou.OWN.loss:.2f--> (571<!--n:econ_compare.json:prices.ou.OWN.npv_mean:.0f-->만) |
-| 2~3년차 1,200 | 0.00%<!--n:econ_compare.json:prices.spike.SS.loss:.2f--> (425<!--n:econ_compare.json:prices.spike.SS.npv_mean:.0f-->만) | 0.78%<!--n:econ_compare.json:prices.spike.LEASE.loss:.2f--> (581<!--n:econ_compare.json:prices.spike.LEASE.npv_mean:.0f-->만) | 2.21%<!--n:econ_compare.json:prices.spike.MP.loss:.2f--> (510<!--n:econ_compare.json:prices.spike.MP.npv_mean:.0f-->만) | 12.01%<!--n:econ_compare.json:prices.spike.BA.loss:.2f--> (453<!--n:econ_compare.json:prices.spike.BA.npv_mean:.0f-->만) | 0.13%<!--n:econ_compare.json:prices.spike.OWN.loss:.2f--> (658<!--n:econ_compare.json:prices.spike.OWN.npv_mean:.0f-->만) |
+| 2\~3년차 1,200 | 0.00%<!--n:econ_compare.json:prices.spike.SS.loss:.2f--> (425<!--n:econ_compare.json:prices.spike.SS.npv_mean:.0f-->만) | 0.78%<!--n:econ_compare.json:prices.spike.LEASE.loss:.2f--> (581<!--n:econ_compare.json:prices.spike.LEASE.npv_mean:.0f-->만) | 2.21%<!--n:econ_compare.json:prices.spike.MP.loss:.2f--> (510<!--n:econ_compare.json:prices.spike.MP.npv_mean:.0f-->만) | 12.01%<!--n:econ_compare.json:prices.spike.BA.loss:.2f--> (453<!--n:econ_compare.json:prices.spike.BA.npv_mean:.0f-->만) | 0.13%<!--n:econ_compare.json:prices.spike.OWN.loss:.2f--> (658<!--n:econ_compare.json:prices.spike.OWN.npv_mean:.0f-->만) |
 
 - **지급자가 손해 보는 경우는 SaveSail에서만 0%다.** 다섯 경로 모두 손실 확률 0%이고, 현금이 적자인 해도 없다. 고정 리스는 연료가가 460달러로 떨어지면 지급자의 25.1%<!--n:econ_compare.json:prices.drop460.LEASE.loss:.1f-->가 손해를 본다.
 - **연료가가 떨어지면 SaveSail이 평균으로도 앞선다.** 2년차부터 460달러일 때 지급자 NPV 평균은 SaveSail 245만<!--n:econ_compare.json:prices.drop460.SS.npv_mean:.0f--> 달러, 고정 리스 138만<!--n:econ_compare.json:prices.drop460.LEASE.npv_mean:.0f--> 달러, 직접 구매 215만<!--n:econ_compare.json:prices.drop460.OWN.npv_mean:.0f--> 달러다.
@@ -718,7 +718,7 @@ FEET는 2026년 10월 이스턴퍼시픽쉬핑 선박 2척(석션세일 22m 3기
 | 1 | 선사 수요가 없을 수 있음 | 부산 선사 인터뷰, 지급자 무손실 구조, 금융(Finance)과 검증 단독(Verify) 두 갈래로 고객 넓힘(9.2·9.3절) | 외부 확인 필요 |
 | 2 | 실제 설치비·절감량이 가정과 다름 | 제조사 견적 반영, 선별 기준(지급자 몫 15% 이상이 되는 순 절감, 5.6절) 적용. 가장 가까운 공개 사례(Sea Zhoushan, 제조사 추정 연 CO2 약 3,400톤 감축 [[61]](#14-참고-자료))는 설치비가 약 295만 달러 이하여야 기준을 넘는다(비례 환산) | 외부 확인 필요 |
 | 3 | 연료가 급락 | 보수적 가격으로 선순위 크기 결정, 하락 위험은 후순위가 부담 | 모의실험 완료 |
-| 4 | 측정 편향 | 사전 고정 무작위 블록, 하한 정산, 누적 재정산 | 격자 A~D 모의실험(5.1절) |
+| 4 | 측정 편향 | 사전 고정 무작위 블록, 하한 정산, 누적 재정산 | 격자 A\~D 모의실험(5.1절) |
 | 5 | OFF로 잃는 절감액 | 1년차 캠페인의 20%, 2년차부터 매년 900시간 캠페인의 20%로 최소화, 경제성에 반영 | 모의실험 완료 |
 | 6 | 승무원 부담·안전 | 대양 항해 구간만 적용, 제어기 자동 전환, 선장 안전 예외 | 운항 현장 확인 필요 |
 | 7 | OFF 블록에 몰래 켜기 | 제조사 키 제어기 로그, 위반 그룹 제외, 준수율 95% 미만 분기는 불리 정산 | 프로그램 구현·모의실험 완료, 계약 조항 필요 |
@@ -741,13 +741,13 @@ FEET는 2026년 10월 이스턴퍼시픽쉬핑 선박 2척(석션세일 22m 3기
 | 24 | 세일 효과가 속력으로 나타나는 운항(출력·회전수 일정) | 속력은 처치 뒤 변수라 기준 모델 보정이 편향을 만든다(지급자 유리). 계획 속력 유지를 운항 규칙으로 두고 속력 균형 검정으로 잡는다. 효과의 25%가 속력으로 가면 경보 100.0%<!--n:lit_check.json:by.kappa0_25.speed_flag:.1f*100--> | 모의실험 완료(5.5절), 자동 속력 유지 장비 확인 필요 |
 | 25 | 강풍 접기의 절감 손실 | ITT에서는 접은 시간의 절감이 0으로 정산되어 투자자가 접기 위험을 진다. 시뮬레이션 기후에서 ON 블록의 4.4%<!--n:lit_check.json:by.storm.fold_share:.1f*100-->가 접히고 절감의 9.9%<!--n:fold_econ.json:sim_loss:.1f*100-->가 사라진다. 같은 φ면 후순위 IRR 중앙값 8.86%<!--n:fold_econ.json:by.same_phi_99_flat750.junior_irr_med:.2f-->, IRR 12%를 맞추는 φ는 0.933<!--n:fold_econ.json:by.resolved_99_flat750.phi:.3f-->(지급자 NPV 평균 268.9<!--n:fold_econ.json:by.resolved_99_flat750.payer_npv_mean:.1f-->만 달러, 손실 확률 0%) | 항로별 접기 빈도로 φ를 정함(`research/fold_econ.py`) |
 | 26 | 세일 자체 연료를 빼지 않은 정산(v0.9.6까지) | 순 절감 정산(PRD C30): 봉인 급전 계량기 전력의 발전기 연료와 세워 둔 세일의 공기 저항을 범위의 불리한 끝으로 뺀다. v0.9.6 방식이면 세워 두는 세일에서 지급자가 거의 언제나 손해였다 | 고침, 모의실험·검증기 구현 완료(5.6절) |
-| 27 | 정지 세일 저항 계수의 불확실성 | 계약에 범위(데모 0.40~0.70)를 고정하고 지급자 유리한 끝으로 뺀다. 범위가 넓을수록 투자자 몫이 준다. 선급이 검증한 풍동·CFD 값으로 좁히는 것이 과제. 참값이 범위를 넘는 0.85에서도 지급자 손실 0% | 범위 확정 필요 |
+| 27 | 정지 세일 저항 계수의 불확실성 | 계약에 범위(데모 0.40\~0.70)를 고정하고 지급자 유리한 끝으로 뺀다. 범위가 넓을수록 투자자 몫이 준다. 선급이 검증한 풍동·CFD 값으로 좁히는 것이 과제. 참값이 범위를 넘는 0.85에서도 지급자 손실 0% | 범위 확정 필요 |
 | 28 | 정산 ON 연료가 8.3% 빠짐(v0.9.6까지) | 전환 직후 15분만 빼고 전부 센다(PRD C31) | 고침 |
 | 29 | 정기용선에서 용선주가 바뀜 | 신탁의 계약 상대는 등록 선주로 고정한다. 선주는 같은 검증 숫자로 각 용선주에게서 효율 수수료를 받는다(BIMCO 2026 부속서의 비용·절감 배분과 성과 평가 조항 [[8]](#14-참고-자료)). 넘기는 조항 없이 용선을 주면 그 부담은 선주가 진다. 그래서 금융 대상은 선주가 직접 운항하거나 장기 운송계약·용선으로 연료비 부담자가 정해진 배를 우선한다 | 계약 설계 필요 |
 | 30 | 효과 없는 세일이 전기를 씀 | 지급은 0이지만 세일이 추력 없이 돌면 지급자가 그 연료를 쓴다(데모 연료의 1.24%<!--n:net_check.json:by.tilt_s0.exposure:.2f-->p). 제어기는 추력이 없으면 멈추고, 제조사 가용성 보증으로 고장을 덮는다 | 계약 조항 필요 |
 | 31 | 제어기 상태 기록 위조(LOW로 거짓 기록) | 기울이는 세일을 세워 두고 눕혔다고 기록하면 지급자가 더 낸다(5.6절). 기울임은 승무원 몫이라 지급자가 스스로 확인할 수 있지만, 자동 기울임 배에서는 신뢰 가정 | **신뢰 가정**(승무원 확인·검교정 기록 공시) |
 | 32 | 지급자 몫이 작으면 세일을 덜 씀 | 계약 규칙으로 지급자 몫 15% 이상(C34), 신고 없는 정지는 돌린 것처럼 정산(C33), 규제 비용 절감은 지급자 몫(위험 17) | 구현·문서화 완료 |
-| 33 | 선별 기준으로 시장이 좁아짐 | 순 절감 회수기간 3~4년 이하인 배만 금융. 나머지는 검증 단독 판매(9.2절) | 공시 |
+| 33 | 선별 기준으로 시장이 좁아짐 | 순 절감 회수기간 3\~4년 이하인 배만 금융. 나머지는 검증 단독 판매(9.2절) | 공시 |
 
 ---
 
@@ -762,12 +762,12 @@ FEET는 2026년 10월 이스턴퍼시픽쉬핑 선박 2척(석션세일 22m 3기
 | 오프체인(합성 데이터·검증기·실행기) | 완료, 인수 테스트 36건 통과(신조선 모드 4건, 안전 예외 ITT 3건, 전환 잔류 점검 2건, 순 절감 정산 11건 포함) | `offchain/`, `scripts/run` |
 | 순 절감 정산(v0.9.7) | 세일 전력·정지 저항 공제, 정산 ON 연료 바로잡기, 전력 이중 기록 대조, 신고 없는 정지 조항. 15개 조건 × 400회, 현재 규칙 12개 조건 지급자 손실 0% | 5.6절 |
 | 웹 | 5화면, Lighthouse 데스크톱 성능·접근성·권장 사항 기준 통과 | `app/` |
-| 측정 모의실험 | 격자 A~D 486개 조건 + 방법 비교 R8 | 5.1절 |
+| 측정 모의실험 | 격자 A\~D 486개 조건 + 방법 비교 R8 | 5.1절 |
 | 경제성 모의실험 | 정산 3 × 기간 3 × 연료가 5, 경로 20,000개씩, 순 절감 지급 비율로 다시 계산(10년 φ 0.841<!--n:econ.json:phi.trueup_10:.3f-->) | 5.2절 |
 | 실선박 데이터 시험 | 공개 운항 데이터(FuelCast) 1척, 9개 조건 M1·M3·M4·M10 통과 | 5.3절 |
-| 신조선 모드(설치 전 데이터 없음) | 격자 NA~ND 486개 조건 M9-3 외 전부 통과, 새 시드 재확인 15/15, 실선박 9/9, 검증기 구현 | 5.4절 |
+| 신조선 모드(설치 전 데이터 없음) | 격자 NA\~ND 486개 조건 M9-3 외 전부 통과, 새 시드 재확인 15/15, 실선박 9/9, 검증기 구현 | 5.4절 |
 | 경쟁 방식 비교 | 측정 10가지 방식 × 186개 조건 × 2,000회(안전 조건 SaveSail 186/186<!--n:compare.json:summary.SS.safe:.0f-->), 실선박 7가지 방식, 금융 6가지 구조 × 연료가 5경로 | 10장 |
-| devnet 3회 연속 실행 | 3/3 성공(v0.9.7 순 절감 정산, 바이너리는 P1 포함 현재 것 그대로), 회당 525건·1,483~1,494초(기준 1,800초), 서명 확인 525/525, 화면 값 체인 대조 333/333 | [`docs/deployments.md`](docs/deployments.md) |
+| devnet 3회 연속 실행 | 3/3 성공(v0.9.7 순 절감 정산, 바이너리는 P1 포함 현재 것 그대로), 회당 525건·1,483\~1,494초(기준 1,800초), 서명 확인 525/525, 화면 값 체인 대조 333/333 | [`docs/deployments.md`](docs/deployments.md) |
 | devnet 토큰화(P1) | Token ACL MintConfig·ABL 허용 목록 생성, 목록 지갑 해제·수령 성공, 목록 밖 지갑 실패 4건 체인 기록, 점검 11/11 | [`docs/deployments.md`](docs/deployments.md) P1절 |
 | 문헌 근거 점검 | 설계 선택마다 논문·표준 48건과 대조([`docs/evidence.md`](docs/evidence.md)), 문헌이 경고한 위험 46개 조건 × 2,000회 시험, 안전 예외 규칙 수정(ITT) | 5.5절 |
 | 외부 확인 | 0 / 4 | 9.4절 |
@@ -776,8 +776,8 @@ FEET는 2026년 10월 이스턴퍼시픽쉬핑 선박 2척(석션세일 22m 3기
 
 | 기간 | 할 일 |
 |---|---|
-| 11/25 ~ 12/9 | 온라인 예선: 솔라나 프로그램, devnet 데모, 피치·데모 영상, 선사 인터뷰 |
-| 12/10 ~ 12/14 | 예선 심사 |
+| 11/25 \~ 12/9 | 온라인 예선: 솔라나 프로그램, devnet 데모, 피치·데모 영상, 선사 인터뷰 |
+| 12/10 \~ 12/14 | 예선 심사 |
 | 12/15 | 데모데이(BIFC TWO 22층) |
 | 2027년 이후 | 파일럿 1척 협의, 실제 세일 데이터로 검증 재확인, 제도 시행에 맞춘 구조 확정 |
 
@@ -857,13 +857,13 @@ FEET는 2026년 10월 이스턴퍼시픽쉬핑 선박 2척(석션세일 22m 3기
 53. Hollis, Campbell, "What is meant by intention to treat analysis?", *BMJ* 319 (1999) — https://doi.org/10.1136/bmj.319.7211.670
 54. Gandoin, Garza, "Underestimation of strong wind speeds offshore in ERA5", *Wind Energy Science* 9 (2024) — https://doi.org/10.5194/wes-9-1727-2024
 55. Copernicus Marine, MULTIOBS_GLO_PHY_015_003 품질 문서(표층 해류 RMSD 0.16 m/s) — https://catalogue.marine.copernicus.eu/documents/SQO/CMEMS-MOB-SQO-015-003.pdf
-56. Interreg North Sea WASP, 노스파워 로터세일 사양(높이 18~30 m, 평균 소비 전력 15~35 kW) — https://northsearegion.eu/wasp/our-technologies/flettner-rotor-norsepower/ship-profile-page-copenhagen
+56. Interreg North Sea WASP, 노스파워 로터세일 사양(높이 18\~30 m, 평균 소비 전력 15\~35 kW) — https://northsearegion.eu/wasp/our-technologies/flettner-rotor-norsepower/ship-profile-page-copenhagen
 57. "A method of intentional derating operation for rotor sails to enhance overall energy efficiency of ships"(로터 전력이 발전기를 저부하로 몰아 주기관 절감을 깎음, TRID 초록) — https://trid.trb.org/View/2743866
 58. Roshko, A. (1961), "Experiments on the flow past a circular cylinder at very high Reynolds number", Journal of Fluid Mechanics 10(3) 345–356(레이놀즈수 3.5×10⁶ 이상에서 항력 계수 0.7) — https://resolve.cambridge.org/core/journals/journal-of-fluid-mechanics/article/experiments-on-the-flow-past-a-circular-cylinder-at-very-high-reynolds-number/7859A6C46BF4B0F43F11F52AE1C60150
 59. Norsepower 브로슈어(로터 추력을 효율 0.7로 추진 동력 환산, 기울임 기초) — https://www.norsepower.com/app/uploads/2023/08/brochure_ENG_print.pdf
-60. Sustainable Ships, 선박 엔진 연료 소비율(최적 부하 155~225 g/kWh, 저부하에서 크게 증가) — https://sustainable-ships.org/tools/sfc
+60. Sustainable Ships, 선박 엔진 연료 소비율(최적 부하 155\~225 g/kWh, 저부하에서 크게 증가) — https://sustainable-ships.org/tools/sfc
 61. Maritime Executive, Sea Zhoushan 로터 5기, 약 8% 절감·연 CO2 약 3,400톤 감축(노스파워 추정) — https://www.maritime-executive.com/article/vale-tests-flettner-rotor-wind-power-on-giant-ore-carrier · gCaptain, 24 m × 4 m 기울이는 로터 5기 — https://gcaptain.com/newbuild-vale-vloc-revealed-as-bulk-carrier-getting-five-tilting-rotor-sails
-62. Adland et al. (2017), "Does fuel efficiency pay? Empirical evidence from the drybulk timecharter market revisited", Transportation Research Part A 95 1–12(선주가 되찾는 몫 보통 14~27%) — https://ideas.repec.org/a/eee/transa/v95y2017icp1-12.html
+62. Adland et al. (2017), "Does fuel efficiency pay? Empirical evidence from the drybulk timecharter market revisited", Transportation Research Part A 95 1–12(선주가 되찾는 몫 보통 14\~27%) — https://ideas.repec.org/a/eee/transa/v95y2017icp1-12.html
 63. Carbon War Room · UCL Energy Institute 연구 보고서(Stulgis, Smith, Rehmatulla 외, 2014-06, 용선주가 연료비를 내는 비율 약 70%) — https://core.ac.uk/download/79496017.pdf
 64. Sustainable Shipping Initiative, Save As You Sail 금융 모델(효율 수수료, 연속 용선 대응) — https://fr.slideshare.net/forum4thfuture/ssi-workstream-financefinalreport-26544002 · BusinessGreen 보도 — https://www.businessgreen.com/news/2448148/sustainable-shipping-initiative-urges-industry-to-embrace-green-policies-and-clean-technologies
 65. Lloyd's List, FEET 구조(ING·DBS 선순위 대출, 일본정책투자은행 선순위 지분, 명목가 소유권 이전) — https://www.lloydslist.com/LL1155580/GCMD-and-lenders-unveil-worlds-first-pay-as-you-save-retrofit-fund · Riviera(최대 100% 선지급, 검증된 연료·규제 절감 연동) — https://www.rivieramm.com/news-content-hub/retrofit-fund-links-repayments-to-fuel-savings-87015
