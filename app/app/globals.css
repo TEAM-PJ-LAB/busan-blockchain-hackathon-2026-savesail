@@ -23,7 +23,8 @@ th{background:#eef2f5;font-weight:600;white-space:nowrap}
 td code,td a{white-space:nowrap;word-break:normal}
 td.n,th.n{text-align:right}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.tag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.8rem;font-weight:600}
+.tag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.8rem;font-weight:600;white-space:nowrap}
+td.nw{white-space:nowrap}
 .tag.ok{background:#e3f3e8;color:var(--ok)}.tag.bad{background:#fbe5e3;color:var(--bad)}.tag.warn{background:#fbf0d9;color:var(--warn)}
 .chk{border-left:4px solid var(--teal);background:#fff;padding:10px 14px;border-radius:6px;margin:12px 0}
 .sched{display:grid;grid-template-columns:repeat(30,1fr);gap:2px;max-width:900px}
